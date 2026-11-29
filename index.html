@@ -145,7 +145,7 @@ mark.cd{background:rgba(229,115,115,.36)}
 .dr{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .dr button{padding:0 16px}
 #fnw{flex:1;min-width:0}
-#bm,#prog,#ip,#rp,#gm,#cm,#sr,#ms,#mn,#mtm{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
+#bm,#prog,#ip,#rp,#gm,#cm,#sr,#ms,#mn,#mtm,#tx,#mtl{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
 #sw{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
 .sel,#sa{width:20px;height:20px;accent-color:var(--ac);margin:2px 0 0;flex:none}
 #sa{margin:0}
@@ -199,6 +199,9 @@ body.busy,body.busy *{cursor:progress}
 #sm-pgr{justify-content:center;margin:8px 0 0}
 #sm-pi{width:52px;padding:0 4px;text-align:center}
 #sm-sz{width:auto}
+#mtl-lg{max-height:52vh;min-height:120px;overflow:auto;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--card);border-radius:10px;padding:8px;margin:8px 0 0}
+#tx-lg{max-height:180px;overflow:auto;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--card);border-radius:10px;padding:8px;margin:8px 0 0}#tx-log summary{cursor:pointer;font-size:13px;color:var(--mut)}
+#tx .kr{margin-top:8px}#tx .kr select{flex:1;min-width:0}#tx .kr button:not(#tx-rf){flex:1}#tx-rf{flex:none;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}#tx-rf svg{width:20px;height:20px;fill:currentColor}
 </style></head><body>
 <header>
 <div class="row" id="top"><div id="fnw"><div id="fn">No file</div><div id="info"></div><div id="hidc" hidden></div><div id="qic" hidden></div><div id="selc" hidden></div><div id="resc" hidden></div></div><select id="tl" title="Target language" hidden tabindex="-1" aria-hidden="true"></select><button id="tlb" type="button" title="Target language" aria-haspopup="dialog" hidden></button><button id="cfgb" title="Settings" aria-label="Settings"></button><button id="mnb" title="Menu" aria-label="Menu"></button></div>
@@ -245,12 +248,18 @@ body.busy,body.busy *{cursor:progress}
 <label>Units per merged request<input id="c-mrn" type="number" min="2" max="30" inputmode="numeric"></label>
 <div class="hint">Bulk translation sends several units in one request instead of one request per unit, so it needs far fewer requests and finishes sooner. Quality is the same: the AI engines receive each unit's key, context and limits, and any unit whose answer comes back incomplete is translated again on its own. The rate limit then counts merged requests. Single-unit translation is not affected.</div>
 <div class="kr" style="margin-top:12px"><button id="c-test" type="button">Test connection</button></div>
+<label>Transifex API token<div class="kr"><input id="c-txt" type="password" autocomplete="off" spellcheck="false" placeholder="1/..."><button id="c-txe" type="button" title="Show / hide token" aria-label="Show or hide token"></button></div></label>
+<label>Transifex project link<input id="c-txl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://app.transifex.com/my-org/my-project/"></label>
+<div class="hint">Used by Transifex Sync in the menu. The token is stored only on this device and sent only to Transifex (create one at app.transifex.com/user/settings/api). The link can also be o:org:p:project.</div>
+<div class="kr" style="margin-top:8px"><button id="c-txtest" type="button">Test Transifex</button></div>
 <label>Glossary</label>
 <div class="kr"><button id="g-imp" type="button">Import CSV / TSV / TBX</button><button id="g-clr" type="button">Clear</button></div>
 <div class="hint" id="g-info"></div>
 <input id="f3" type="file" accept="*/*" hidden>
 <label class="ck"><input type="checkbox" id="c-xh"> Export hidden units as translatable="false"</label>
 <div class="hint">Applies to Save (strings.xml) and to Save as strings.xml (XLIFF 1.2). On: hidden units are written with translatable="false". Off: hidden units are left out of the exported file.</div>
+<label class="ck"><input type="checkbox" id="c-tro"> Save translated only (strings.xml)</label>
+<div class="hint">Applies to Save of a strings.xml. On: Save writes a new strings-xx.xml that holds only the translated strings (the layout and comments of the original file are not kept). A &lt;plurals&gt; or &lt;string-array&gt; is written only when every one of its items is translated. Transifex Sync always pushes translated items only, the same way.</div>
 <label class="ck"><input type="checkbox" id="c-ih"> Inherit comments (strings.xml)</label>
 <div class="hint">A comment placed before a string also applies to the strings that follow it, until a blank line or the next comment. Section titles such as &lt;!-- Home - Status --&gt; are inherited; notes ending with a full stop, or starting with "To translators", only apply to the string right after them. Inherited comments are shown with a ↳ and are also sent to the AI as context (unless turned off under Send to the AI).</div>
 <label>QA checks</label>
@@ -258,7 +267,27 @@ body.busy,body.busy *{cursor:progress}
 <div class="dr"><button id="c-cancel" type="button">Close</button><button id="c-save" type="button" class="p">Save</button></div>
 </div></div>
 <div id="ms" hidden><div class="dlg"><h3 id="ms-h"></h3><div id="ms-t"></div><div id="ms-l"></div><div class="dr"><button id="ms-c" type="button">Cancel</button><button id="ms-v" type="button">View</button><button id="ms-a" type="button" class="p">Apply</button></div></div></div>
-<div id="mn" hidden><div class="dlg"><div id="ml"><button class="mi" id="open" type="button"></button><button class="mi" id="imp" type="button" hidden></button><button class="mi" id="save" type="button"></button><button class="mi" id="sv2" type="button" hidden></button><button class="mi" id="close" type="button"></button></div><div class="dr"><button id="mn-x" type="button">Close</button></div></div></div>
+<div id="mn" hidden><div class="dlg"><div id="ml"><button class="mi" id="open" type="button"></button><button class="mi" id="imp" type="button" hidden></button><button class="mi" id="save" type="button"></button><button class="mi" id="sv2" type="button" hidden></button><button class="mi" id="lgm" type="button"></button><button class="mi" id="txm" type="button"></button><button class="mi" id="close" type="button"></button></div><div class="dr"><button id="mn-x" type="button">Close</button></div></div></div>
+<div id="mtl" hidden><div class="dlg">
+<h3>Machine translation log</h3>
+<div class="hint" id="mtl-n"></div>
+<pre id="mtl-lg"></pre>
+<div class="kr" style="margin-top:8px"><button id="mtl-lc" type="button" style="flex:1">Copy log</button><button id="mtl-lx" type="button" style="flex:1">Clear log</button></div>
+<div class="dr"><button id="mtl-x" type="button">Close</button></div>
+</div></div>
+<div id="tx" hidden><div class="dlg">
+<h3>Transifex Sync</h3>
+<div class="hint" id="tx-p"></div>
+<label>Resource<div class="kr"><select id="tx-r"></select><button id="tx-rf" type="button" title="Reload resources" aria-label="Reload resources"></button></div></label>
+<label>Transifex language code<input id="tx-l" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="vi, pt_BR, zh_CN"></label>
+<div class="hint" id="tx-lh" style="margin-top:4px"></div>
+<div class="hint" id="tx-s"></div>
+<div class="kr"><button id="tx-ds" type="button">Download source</button><button id="tx-dt" type="button">Download translations</button></div>
+<div class="kr"><button id="tx-push" type="button" class="p">Push translations</button></div>
+<div class="hint" style="margin-top:8px">Download source opens the resource's source file. Download translations imports the Transifex translations into the open file (with a preview). Push translations uploads the translations of the open file to Transifex.</div>
+<details id="tx-log" style="margin-top:10px"><summary id="tx-ls">Command log (0)</summary><pre id="tx-lg"></pre><div class="kr"><button id="tx-lc" type="button">Copy log</button><button id="tx-lx" type="button">Clear log</button></div></details>
+<div class="dr"><button id="tx-x" type="button">Close</button></div>
+</div></div>
 <div id="tst" class="cxt" role="status" aria-live="polite" hidden></div>
 <div id="lp" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="lp-h">
 <h3 id="lp-h">Target language</h3>
@@ -328,7 +357,7 @@ pct:'M7.5 11C9.43 11 11 9.43 11 7.5S9.43 4 7.5 4 4 5.57 4 7.5 5.57 11 7.5 11zm0-
 sg:'M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z'};
 const ic=k=>'<svg viewBox="0 0 24 24"><path d="'+IC[k]+'"/></svg>';
 ['prev','next','flt','cfg','bulk','menu'].forEach(k=>$(k==='cfg'?'cfgb':k==='menu'?'mnb':k).innerHTML=ic(k));
-[['open','Open file'],['imp','Import translations'],['save','Save'],['sv2','Save as strings.xml (Android)'],['close','Close file']].forEach(([k,t])=>{$(k).innerHTML=ic(k==='sv2'?'save':k)+'<span>'+t+'</span>'});   /* sv2 shares the save icon */
+[['open','Open file'],['imp','Import translations'],['save','Save'],['sv2','Save as strings.xml (Android)'],['lgm','Translation log'],['txm','Transifex Sync'],['close','Close file']].forEach(([k,t])=>{$(k).innerHTML=ic(k==='sv2'?'save':k==='txm'?'refresh':k==='lgm'?'note':k)+'<span>'+t+'</span>'});   /* sv2 shares the save icon */
 $('mnb').onclick=()=>{$('mn').hidden=false};
 $('mn-x').onclick=()=>{$('mn').hidden=true};
 $('mn').onclick=e=>{if(e.target===$('mn')||e.target.closest('#ml .mi'))$('mn').hidden=true};
@@ -440,7 +469,7 @@ const GQDEF='openai/gpt-oss-120b';
 const ORDEF='openai/gpt-4o-mini';
 /* models Groq has shut down: a stored choice or cached list that still has them is replaced / cleaned */
 const GQDEAD={'llama-3.3-70b-versatile':GQDEF,'llama-3.1-8b-instant':'openai/gpt-oss-20b'};
-const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage'};
+const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},tro:0};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('cfg')||'{}'))}catch(e){}
 delete CFG.pv;   /* a setting saved by an older version */
 CFG.qa=Object.assign({},QADEF,CFG.qa||{});
@@ -707,6 +736,7 @@ async function net(fn){
     catch(e){
       if(!retryable(e.status)||a>=3)throw e;
       const d=e.retryAfter||5000*Math.pow(2,a);
+      mtLog('  HTTP '+e.status+': waiting '+Math.ceil(d/1000)+' s before retry '+(a+1)+'/3');
       for(let sec=Math.ceil(d/1000);sec>0;sec--){if(onNet)onNet('Rate limited. Retrying in '+sec+'s...');await sleep(1000)}
     }
   }
@@ -727,7 +757,7 @@ fillLangs();
 try{const v=localStorage.getItem('tl');if(v)fillLangs(v)}catch(e){}
 const keepTl=()=>{try{localStorage.setItem('tl',$('tl').value)}catch(e){}};
 /* the <select id="tl"> stays as the single source of truth for the target language (the rest of the app reads it); the user only sees the button and the picker below */
-function tlSync(){$('tlb').innerHTML='<span>'+lesc($('tl').value)+'</span>';$('tlb').title='Target language: '+lnameOf($('tl').value)}
+function tlSync(){$('tlb').innerHTML='<span>'+lesc($('tl').value)+'</span>';$('tlb').title='Target language: '+lnameOf($('tl').value);txOnTl()}
 function lnameOf(c){const k=String(c).toLowerCase(),l=allLangs().find(x=>x[0].toLowerCase()===k);return l&&l[1]?l[1]+' ('+l[0]+')':c}
 const tlObs=new MutationObserver(()=>{$('tlb').hidden=$('tl').hidden});tlObs.observe($('tl'),{attributes:true,attributeFilter:['hidden']});
 $('tlb').hidden=$('tl').hidden;tlSync();
@@ -843,7 +873,12 @@ function parseStrings(txt,inh){   /* inh: a comment also applies to the followin
   }
   return res;
 }
-function buildStrings(){
+/* strings.xml units that are written together: the items of one <plurals> / <string-array>; every <string> stands alone (same grouping as buildStrings) */
+function strGroups(){const out=[];for(let i=0;i<units.length;){const u=units[i];let j=i+1;if(u.kind!=='s')while(j<units.length&&units[j].kind===u.kind&&units[j].name===u.name&&units[j].prod===u.prod)j++;out.push(units.slice(i,j));i=j}return out}
+const trDone=u=>cur(u).trim()!=='';
+/* Builds a new strings.xml from the units. tro: translated only (default: the Settings option): a <string> needs a translation and a <plurals> / <string-array> a translation in every item. */
+function buildStrings(tro){
+  const TRO=tro===undefined?!!CFG.tro:!!tro;
   /* keep the original <resources ...> start tag: it declares xmlns:xliff / xmlns:tools used by the strings (<xliff:g>), otherwise the saved file is not valid XML */
   const rm=/<resources\b(?:"[^"]*"|'[^']*'|[^>"'])*>/.exec(maskRaw(raw||'')),root=rm&&rm[0].slice(-2)!=='/>'?raw.slice(rm.index,rm.index+rm[0].length):'<resources>';
   const L=['<?xml version="1.0" encoding="utf-8"?>',root];
@@ -856,9 +891,9 @@ function buildStrings(){
     if(!CFG.xh&&trOf(u)==='no')continue;   /* Settings: hidden units are not exported */
     if(u.kind==='s'){if(has(cur(u)))L.push('    <string name="'+u.name+'"'+pa(u)+'>'+cur(u)+'</string>')}
     else if(u.kind==='p'){const it=g.filter(x=>has(cur(x)));
-      if(it.length){L.push('    <plurals name="'+u.name+'"'+pa(u)+'>');
+      if(TRO?it.length===g.length:it.length){L.push('    <plurals name="'+u.name+'"'+pa(u)+'>');
         it.forEach(x=>L.push('        <item quantity="'+x.sub+'">'+cur(x)+'</item>'));L.push('    </plurals>')}}
-    else if(g.some(x=>has(cur(x)))){L.push('    <string-array name="'+u.name+'"'+pa(u)+'>');
+    else if(TRO?g.every(x=>has(cur(x))):g.some(x=>has(cur(x)))){L.push('    <string-array name="'+u.name+'"'+pa(u)+'>');
       g.forEach(x=>L.push('        <item>'+(has(cur(x))?cur(x):x.rs)+'</item>'));L.push('    </string-array>')}
   }
   L.push('</resources>','');return L.join('\n');
@@ -970,7 +1005,12 @@ $('f2').onchange=async e=>{
   const mp=await readTranslations(txt);busy('');upd(true);
   if(!mp){await errorFlow(file.name,txt);return}
   const bmap=new Map();mp.forEach((v,k)=>{const i=k.indexOf('\u0001');if(i>0){const b=k.slice(0,i);if(!bmap.has(b))bmap.set(b,k)}});
-  const kOf=u=>{if(mode==='strings')return mp.has(ckey(u))?ckey(u):ckey(u,1);
+  /* XLIFF open: the array items / plural forms of its units are named name[i] / name:quantity, like the units of a strings.xml (see W_akeys) */
+  const AK=mode==='xliff'?W_akeys(units,raw):null,aki=new Map();if(AK)units.forEach((u,i)=>{if(AK[i])aki.set(u,AK[i])});
+  const kOf=u=>{
+    if(mode==='strings'){const k1=ckey(u),k2=ckey(u,1);return mp.has(k1)?k1:mp.has(k2)?k2:bmap.has(k1)?bmap.get(k1):bmap.has(k2)?bmap.get(k2):k2}   /* bmap: an XLIFF of several <file> keeps the file index after the key */
+    const ak=aki.get(u);
+    if(ak){if(u.fi!==undefined&&mp.has(ak+'\u0001'+u.fi))return ak+'\u0001'+u.fi;if(mp.has(ak))return ak;if(bmap.has(ak))return bmap.get(ak)}
     const ns=u.seg!==undefined?[...new Set([u.rn0,u.tid].filter(Boolean).map(n=>n+'#'+u.seg))]:[u.rn,u.id].filter(Boolean);   /* a segment is imported from the same segment (mid) of the other file */
     if(u.fi!==undefined)for(const n of ns){const s=n+'\u0001'+u.fi;if(mp.has(s))return s}   /* same file first */
     for(const n of ns)if(mp.has(n))return n;
@@ -1102,7 +1142,8 @@ function aiShow(e){
 function openCfg(){
   draft={};mdl={};GLd=null;uiEng='';
   $('c-theme').value=CFG.theme||'system';accDraft=ACCS.includes(CFG.accent)?CFG.accent:'sage';accUi();$('c-eng').value=CFG.eng;$('c-notes').value=CFG.gnotes;$('c-rpmf').value=CFG.rpmF;
-  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-ih').checked=!!CFG.ih;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
+  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-tro').checked=!!CFG.tro;$('c-ih').checked=!!CFG.ih;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
+  $('c-txt').value=CFG.txTok||'';$('c-txt').type='password';$('c-txl').value=CFG.txLink||'';
   $('cfg').hidden=false;aiShow(CFG.eng);
 }
 function applyCfg(persist=true){
@@ -1110,7 +1151,8 @@ function applyCfg(persist=true){
   const rp=(v,d)=>{v=String(v==null?'':v).trim();return v===''?d:Math.max(0,Math.floor(+v)||0)};
   for(const e in AIF){const f=AIF[e],d=draft[e];if(!d)continue;CFG[f.key]=d.key;CFG[f.model]=d.model||f.def;CFG[f.rpm]=rp(d.rpm,f.rpmDef)}
   CFG.rpmF=rp($('c-rpmf').value,30);
-  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
+  {const l=$('c-txl').value.trim();if(l!==(CFG.txLink||''))CFG.txRes='';CFG.txTok=$('c-txt').value.trim();CFG.txLink=l}
+  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.tro=$('c-tro').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
   for(const k in mdl)CFG[k]=mdl[k];
   if(persist){QV++;saveCfg()}
 }
@@ -2192,6 +2234,35 @@ function W_parse(txt,emit,ihc){
   if(buf.length)emit(buf);
   return {root,mode:'xliff',total};
 }
+/* Android kind of the units of an XLIFF 1.2 -> the key a translation is imported / found under. Same keys as ckey() of a strings.xml unit:
+   plural form: name:quantity (quantity from the context "name [other]" or "Form: Other"), array item: name[position in its run], anything else: null (its resname / id is the key).
+   Same rules as "Save as strings.xml": plurals = restype x-gettext-plurals or an x-plural-form context; array = a run of 2+ units with the same resname, or any run in an arrays.xml.
+   Without it every item of an array shares one resname (only the first would be found) and a plural form never meets name:quantity of a strings.xml.
+   Returns an array aligned with us. Self-contained: it is also copied into the worker (see workerSrc). */
+function W_akeys(us,txt){
+  const orig=[];{const mr=maskRaw(txt),rf=/<(?:[\w.\-]+:)?file(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;let fm;while((fm=rf.exec(mr)))orig.push(W_dec(ga(fm[1],'original')||''))}
+  const isArr=u=>String(orig[u.fi||0]||'').split(/[\\\/]/).pop().toLowerCase()==='arrays.xml';
+  const QS=/^(zero|one|two|few|many|other)$/;
+  const isPl=u=>u.seg===undefined&&(/x-gettext-plurals/i.test(u.rty||'')||(u.ctx||[]).some(c=>/^x-plural-form:/i.test(c)));
+  const qtyOf=u=>{
+    for(const c of u.ctx||[]){const m=/^source:\s*.*?\[\s*(\w+)\s*\]\s*$/i.exec(c);if(m&&QS.test(m[1].toLowerCase()))return m[1].toLowerCase()}
+    for(const c of u.ctx||[]){const m=/^x-plural-form:\s*Form:\s*(\w+)/i.exec(c);if(m&&QS.test(m[1].toLowerCase()))return m[1].toLowerCase()}
+    return '';
+  };
+  const same=(x,y)=>x.seg===undefined&&y.seg===undefined&&(x.fi||0)===(y.fi||0)&&x.rn===y.rn&&!!x.rn;
+  const out=new Array(us.length).fill(null);
+  for(let i=0;i<us.length;){
+    const u=us[i];
+    if(u.seg!==undefined||!u.rn){i++;continue}
+    if(isPl(u)){let j=i+1;while(j<us.length&&isPl(us[j])&&same(us[j],u))j++;
+      for(let z=i;z<j;z++){const q=qtyOf(us[z]);if(q)out[z]=u.rn+':'+q}
+      i=j;continue}
+    let j=i+1;while(j<us.length&&!isPl(us[j])&&same(us[j],u))j++;
+    if(j-i>1||isArr(u))for(let z=i;z<j;z++)out[z]=u.rn+'['+(z-i)+']';
+    i=j;
+  }
+  return out;
+}
 /* translations of a file chosen with "Import": [[key,text],...]
    Structure is searched in a copy with comments and CDATA blanked out (same length), so tags inside a <!-- comment --> or CDATA
    can neither start/end a unit nor supply a fake <target>; the text itself is always cut from the real file. */
@@ -2202,12 +2273,18 @@ function W_trans(txt){
   }else{
     const mr=maskRaw(txt),fre=/<(?:[\w.\-]+:)?file(?=[\s>\/])/g,fst=[];let fm;while((fm=fre.exec(mr)))fst.push(fm.index);
     let fp=0;   /* file index of the unit (ids are unique per <file>, not per document) */
+    /* Android arrays / plurals (plural markers, an arrays.xml, or consecutive units with one resname): their keys are name[i] / name:quantity, as in a strings.xml.
+       ak: position of the <trans-unit> (idx of W_parse) -> that key */
+    let ak=null,need=/x-gettext-plurals|x-plural-form|arrays\.xml/i.test(txt);
+    if(!need){const rt=/<(?:[\w.\-]+:)?trans-unit(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;let t,prev='';while((t=rt.exec(mr))){const n=ga(t[1],'resname')||'';if(n&&n===prev){need=true;break}prev=n}}
+    if(need){const us=[];W_parse(txt,c=>{for(const u of c)us.push(u)},0);const kk=W_akeys(us,txt);ak=new Map();us.forEach((u,i)=>{if(kk[i])ak.set(u.idx,kk[i])})}
+    let ui=0;
     const re=/<((?:[\w.\-]+:)?trans-unit)(?=[\s>\/])[\s\S]*?<\/\1\s*>/g,
       rAlt=/<((?:[\w.\-]+:)?)alt-trans\b[\s\S]*?<\/\1alt-trans\s*>/g;
     let m;
     while((m=re.exec(mr))){
       const bm=m[0],b=txt.slice(m.index,m.index+bm.length),st=START.exec(b),tg=st?st[0]:'';
-      const kn=ga(tg,'resname')||'',id=W_dec(ga(tg,'id')||''),k0=kn||id;
+      const kn=ga(tg,'resname')||'',id=W_dec(ga(tg,'id')||''),k0=(ak?ak.get(ui):null)||kn||id;ui++;
       while(fp<fst.length&&fst[fp]<m.index)fp++;
       const fk=b=>fst.length>1&&b?b+'\u0001'+Math.max(fp-1,0):b,k=fk(k0);   /* ids are unique per <file> in XLIFF 1.2 */
       const bmA=bm.replace(rAlt,x=>' '.repeat(x.length)),v=grabTagM(b,bmA,'target');
@@ -2296,7 +2373,7 @@ function W_main(){
 const workerSrc=()=>[
   'const ga='+ga,'const START='+START,'const maskRaw='+maskRaw,'const clen='+clen,'const ctxKeep='+ctxKeep,'const ctxLines='+ctxLines,
   'const ckey='+ckey,'const grabTagM='+grabTagM,'const endTag='+endTag,'const W_dec='+W_dec,'const txtOf='+txtOf,'const W_notes='+W_notes,'const txtlen='+txtlen,
-  parseStrings,W_root,segMrks,tagIn,segSplit,W_parse,W_trans,W_query,
+  parseStrings,W_root,segMrks,tagIn,segSplit,W_parse,W_akeys,W_trans,W_query,
   'const XNAME='+JSON.stringify(XNAME),'const NAME_RX='+NAME_RX,'const CLOSE_RX='+CLOSE_RX,'const ATTR_RX='+ATTR_RX,'const validCP='+validCP,
   checkXml,'('+W_main+')()'
 ].join(';\n');
@@ -2648,7 +2725,7 @@ async function geminiText(sys,prompt,json){
   const base={system_instruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:prompt}]}]};
   const send=b=>net(async()=>{const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(b)});if(retryable(r.status))throw httpErr(r);return r});
   let r=await send({...base,generationConfig:Object.assign({thinkingConfig:{thinkingLevel:'low'}},json?{responseMimeType:'application/json'}:{})});
-  if(r.status===400)r=await send(base);
+  if(r.status===400){mtLog('  HTTP 400: retrying without thinkingConfig');r=await send(base)}
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
   const c=j.candidates&&j.candidates[0];
@@ -2695,7 +2772,7 @@ async function geminiTest(){
   const base={contents:[{role:'user',parts:[{text:testPrompt(model)}]}]};
   const send=b=>net(async()=>{const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(b)});if(retryable(r.status))throw httpErr(r);return r});
   let r=await send({...base,generationConfig:{temperature:1,thinkingConfig:{thinkingLevel:'low'}}});
-  if(r.status===400)r=await send(base);
+  if(r.status===400){mtLog('  HTTP 400: retrying without thinkingConfig');r=await send(base)}
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
   const c=j.candidates&&j.candidates[0];
@@ -3035,31 +3112,71 @@ async function errorFlow(name,txt){
 async function exportStrings(){
   if(!doc||mode!=='xliff')return;
   const parse=x=>new DOMParser().parseFromString(xmlWrap(x),'application/xml');
-  const items=[],seen=new Set();
-  let empty=0,hidden=0,hiddenOut=0,dup=0,quoted=0;const badName=[],badXml=[];
+  /* <file original="..."> of each <file>, in order (u.fi is the index of the <file> a unit is in) */
+  const orig=[];{const mr=maskRaw(raw),rf=/<(?:[\w.\-]+:)?file(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;let fm;while((fm=rf.exec(mr)))orig.push(W_dec(ga(fm[1],'original')||''))}
+  const base=o=>String(o||'').split(/[\\\/]/).pop().toLowerCase();
+  const fileOf=u=>base(orig[u.fi||0]);
+  /* what each unit is: a plural form (restype x-gettext-plurals, quantity in the context "name [other]"), an item of an array (2+ consecutive units with
+     the same resname, or any run in an arrays.xml) or a plain string; the segments of one <trans-unit> make one string */
+  const QS=/^(zero|one|two|few|many|other)$/;
+  const isPl=u=>u.seg===undefined&&(/x-gettext-plurals/i.test(u.rty||'')||(u.ctx||[]).some(c=>/^x-plural-form:/i.test(c)));
+  const qtyOf=u=>{
+    for(const c of u.ctx||[]){const m=/^source:\s*.*?\[\s*(\w+)\s*\]\s*$/i.exec(c);if(m&&QS.test(m[1].toLowerCase()))return m[1].toLowerCase()}
+    for(const c of u.ctx||[]){const m=/^x-plural-form:\s*Form:\s*(\w+)/i.exec(c);if(m&&QS.test(m[1].toLowerCase()))return m[1].toLowerCase()}
+    return '';
+  };
+  const same=(x,y)=>x.seg===undefined&&y.seg===undefined&&(x.fi||0)===(y.fi||0)&&x.rn===y.rn&&!!x.rn;
+  const G=[];   /* {k:'s'|'a'|'p', us:[units]} in file order */
+  for(let i=0;i<units.length;){
+    const u=units[i];
+    if(u.seg!==undefined){const g=grpOf(u);if(g[0]===u)G.push({k:'s',us:[u]});i++;continue}
+    if(isPl(u)){let j=i+1;while(j<units.length&&isPl(units[j])&&same(units[j],u))j++;G.push({k:'p',us:units.slice(i,j)});i=j;continue}
+    let j=i+1;while(j<units.length&&!isPl(units[j])&&same(units[j],u))j++;
+    if(j-i>1||(fileOf(u)==='arrays.xml'&&u.rn)){G.push({k:'a',us:units.slice(i,j)});i=j;continue}
+    G.push({k:'s',us:[u]});i++;
+  }
+  const items=[],seen={s:new Set(),a:new Set(),p:new Set()};   /* android names are unique per resource type */
+  let empty=0,hidden=0,hiddenOut=0,dup=0,quoted=0,partial=0,noQty=0;const badName=[],badXml=[];
   let nIt=0;
-  for(const u of units){
-    if(++nIt%300===0){busy('Preparing export\u2026 '+nIt+' / '+units.length);await new Promise(r=>setTimeout(r,0))}
-    const hid=trOf(u)==='no';
+  for(const g of G){
+    nIt+=g.us.length;
+    if(nIt>=300){busy('Preparing export\u2026');nIt=0;await new Promise(r=>setTimeout(r,0))}
+    const u=g.us[0],hid=g.us.every(x=>trOf(x)==='no');
     if(hid&&!CFG.xh){hidden++;continue}
-    let c;
-    if(u.seg!==undefined){   /* the segments of one <trans-unit> make one string: exported once, from its first segment, joined by a space */
-      const g=grpOf(u);if(g[0]!==u)continue;
-      const parts=g.map(x=>cur(x).trim()?cur(x):(hid?x.rs||'':''));c=parts.every(t=>t.trim())?parts.join(' '):'';
-    }else{c=cur(u);if(hid&&!c.trim())c=u.rs||''}   /* a hidden unit usually has no translation: its source text is the value */
-    if(!c.trim()){empty++;continue}
+    const txt=x=>{let c;
+      if(x.seg!==undefined){   /* the segments of one <trans-unit> make one string: exported once, from its first segment, joined by a space */
+        const sg=grpOf(x);const parts=sg.map(y=>cur(y).trim()?cur(y):(hid?y.rs||'':''));c=parts.every(t=>t.trim())?parts.join(' '):'';
+      }else{c=cur(x);if((hid||trOf(x)==='no')&&!c.trim())c=x.rs||''}   /* a hidden unit usually has no translation: its source text is the value */
+      return c};
     const rnm=u.seg!==undefined?(u.rn0||''):(u.rn||'');
+    if(g.k==='s'){
+      const c=txt(u);
+      if(!c.trim()){empty++;continue}
+      if(!/^[A-Za-z_][A-Za-z0-9_.]*$/.test(rnm)){badName.push(rnm||u.id);continue}
+      if(seen.s.has(rnm)){dup++;continue}
+      const d=parse(c);if(d.querySelector('parsererror')){badXml.push(rnm);continue}
+      let text=c;{const t2=toAndroidQuotes(text);if(t2!==text){quoted++;text=t2}}   /* strings.xml needs \' and \" whatever the XLIFF used (plain quote, &apos; / &quot;) */
+      seen.s.add(rnm);items.push({k:'s',nm:rnm,hid,fi:u.fi||0,it:[['',text]]});if(hid)hiddenOut++;
+      continue;
+    }
+    /* <plurals> / <string-array>: written only when every item has a translation, a missing item would shift the positions of an array */
     if(!/^[A-Za-z_][A-Za-z0-9_.]*$/.test(rnm)){badName.push(rnm||u.id);continue}
-    if(seen.has(rnm)){dup++;continue}
-    const d=parse(c);if(d.querySelector('parsererror')){badXml.push(rnm);continue}
-    let text=c;
-    {const t2=toAndroidQuotes(text);if(t2!==text){quoted++;text=t2}}   /* strings.xml needs \' and \" whatever the XLIFF used (plain quote, &apos; / &quot;) */
-    seen.add(rnm);items.push([rnm,text,hid]);if(hid)hiddenOut++;
+    const cs=g.us.map(txt);
+    if(cs.some(c=>!c.trim())){partial++;continue}
+    if(seen[g.k].has(rnm)){dup++;continue}
+    const qs=g.k==='p'?g.us.map(qtyOf):[];
+    if(g.k==='p'&&(qs.some(q=>!q)||new Set(qs).size!==qs.length)){noQty++;continue}   /* every form needs its quantity, once */
+    if(cs.some(c=>parse(c).querySelector('parsererror'))){badXml.push(rnm);continue}
+    const it=cs.map((c,i)=>{const t2=toAndroidQuotes(c);if(t2!==c)quoted++;return[g.k==='p'?qs[i]:'',t2]});
+    seen[g.k].add(rnm);items.push({k:g.k,nm:rnm,hid,fi:u.fi||0,it});if(hid)hiddenOut++;
   }
   busy('');upd(true);
   if(!items.length){alert('Nothing to export: no translated, visible unit has a valid resname.');return}
-  const lines=[items.length+' strings will be exported.'];
+  const nS=items.filter(x=>x.k==='s').length,nA=items.filter(x=>x.k==='a').length,nP=items.filter(x=>x.k==='p').length;
+  const lines=[[nS?nS+' strings':'',nP?nP+' plurals':'',nA?nA+' arrays':''].filter(Boolean).join(', ')+' will be exported.'];
   if(empty)lines.push('Skipped (empty translation): '+empty);
+  if(partial)lines.push('Skipped (plurals / arrays with an untranslated item): '+partial);
+  if(noQty)lines.push('Skipped (plurals without a usable quantity for every form): '+noQty);
   if(hidden)lines.push('Skipped (hidden): '+hidden);
   if(hiddenOut)lines.push('Hidden, exported with translatable="false": '+hiddenOut);
   if(badName.length)lines.push('Skipped (resname missing or not a valid Android name): '+badName.length);
@@ -3070,15 +3187,22 @@ async function exportStrings(){
   /* declare the namespace prefixes the texts use (e.g. <xliff:g>), otherwise the generated file is not valid XML */
   const nsMap={},used=new Set();
   {const rx=/xmlns:([\w.\-]+)=("[^"]*"|'[^']*')/g;let m;while((m=rx.exec(_nsDecl)))nsMap[m[1]]=m[2];
-   items.forEach(([,t])=>{const r2=/<\/?([A-Za-z_][\w.\-]*):[\w.\-]/g;let q;while((q=r2.exec(t)))used.add(q[1])})}
+   items.forEach(x=>x.it.forEach(([,t])=>{const r2=/<\/?([A-Za-z_][\w.\-]*):[\w.\-]/g;let q;while((q=r2.exec(t)))used.add(q[1])}))}
   const nsAttr=[...used].filter(p=>nsMap[p]).map(p=>' xmlns:'+p+'='+nsMap[p]).join('');
   const L=['<?xml version="1.0" encoding="utf-8"?>','<resources'+nsAttr+'>'];
-  items.forEach(([nm,t,h])=>L.push('    <string name="'+nm+'"'+(h?' translatable="false"':'')+'>'+t+'</string>'));
+  items.forEach(x=>{
+    const tr=x.hid?' translatable="false"':'';
+    if(x.k==='s')L.push('    <string name="'+x.nm+'"'+tr+'>'+x.it[0][1]+'</string>');
+    else if(x.k==='a'){L.push('    <string-array name="'+x.nm+'"'+tr+'>');x.it.forEach(([,t])=>L.push('        <item>'+t+'</item>'));L.push('    </string-array>')}
+    else{L.push('    <plurals name="'+x.nm+'"'+tr+'>');x.it.forEach(([q,t])=>L.push('        <item quantity="'+q+'">'+t+'</item>'));L.push('    </plurals>')}
+  });
   L.push('</resources>','');
   const out=L.join('\n');
   if(new DOMParser().parseFromString(out,'application/xml').querySelector('parsererror')){alert('The generated strings.xml is not valid XML. Not exported.');return}
   const tl=(tlNow()||'').trim();
-  await saveFile(tl?'strings-'+tl+'.xml':'strings.xml',out);
+  /* an XLIFF made from one Android file (strings.xml, arrays.xml or plurals.xml) keeps that name */
+  const bs=[...new Set(items.map(x=>base(orig[x.fi])))],stem=bs.length===1&&/^(strings|arrays|plurals)\.xml$/.test(bs[0])?bs[0].slice(0,-4):'strings';
+  await saveFile(stem+(tl?'-'+tl:'')+'.xml',out);
 }
 /* XLIFF 1.2: edits the matching <trans-unit> in place */
 /* XLIFF 1.2: the state of an edited <target> follows its text: translated text is no longer "needs-translation", a cleared one is no longer "translated",
@@ -3200,17 +3324,312 @@ $('sv2').onclick=async()=>{if(!doc||mode!=='xliff'){alert('No XLIFF file open');
 $('save').onclick=async()=>{
   if(!doc){alert('No file open');return}
   let out,outName=name;
-  if(mode==='strings'){const pt=patchStrings();out=pt!==null?pt:buildStrings();outName=pt!==null?name:'strings-'+$('tl').value+'.xml'}   /* original file with the translations patched in; buildStrings only as a fallback */
+  if(mode==='strings'){
+    if(CFG.tro){out=buildStrings(true);outName='strings-'+$('tl').value+'.xml'}   /* translated only: a new file with just the translated strings, not the original one */
+    else{const pt=patchStrings();out=pt!==null?pt:buildStrings();outName=pt!==null?name:'strings-'+$('tl').value+'.xml'}   /* original file with the translations patched in; buildStrings only as a fallback */
+  }
   else out=buildXlf12();
   const chk=new DOMParser().parseFromString(out,'application/xml');
   if(chk.querySelector('parsererror')){alert('Your edits make the XML invalid (e.g. a bare & or < instead of &amp; / &lt;). Not saved.');return}
   if(mode==='xliff')out=withTgtLang(out,chk);
   await saveFile(outName,utf8Decl(out));   /* we always write UTF-8, so the XML declaration must say so */
 };
+/* ---------- Transifex Sync (REST API v3) ---------- */
+const TXAPI='https://rest.api.transifex.com',txSleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* project link: https://app.transifex.com/<org>/<project>/ (a #lang/resource hash is read too) or o:<org>:p:<project>[:r:<resource>] */
+function txParse(s){
+  s=String(s||'').trim();if(!s)return null;
+  let m=/^o:([\w.\-]+):p:([\w.\-]+)(?::r:([\w.\-]+))?$/.exec(s);
+  if(m)return{org:m[1],proj:m[2],res:m[3]||''};
+  let u;try{u=new URL(/^https?:\/\//i.test(s)?s:'https://'+s)}catch(e){return null}
+  if(!/(^|\.)transifex\.com$/i.test(u.hostname))return null;
+  const seg=u.pathname.split('/').filter(Boolean).map(decodeURIComponent);
+  if(seg.length<2||!/^[\w.\-]+$/.test(seg[0])||!/^[\w.\-]+$/.test(seg[1]))return null;
+  const h=/^#[^\/]+\/([^\/?]+)/.exec(u.hash);
+  return{org:seg[0],proj:seg[1],res:h&&/^[\w.\-]+$/.test(decodeURIComponent(h[1]))?decodeURIComponent(h[1]):''};
+}
+function txIds(){const p=txParse(CFG.txLink);return p?{org:p.org,proj:p.proj,res:p.res,pid:'o:'+p.org+':p:'+p.proj}:null}
+/* one request: the Capacitor app uses its native HTTP (no CORS), a browser uses fetch */
+async function txReq0(tok,method,url,body){
+  if(url.indexOf(TXAPI+'/')!==0)throw new Error('Refusing to send the token to '+url);
+  const headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.api+json'};
+  if(body!==undefined)headers['Content-Type']='application/vnd.api+json';
+  const C=window.Capacitor,P=C&&C.Plugins,native=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+  let status,text,ct;
+  if(native&&P&&P.CapacitorHttp){
+    const r=await P.CapacitorHttp.request({url,method,headers,data:body===undefined?undefined:JSON.stringify(body),responseType:'text'});
+    status=r.status;text=typeof r.data==='string'?r.data:JSON.stringify(r.data);
+    ct=(r.headers&&(r.headers['Content-Type']||r.headers['content-type']))||'';
+  }else{
+    let r;
+    try{r=await fetch(url,{method,headers,body:body===undefined?undefined:JSON.stringify(body)})}
+    catch(e){throw new Error('Network error or blocked by the browser (CORS): '+e.message)}
+    status=r.status;text=await r.text();ct=r.headers.get('content-type')||'';
+  }
+  let json=null;if(/json/i.test(ct)){try{json=JSON.parse(text)}catch(e){}}
+  if(status<200||status>=300){
+    const er=json&&json.errors&&json.errors[0];
+    const msg=(er&&(er.detail||er.title))||(status===401?'Invalid API token':status===403?'Access denied':status===404?'Not found':status===429?'Too many requests, try again later':'HTTP '+status);
+    const e=new Error(msg+' (HTTP '+status+')');e.status=status;throw e;
+  }
+  return{status,ct,text,json,file:!/json/i.test(ct)};
+}
+/* Command log: every request to Transifex and every step of a sync, with the time. The token is never written. */
+const TXLOG=[];
+const txLogLine=e=>{const d=new Date(e[0]),z=(n,w)=>String(n).padStart(w||2,'0');return '['+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())+'.'+z(d.getMilliseconds(),3)+'] '+e[1]};
+function txLogRender(){
+  $('tx-ls').textContent='Command log ('+TXLOG.length+')';
+  if(!$('tx-log').open)return;
+  const d=$('tx-lg');d.textContent=TXLOG.map(txLogLine).join('\n');d.scrollTop=d.scrollHeight;
+}
+function txLog(m){
+  m=String(m);const k=String(CFG.txTok||'').trim();if(k.length>5)m=m.split(k).join('***');
+  TXLOG.push([Date.now(),m]);if(TXLOG.length>400)TXLOG.shift();txLogRender();
+}
+async function txReq(tok,method,url,body){
+  const t0=Date.now(),path=url.indexOf(TXAPI)===0?url.slice(TXAPI.length):url;
+  const a=body&&body.data&&body.data.attributes,sz=a&&typeof a.content==='string'?' ['+a.content.length+' chars]':'';
+  try{
+    const r=await txReq0(tok,method,url,body);
+    txLog(method+' '+path+sz+' -> '+r.status+(r.file?' (file, '+r.text.length+' chars)':'')+' '+(Date.now()-t0)+' ms');
+    return r;
+  }catch(e){
+    txLog(method+' '+path+sz+' -> '+(e.status?'HTTP '+e.status+': '+e.message.replace(/ \(HTTP \d+\)$/,''):'ERROR: '+e.message)+' '+(Date.now()-t0)+' ms');
+    throw e;
+  }
+}
+const txErrs=a=>{const e=a&&a.errors;return e&&e.length?e.map(x=>x.detail||x.title||x.code).filter(Boolean).join('; '):''};
+/* create an async job, then poll it until it is done; a finished download answers with the file itself */
+async function txJob(tok,type,attrs,rel){
+  const r=await txReq(tok,'POST',TXAPI+'/'+type,{data:{type,attributes:attrs,relationships:rel}});
+  const d=r.json&&r.json.data;if(!d||!d.id)throw new Error('Unexpected answer from Transifex');
+  let url=r.json.links&&r.json.links.self;if(!url||url.indexOf(TXAPI+'/')!==0)url=TXAPI+'/'+type+'/'+d.id;
+  txLog('Job created: '+type+' '+d.id);
+  for(let i=0;i<90;i++){
+    await txSleep(i<3?700:1500);
+    const p=await txReq(tok,'GET',url);
+    if(p.file)return p.text;
+    const a=p.json&&p.json.data&&p.json.data.attributes||{},st=a.status;
+    txLog('  job '+(st||'?'));
+    if(st==='failed')throw new Error(txErrs(a)||'The job failed');
+    if(st==='succeeded')return a;
+  }
+  throw new Error('Timed out waiting for Transifex');
+}
+async function txResources(tok,pid){
+  const out=[];let url=TXAPI+'/resources?filter[project]='+encodeURIComponent(pid);
+  for(let i=0;i<30&&url;i++){
+    const j=(await txReq(tok,'GET',url)).json||{};
+    (j.data||[]).forEach(d=>{const a=d.attributes||{},f=d.relationships&&d.relationships.i18n_format&&d.relationships.i18n_format.data;out.push({id:d.id,name:a.name||a.slug||d.id,slug:a.slug||'',fmt:(f&&f.id)||''})});
+    url=(j.links&&j.links.next)||'';
+  }
+  return out;
+}
+let TXR=[],TXK='';
+function txCur(){return TXR.find(r=>r.id===$('tx-r').value)||null}
+function txFill(){
+  const sel=$('tx-r'),ids=txIds();sel.innerHTML='';
+  TXR.forEach(r=>sel.add(new Option(r.name+(r.slug&&r.slug!==r.name?' ('+r.slug+')':''),r.id)));
+  const want=CFG.txRes||(ids&&ids.res?ids.pid+':r:'+ids.res:'');
+  if(want&&TXR.some(r=>r.id===want))sel.value=want;else if(TXR.length)sel.value=TXR[0].id;
+}
+async function txRun(msg,fn){
+  const bs=['tx-ds','tx-dt','tx-push','tx-rf'].map(i=>$(i));bs.forEach(b=>b.disabled=true);$('tx-s').textContent=msg;
+  txLog('# '+msg.replace(/\u2026$/,''));
+  try{const r=await fn();txLog(r===false?'# finished with errors':'# OK');return r}catch(e){txLog('! '+e.message);alert('Transifex: '+e.message);return null}
+  finally{bs.forEach(b=>b.disabled=false);$('tx-s').textContent=''}
+}
+async function txLoadRes(){
+  const ids=txIds();if(!ids)return;
+  txLog('Load resources '+ids.pid);
+  let bad=false;
+  await txRun('Loading resources\u2026',async()=>{
+    try{TXR=await txResources(CFG.txTok.trim(),ids.pid);TXK=ids.pid}
+    catch(e){
+      txLog('! '+e.message);bad=true;
+      TXR=ids.res?[{id:ids.pid+':r:'+ids.res,name:ids.res,slug:ids.res,fmt:''}]:[];TXK=ids.pid;
+      alert('Transifex: could not list the resources ('+e.message+')'+(TXR.length?'\n\nUsing the resource from the project link.':''));
+    }
+    txFill();
+    if(!TXR.length)$('tx-s').textContent='';
+    return bad?false:undefined;
+  });
+  if(!TXR.length)$('tx-s').textContent='No resources found in this project';
+}
+const txLangOf=c=>String(c||'').trim().replace(/-/g,'_');
+/* the code typed for a target language is remembered, and offered again the next time that language is selected */
+/* The Transifex language code is linked with the target-language selector (#tl):
+   - choosing another target language fills the code (the one remembered for it, else the same code with _ instead of -);
+   - typing the code of a listed language switches the selector to it; a new valid code can be added as a custom language;
+   - a code that differs from the default is remembered for the language it was typed for.
+   An XLIFF that names its own target-language dictates the language, so there the selector is not involved. */
+const txFollowsTl=()=>!(mode!=='strings'&&doc&&langs().tlr);
+const txBase=()=>txFollowsTl()?$('tl').value:langs().tlr;
+const txLangMem=()=>{const m=CFG.txLangs&&typeof CFG.txLangs==='object'?CFG.txLangs:{},b=txBase();return m[b]||txLangOf(b)};
+function txLangSave(){
+  const c=txLangOf($('tx-l').value),b=txBase();if(!c)return;
+  if(!CFG.txLangs||typeof CFG.txLangs!=='object')CFG.txLangs={};
+  if(c===txLangOf(b)){if(b in CFG.txLangs){delete CFG.txLangs[b];saveCfg()}}
+  else if(CFG.txLangs[b]!==c){CFG.txLangs[b]=c;saveCfg()}
+}
+let TXLOCK=false;
+function txSetTl(code){TXLOCK=true;try{$('tl').value=code;keepTl();tlSync()}finally{TXLOCK=false}}
+function txOnTl(){if($('tx').hidden||TXLOCK)return;$('tx-l').value=txLangMem()}   /* called by tlSync: the selector changed */
+const txMatch=v=>{const a=txLangOf(v).replace(/_/g,'-').toLowerCase();return allLangs().find(l=>l[0].toLowerCase()===a)||null};
+function txOpen(){
+  const ids=txIds();
+  if(!(CFG.txTok||'').trim()||!ids){alert('Enter your Transifex API token and project link in Settings first');openCfg();return}
+  $('tx-p').textContent='Project: '+ids.org+' / '+ids.proj;
+  $('tx-l').value=txLangMem();
+  $('tx-lh').textContent=txFollowsTl()?'Linked with the target language selector: changing one updates the other.':'Taken from the target language of the open XLIFF file.';
+  $('tx').hidden=false;
+  if(TXK!==ids.pid)TXR=[];
+  if(TXR.length)txFill();else txLoadRes();
+}
+function txCheck(){
+  const r=txCur(),l=txLangOf($('tx-l').value);
+  if(!r){alert('Choose a resource first');return null}
+  if(!/^[A-Za-z]{2,3}(?:_[A-Za-z0-9]+)*$/.test(l)){alert('Enter the Transifex language code, e.g. vi, pt_BR or zh_CN');return null}
+  txLangSave();return{r,l};
+}
+function txBuildOut(){
+  let out;
+  if(mode==='strings')out=buildStrings(true);   /* translated only, whatever the Settings option says: an untranslated entry would reach Transifex as source text */
+  else out=buildXlf12();
+  const chk=new DOMParser().parseFromString(out,'application/xml');
+  if(chk.querySelector('parsererror')){alert('Your edits make the XML invalid (e.g. a bare & or < instead of &amp; / &lt;). Nothing was pushed.');return null}
+  if(mode==='xliff')out=withTgtLang(out,chk);
+  return utf8Decl(out);
+}
+$('txm').onclick=txOpen;
+$('tx-x').onclick=()=>{$('tx').hidden=true};
+$('tx-log').ontoggle=txLogRender;
+$('tx-lx').onclick=()=>{TXLOG.length=0;txLogRender()};
+$('tx-lc').onclick=async()=>{
+  const t=TXLOG.map(txLogLine).join('\n');if(!t){alert('The log is empty');return}
+  try{await navigator.clipboard.writeText(t);alert('Log copied')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();alert(ok?'Log copied':'Could not copy the log')}
+};
+$('tx-rf').innerHTML=ic('refresh');$('c-txe').innerHTML=ic('eye');
+$('tx-rf').onclick=txLoadRes;
+$('tx-l').oninput=()=>{if(!txFollowsTl())return;const m=txMatch($('tx-l').value);if(m&&m[0]!==$('tl').value)txSetTl(m[0])};
+$('tx-l').onchange=()=>{
+  const v=$('tx-l').value,a=txLangOf(v).replace(/_/g,'-');
+  if(txFollowsTl()&&a){
+    const m=txMatch(v);
+    if(m){if(m[0]!==$('tl').value)txSetTl(m[0])}
+    else if(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(a)&&confirm('Add "'+a+'" to the target languages, so machine translation uses it too?\n\nCancel keeps the current target language and only remembers this Transifex code for it.')){
+      CL.push([a,'']);saveCL();TXLOCK=true;try{fillLangs(a);keepTl();tlSync()}finally{TXLOCK=false}
+    }
+  }
+  txLangSave();
+};
+$('tx-r').onchange=()=>{CFG.txRes=$('tx-r').value;saveCfg()};
+$('c-txe').onclick=()=>{const k=$('c-txt');k.type=k.type==='password'?'text':'password'};
+$('c-txtest').onclick=async()=>{
+  const tok=$('c-txt').value.trim(),p=txParse($('c-txl').value);
+  if(!tok){alert('Enter your Transifex API token first');return}
+  if(!p){alert('Enter a valid project link, e.g. https://app.transifex.com/my-org/my-project/');return}
+  txLog('Test connection o:'+p.org+':p:'+p.proj);
+  const b=$('c-txtest');b.disabled=true;
+  try{const r=await txReq(tok,'GET',TXAPI+'/projects/o:'+p.org+':p:'+p.proj),a=r.json&&r.json.data&&r.json.data.attributes;alert('Connected to Transifex: '+((a&&a.name)||p.proj))}
+  catch(e){alert('Failed: '+e.message)}
+  b.disabled=false;
+};
+$('tx-ds').onclick=async()=>{
+  const c=txCheck();if(!c)return;
+  if(doc&&edited()&&!confirm('Replace the open file with the source from Transifex? Unsaved changes will be lost.'))return;
+  txLog('Download source '+c.r.id);
+  const t=await txRun('Downloading source\u2026',()=>txJob(CFG.txTok.trim(),'resource_strings_async_downloads',{content_encoding:'text',file_type:'default'},{resource:{data:{type:'resources',id:c.r.id}}}));
+  if(typeof t!=='string')return;
+  const x=t.replace(/^\uFEFF/,''),isRes=/<resources[\s>]/.test(x);
+  $('tx').hidden=true;
+  await loadText(x,isRes?'strings.xml':((c.r.slug||'source')+'.xlf'));
+};
+$('tx-dt').onclick=async()=>{
+  if(!doc){alert('Open a file or download the source first, then download the translations into it');return}
+  const c=txCheck();if(!c)return;
+  txLog('Download translations '+c.r.id+' ['+c.l+']');
+  const t=await txRun('Downloading translations\u2026',()=>txJob(CFG.txTok.trim(),'resource_translations_async_downloads',{content_encoding:'text',file_type:'default',mode:'default',pseudo:false},{resource:{data:{type:'resources',id:c.r.id}},language:{data:{type:'languages',id:'l:'+c.l}}}));
+  if(typeof t!=='string')return;
+  const x=t.replace(/^\uFEFF/,'');
+  if(!x.trim()){alert('Transifex returned an empty file for '+c.l);return}
+  $('tx').hidden=true;
+  const f=new File([x],'transifex-'+c.l+(/<resources[\s>]/.test(x)?'.xml':'.xlf'),{type:'text/xml'});
+  await $('f2').onchange({target:{files:[f],value:''}});   /* the same preview / fill / overwrite flow as Import translations */
+};
+$('tx-push').onclick=async()=>{
+  if(!doc){alert('No file open');return}
+  const c=txCheck();if(!c)return;
+  const out=txBuildOut();if(out===null)return;
+  let n=0,skU=0,skG=0;   /* translated units that go, untranslated <string>s / units left out, plurals / arrays with an untranslated item left out */
+  if(mode==='strings'){
+    strGroups().forEach(g=>{
+      if(!CFG.xh&&trOf(g[0])==='no')return;
+      if(g[0].kind==='s'){if(trDone(g[0]))n++;else skU++}
+      else if(g.every(trDone))n+=g.length;else skG++;
+    });
+  }else units.forEach(u=>{if(trOf(u)==='no')return;if(trDone(u))n++;else skU++});
+  if(!n){alert('There are no translated strings to push');return}
+  if(!confirm('Push '+n+' translated strings of "'+name+'" to Transifex?\n\nResource: '+c.r.name+'\nLanguage: '+c.l+'\n'+(skU?'\nNot pushed (untranslated): '+skU:'')+(skG?'\nNot pushed (plurals / arrays with an untranslated item): '+skG:'')+'\n\nExisting translations of this language on Transifex may be overwritten.'))return;
+  txLog('Push translations '+c.r.id+' ['+c.l+'] '+n+' translated'+(skU?', '+skU+' untranslated skipped':'')+(skG?', '+skG+' plurals/arrays skipped':''));
+  const ft=mode==='strings'||!c.r.fmt||/XLIFF/i.test(c.r.fmt)?'default':'xliff';
+  const a=await txRun('Pushing translations\u2026',()=>txJob(CFG.txTok.trim(),'resource_translations_async_uploads',{content:out,content_encoding:'text',file_type:ft},{resource:{data:{type:'resources',id:c.r.id}},language:{data:{type:'languages',id:'l:'+c.l}}}));
+  if(a===null)return;
+  const d=a&&a.details,info=d&&typeof d==='object'?Object.entries(d).filter(e=>typeof e[1]==='number').map(e=>e[0].replace(/_/g,' ')+': '+e[1]).join(', '):'';
+  alert('Translations pushed to Transifex ('+c.l+')'+(info?'\n'+info:''));
+};
+/* ---------- Machine translation command log ---------- */
+/* Every request to a translation engine (Google free, MyMemory, Gemini, Groq, OpenRouter) with its time, duration, size and result, and every retry
+   after a rate limit. It is kept in memory only; API keys are never written. */
+const MTLOG=[];
+const mtClip=(t,n)=>{t=String(t==null?'':t).replace(/\s+/g,' ').trim();n=n||70;return t.length>n?t.slice(0,n-1)+'\u2026':t};
+function mtLogRender(){
+  if($('mtl').hidden)return;
+  const d=$('mtl-lg'),near=d.scrollHeight-d.scrollTop-d.clientHeight<40;
+  d.textContent=MTLOG.map(txLogLine).join('\n');
+  $('mtl-n').textContent=MTLOG.length+' lines (the last 1500 are kept, nothing is saved when the page closes).';
+  if(near)d.scrollTop=d.scrollHeight;
+}
+function mtLog(m){
+  m=String(m);[CFG.gkey,CFG.qkey,CFG.okey].forEach(k=>{k=String(k||'').trim();if(k.length>5)m=m.split(k).join('***')});
+  MTLOG.push([Date.now(),m]);if(MTLOG.length>1500)MTLOG.shift();mtLogRender();
+}
+/* wraps an async function: head(...args) is logged when it starts, then the duration and tail(result, ...args) or the error */
+function mtTrace(f,head,tail){
+  return async function(...a){
+    const t0=Date.now();mtLog(head(...a));
+    try{const r=await f.apply(this,a);mtLog('  ok '+(Date.now()-t0)+' ms'+(tail?' \u00b7 '+tail(r,...a):''));return r}
+    catch(e){mtLog('  ERROR '+(Date.now()-t0)+' ms: '+e.message);throw e}
+  };
+}
+const mtModel=e=>e==='gemini'?(CFG.gmodel||DEFMODEL).trim():(CFG[AIF[e].model]||AIF[e].def).trim();
+gtx=mtTrace(gtx,(q,sl,tl)=>'> google (free) '+sl+' > '+tl+', '+q.length+' chars',r=>r.length+' chars');
+mym=mtTrace(mym,(q,sl,tl)=>'> mymemory '+sl+' > '+tl+', '+q.length+' chars',r=>r.length+' chars');
+geminiText=mtTrace(geminiText,(sys,prompt,json)=>'> gemini '+mtModel('gemini')+(json?' (json)':'')+', prompt '+(sys.length+prompt.length)+' chars',r=>r.length+' chars');
+oaiChat=mtTrace(oaiChat,(e,m)=>'> '+e+' '+mtModel(e)+', prompt '+m.reduce((n,x)=>n+String(x.content).length,0)+' chars',r=>r.length+' chars');
+geminiTest=mtTrace(geminiTest,()=>'# test connection: gemini '+mtModel('gemini'),r=>'"'+mtClip(r,100)+'"');
+oaiTest=mtTrace(oaiTest,e=>'# test connection: '+e+' '+mtModel(e),r=>'"'+mtClip(r,100)+'"');
+machine=mtTrace(machine,(src,u)=>'# translate '+(u&&u.id!==undefined?u.id+' ':'')+'['+src.length+' chars] "'+mtClip(src)+'" with '+CFG.eng,
+  r=>'"'+mtClip(r&&r.text)+'"'+(r&&r.warn?' (placeholder warning)':''));
+machineMulti=mtTrace(machineMulti,(src,u,n)=>'# alternatives (up to '+n+') '+(u&&u.id!==undefined?u.id+' ':'')+'"'+mtClip(src)+'" with '+CFG.eng,r=>(Array.isArray(r)?r.length:'?')+' alternatives');
+machineBatch=mtTrace(machineBatch,list=>'# batch of '+list.length+' units with '+CFG.eng,r=>(Array.isArray(r)?r.filter(Boolean).length+' / '+r.length:'?')+' translated');
+listGemini=mtTrace(listGemini,()=>'# model list: gemini',r=>r.length+' models');
+listGroq=mtTrace(listGroq,()=>'# model list: groq',r=>r.length+' models');
+listOpenRouter=mtTrace(listOpenRouter,()=>'# model list: openrouter',r=>r.length+' models');
+AIF.gemini.list=listGemini;AIF.groq.list=listGroq;AIF.openrouter.list=listOpenRouter;   /* AIF holds its own references */
+$('lgm').onclick=()=>{$('mtl').hidden=false;mtLogRender();const d=$('mtl-lg');d.scrollTop=d.scrollHeight};
+$('mtl-x').onclick=()=>{$('mtl').hidden=true};
+$('mtl-lx').onclick=()=>{MTLOG.length=0;mtLogRender()};
+$('mtl-lc').onclick=async()=>{
+  const t=MTLOG.map(txLogLine).join('\n');if(!t){alert('The log is empty');return}
+  try{await navigator.clipboard.writeText(t);alert('Log copied')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();alert(ok?'Log copied':'Could not copy the log')}
+};
 document.querySelectorAll('#c-acc .sw').forEach(b=>b.title=b.getAttribute('aria-label'));
 [['q','Search'],['sz','Units per page'],['sa','Select all shown'],['so','Sort order']].forEach(([i,t])=>$(i).setAttribute('aria-label',t));
 document.querySelectorAll('.dlg').forEach(d=>{d.setAttribute('role','dialog');d.setAttribute('aria-modal','true')});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const [d,b] of [['lp','lp-x'],['mn','mn-x'],['ms','ms-c'],['mtm','mtm-c'],['cm','cm-c'],['gm','gm-c'],['ip','ip-c'],['rp','rp-c'],['bm','bclose'],['cfg','c-cancel']])if(!$(d).hidden){e.preventDefault();$(b).click();return}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const [d,b] of [['mtl','mtl-x'],['tx','tx-x'],['lp','lp-x'],['mn','mn-x'],['ms','ms-c'],['mtm','mtm-c'],['cm','cm-c'],['gm','gm-c'],['ip','ip-c'],['rp','rp-c'],['bm','bclose'],['cfg','c-cancel']])if(!$(d).hidden){e.preventDefault();$(b).click();return}});
 addEventListener('beforeunload',e=>{if(doc&&edited()){e.preventDefault();e.returnValue=''}});
 sessCheck();
 let lastW=innerWidth,rz;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rz);rz=setTimeout(()=>{if(VS.on)vsResize();else fitAll([...document.querySelectorAll('#list .u')])},150)});
