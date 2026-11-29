@@ -47,6 +47,14 @@ A mobile-first localization app that fits right in your pocket. Open a file, tra
 - **Faster bulk translation:** merge several units into one request (2 to 30), with automatic retry of any unit that comes back incomplete.
 - **Rate limit and model list:** set requests per minute, load the available models from the server, and test the connection.
 
+### Transifex Sync
+- **Transifex REST API v3:** connect a project with an API token and a Transifex project URL (`https://app.transifex.com/<org>/<project>/`) or project identifier (`o:<org>:p:<project>`). The token is stored on the device and sent only to Transifex.
+- **Choose a resource and language:** load the project's resources, select the target language, and use the corresponding Transifex language code (for example, `vi`, `pt_BR` or `zh_CN`). Language selection can stay linked to the editor's target language.
+- **Download source:** fetch the selected resource's source file and open it in the editor.
+- **Download translations:** import the selected language's translations into the currently open file through the import preview, where you can fill empty units or apply overwrites.
+- **Push translations:** upload translated content from the open `strings.xml` or XLIFF 1.2 file to the selected resource. Untranslated entries are skipped; Android string arrays and plurals are pushed only when every item in the group has a translation. Existing translations for that language may be overwritten.
+- **Sync log:** inspect API requests, job progress, response status and timing, or copy and clear the log. The API token is not included in log entries.
+
 ### Search, filters and sorting
 - **Search** keys, IDs, source, context, notes and translation text, each scope switchable, with optional regex and filters for string arrays and plurals.
 - **15 sort orders:** edited, machine-translated, QA issues, clipboard, unapproved, hidden, untranslated, same as source, longest or shortest source or target, over max length and `formatted="false"`.
