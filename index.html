@@ -278,8 +278,8 @@ body.busy,body.busy *{cursor:progress}
 <div id="tx" hidden><div class="dlg">
 <h3>Transifex Sync</h3>
 <div class="hint" id="tx-p"></div>
-<label>Resource<div class="kr"><select id="tx-r"></select><button id="tx-rf" type="button" title="Reload resources" aria-label="Reload resources"></button></div></label>
-<label>Transifex language code<input id="tx-l" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="vi, pt_BR, zh_CN"></label>
+<label>Resource<div class="kr"><select id="tx-r"></select><button id="tx-rf" type="button" title="Reload resources and languages" aria-label="Reload resources and languages"></button></div></label>
+<label>Language<select id="tx-pl"></select></label><input id="tx-l" type="hidden">
 <div class="hint" id="tx-lh" style="margin-top:4px"></div>
 <div class="hint" id="tx-s"></div>
 <div class="kr"><button id="tx-ds" type="button">Download source</button><button id="tx-dt" type="button">Download translations</button></div>
@@ -299,7 +299,7 @@ body.busy,body.busy *{cursor:progress}
 <div class="dr"><button id="lp-x" type="button">Close</button></div></div></div>
 <div id="bm" hidden><div class="dlg"><h3>Selected units</h3><div id="bl"></div><div class="dr"><button id="bclose" type="button">Close</button></div></div></div>
 <div id="ip" hidden><div class="dlg"><h3>Import preview</h3><div id="ips" class="hint"></div><div id="ipl"></div><div class="dr"><button id="ip-c" type="button">Cancel</button><button id="ip-fill" type="button"></button><button id="ip-all" type="button" class="p"></button></div></div></div>
-<div id="rp" hidden><div class="dlg"><h3>XML errors</h3><div id="rps" class="hint"></div><div id="rpl"></div><div class="dr"><button id="rp-c" type="button">No</button><button id="rp-a" type="button" class="p">Save as .txt</button></div></div></div>
+<div id="rp" hidden><div class="dlg"><h3>XML errors</h3><div id="rps" class="hint"></div><div id="rpl"></div><div class="dr"><button id="rp-d" type="button" hidden>Download file</button><button id="rp-c" type="button">No</button><button id="rp-a" type="button" class="p">Save as .txt</button></div></div></div>
 <div id="sr" hidden><div class="dlg"><h3>Restore previous session?</h3><div id="sr-i" class="hint"></div><div class="hint">Your edits, approvals and clipboards from the last session were kept on this device.</div><div class="dr"><button id="sr-d" type="button">Discard</button><button id="sr-r" type="button" class="p">Restore</button></div></div></div>
 <div id="cm" hidden><div class="dlg"><h3 id="cm-h">Clipboard</h3><div id="cm-i" class="hint"></div><div id="cm-l"></div><div class="dr"><button id="cm-c" type="button">Close</button><button id="cm-s" type="button" class="p">Save current</button></div></div></div>
 <div id="gm" hidden><div class="dlg"><h3>Glossary columns</h3><div id="gm-i" class="hint"></div><label>Delimiter<select id="gm-d"><option value="&#9;">Tab</option><option value=",">Comma</option><option value=";">Semicolon</option></select></label><label class="ck"><input type="checkbox" id="gm-h"> First row is a header</label><label>Source column<select id="gm-s"></select></label><label>Target column<select id="gm-t"></select></label><div id="gm-p"></div><div class="dr"><button id="gm-c" type="button">Cancel</button><button id="gm-ok" type="button" class="p">Import</button></div></div></div>
@@ -3086,7 +3086,7 @@ function checkXml(txt){
   return errs;
 }
 const errLines=errs=>{const seen=new Set(),out=[];errs.forEach(e=>{if(!seen.has(e.line)){seen.add(e.line);out.push(e.full)}});return out};
-function showErrors(name,lines){
+function showErrors(name,lines,pulled){
   return new Promise(res=>{
     const q=$('rps');q.className='';q.style.cssText='font-size:16px;font-weight:600;color:var(--fg);margin:8px 0 4px';
     q.textContent='Save the '+lines.length+' error line'+(lines.length===1?'':'s')+' to a .txt file?';
@@ -3095,6 +3095,7 @@ function showErrors(name,lines){
     if(lines.length>200){const d=document.createElement('div');d.className='pi';d.textContent='\u2026 +'+(lines.length-200)+' more';L.appendChild(d)}
     const done=v=>{$('rp').hidden=true;res(v)};
     $('rp-c').onclick=()=>done(false);$('rp-a').onclick=()=>done(true);
+    const d2=$('rp-d');d2.hidden=!pulled;d2.onclick=()=>{if(pulled)saveFile(pulled.name,pulled.text,'text/xml')};   /* saves the raw file and keeps the dialog open */
     $('rp').hidden=false;
   });
 }
@@ -3104,9 +3105,14 @@ async function errorFlow(name,txt){
   try{errs=(await wCall({t:'check',txt})).errs}catch(e){errs=null}
   if(!errs||!errs.length)errs=checkXml(txt);   /* second pass on the main thread also reports the browser parser's message */
   busy('');upd(true);
-  if(!errs.length){alert('This file is not valid XML, but the problem could not be located.');return}
+  const pulled=TXRAW&&TXRAW.name===name?TXRAW:null;   /* the file just pulled from Transifex */
+  if(!errs.length){
+    if(pulled&&confirm('This file is not valid XML, but the problem could not be located.\n\nDownload the file pulled from Transifex?'))await saveFile(pulled.name,pulled.text,'text/xml');
+    else if(!pulled)alert('This file is not valid XML, but the problem could not be located.');
+    return;
+  }
   const lines=errLines(errs);
-  if(await showErrors(name,lines))await saveFile(name.replace(/\.[^.]*$/,'')+'-errors.txt',lines.join('\n')+'\n','text/plain');
+  if(await showErrors(name,lines,pulled))await saveFile(name.replace(/\.[^.]*$/,'')+'-errors.txt',lines.join('\n')+'\n','text/plain');
 }
 /* ---------- Export as strings.xml (XLIFF mode) ---------- */
 async function exportStrings(){
@@ -3425,7 +3431,49 @@ async function txResources(tok,pid){
   }
   return out;
 }
-let TXR=[],TXK='';
+/* languages of the project: GET /projects/<id>/relationships/languages -> [{type:'languages', id:'l:vi'}, ...] */
+async function txProjLangs(tok,pid){
+  const out=[];let url=TXAPI+'/projects/'+encodeURIComponent(pid)+'/relationships/languages';
+  for(let i=0;i<30&&url;i++){
+    const j=(await txReq(tok,'GET',url)).json||{};
+    (j.data||[]).forEach(d=>{const c=String(d.id||'').replace(/^l:/,'');if(c&&out.indexOf(c)<0)out.push(c)});
+    url=(j.links&&j.links.next)||'';
+  }
+  return out.sort((a,b)=>a.localeCompare(b));
+}
+let TXR=[],TXK='',TXL=[],TXLK='',TXRAW=null;   /* TXRAW: {name,text} of the file pulled from Transifex, only while it is being opened */
+async function txLoadLangs(){
+  const ids=txIds();if(!ids)return;
+  txLog('Load project languages '+ids.pid);
+  try{TXL=await txProjLangs(CFG.txTok.trim(),ids.pid);TXLK=ids.pid;txLog('  '+TXL.length+' language(s)')}
+  catch(e){txLog('! '+e.message);TXL=[];TXLK=''}
+  txPlFill();
+}
+function txPlFill(){
+  const sel=$('tx-pl');if(!sel)return;
+  sel.innerHTML='';
+  if(!TXL.length){sel.add(new Option('No languages loaded \u2014 use the reload button',''));return}
+  sel.add(new Option('Choose a language ('+TXL.length+')\u2026',''));
+  TXL.forEach(c=>{const m=txMatch(c);sel.add(new Option(c+(m&&m[1]?' \u2014 '+m[1]:''),c))});
+  txPlSync();
+}
+function txPlSync(){
+  const sel=$('tx-pl');if(!sel||!sel.options.length)return;
+  const v=txLangOf($('tx-l').value).toLowerCase(),h=TXL.find(x=>x.toLowerCase()===v);sel.value=h||'';
+}
+/* a language picked from the project list: same effect as typing its code (the selector follows; an unknown code is added as a custom language) */
+function txPickLang(c){
+  if(!c)return;
+  $('tx-l').value=c;
+  if(txFollowsTl()){
+    const a=c.replace(/_/g,'-'),m=txMatch(c);
+    if(m){if(m[0]!==$('tl').value)txSetTl(m[0])}
+    else if(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(a)){
+      CL.push([a,'']);saveCL();TXLOCK=true;try{fillLangs(a);keepTl();tlSync()}finally{TXLOCK=false}
+    }
+  }
+  txLangSave();txPlSync();
+}
 function txCur(){return TXR.find(r=>r.id===$('tx-r').value)||null}
 function txFill(){
   const sel=$('tx-r'),ids=txIds();sel.innerHTML='';
@@ -3451,6 +3499,7 @@ async function txLoadRes(){
       alert('Transifex: could not list the resources ('+e.message+')'+(TXR.length?'\n\nUsing the resource from the project link.':''));
     }
     txFill();
+    await txLoadLangs();
     if(!TXR.length)$('tx-s').textContent='';
     return bad?false:undefined;
   });
@@ -3474,7 +3523,7 @@ function txLangSave(){
 }
 let TXLOCK=false;
 function txSetTl(code){TXLOCK=true;try{$('tl').value=code;keepTl();tlSync()}finally{TXLOCK=false}}
-function txOnTl(){if($('tx').hidden||TXLOCK)return;$('tx-l').value=txLangMem()}   /* called by tlSync: the selector changed */
+function txOnTl(){if($('tx').hidden||TXLOCK)return;$('tx-l').value=txLangMem();txPlSync()}   /* called by tlSync: the selector changed */
 const txMatch=v=>{const a=txLangOf(v).replace(/_/g,'-').toLowerCase();return allLangs().find(l=>l[0].toLowerCase()===a)||null};
 function txOpen(){
   const ids=txIds();
@@ -3484,12 +3533,17 @@ function txOpen(){
   $('tx-lh').textContent=txFollowsTl()?'Linked with the target language selector: changing one updates the other.':'Taken from the target language of the open XLIFF file.';
   $('tx').hidden=false;
   if(TXK!==ids.pid)TXR=[];
-  if(TXR.length)txFill();else txLoadRes();
+  if(TXLK!==ids.pid){TXL=[];txPlFill()}
+  if(TXR.length){txFill();if(TXLK!==ids.pid)txRun('Loading languages\u2026',txLoadLangs);else txPlFill()}
+  else txLoadRes();
 }
 function txCheck(){
-  const r=txCur(),l=txLangOf($('tx-l').value);
+  const r=txCur();let l=txLangOf($('tx-l').value);
   if(!r){alert('Choose a resource first');return null}
-  if(!/^[A-Za-z]{2,3}(?:_[A-Za-z0-9]+)*$/.test(l)){alert('Enter the Transifex language code, e.g. vi, pt_BR or zh_CN');return null}
+  if(!TXL.length){alert('The project languages are not loaded. Use the reload button.');return null}
+  const h=TXL.find(x=>x.toLowerCase()===l.toLowerCase());
+  if(!h){alert('Choose a language of the project first');return null}
+  l=h;$('tx-l').value=l;
   txLangSave();return{r,l};
 }
 function txBuildOut(){
@@ -3512,18 +3566,7 @@ $('tx-lc').onclick=async()=>{
 };
 $('tx-rf').innerHTML=ic('refresh');$('c-txe').innerHTML=ic('eye');
 $('tx-rf').onclick=txLoadRes;
-$('tx-l').oninput=()=>{if(!txFollowsTl())return;const m=txMatch($('tx-l').value);if(m&&m[0]!==$('tl').value)txSetTl(m[0])};
-$('tx-l').onchange=()=>{
-  const v=$('tx-l').value,a=txLangOf(v).replace(/_/g,'-');
-  if(txFollowsTl()&&a){
-    const m=txMatch(v);
-    if(m){if(m[0]!==$('tl').value)txSetTl(m[0])}
-    else if(/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(a)&&confirm('Add "'+a+'" to the target languages, so machine translation uses it too?\n\nCancel keeps the current target language and only remembers this Transifex code for it.')){
-      CL.push([a,'']);saveCL();TXLOCK=true;try{fillLangs(a);keepTl();tlSync()}finally{TXLOCK=false}
-    }
-  }
-  txLangSave();
-};
+$('tx-pl').onchange=()=>txPickLang($('tx-pl').value);
 $('tx-r').onchange=()=>{CFG.txRes=$('tx-r').value;saveCfg()};
 $('c-txe').onclick=()=>{const k=$('c-txt');k.type=k.type==='password'?'text':'password'};
 $('c-txtest').onclick=async()=>{
@@ -3544,7 +3587,9 @@ $('tx-ds').onclick=async()=>{
   if(typeof t!=='string')return;
   const x=t.replace(/^\uFEFF/,''),isRes=/<resources[\s>]/.test(x);
   $('tx').hidden=true;
-  await loadText(x,isRes?'strings.xml':((c.r.slug||'source')+'.xlf'));
+  const fn=isRes?'strings.xml':((c.r.slug||'source')+'.xlf');
+  TXRAW={name:fn,text:x};
+  try{await loadText(x,fn)}finally{TXRAW=null}
 };
 $('tx-dt').onclick=async()=>{
   if(!doc){alert('Open a file or download the source first, then download the translations into it');return}
@@ -3556,7 +3601,8 @@ $('tx-dt').onclick=async()=>{
   if(!x.trim()){alert('Transifex returned an empty file for '+c.l);return}
   $('tx').hidden=true;
   const f=new File([x],'transifex-'+c.l+(/<resources[\s>]/.test(x)?'.xml':'.xlf'),{type:'text/xml'});
-  await $('f2').onchange({target:{files:[f],value:''}});   /* the same preview / fill / overwrite flow as Import translations */
+  TXRAW={name:f.name,text:x};
+  try{await $('f2').onchange({target:{files:[f],value:''}})}finally{TXRAW=null}   /* the same preview / fill / overwrite flow as Import translations */
 };
 $('tx-push').onclick=async()=>{
   if(!doc){alert('No file open');return}
