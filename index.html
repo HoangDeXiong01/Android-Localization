@@ -282,9 +282,10 @@ body.busy,body.busy *{cursor:progress}
 <label>Language<select id="tx-pl"></select></label><input id="tx-l" type="hidden">
 <div class="hint" id="tx-lh" style="margin-top:4px"></div>
 <div class="hint" id="tx-s"></div>
+<label class="ck"><input type="checkbox" id="tx-meta"> Include Transifex metadata when downloading source</label>
 <div class="kr"><button id="tx-ds" type="button">Download source</button><button id="tx-dt" type="button">Download translations</button></div>
 <div class="kr"><button id="tx-push" type="button" class="p">Push translations</button></div>
-<div class="hint" style="margin-top:8px">Download source opens the resource's source file. Download translations imports the Transifex translations into the open file (with a preview). Push translations uploads the translations of the open file to Transifex.</div>
+<div class="hint" style="margin-top:8px">Download source opens the resource's source file; with Include Transifex metadata ticked it also loads the context, comments, instructions, character limit, tags and occurrences of its strings, shown with the tag button on each card (they belong only to that downloaded file). Download translations imports the Transifex translations into the open file (with a preview). Push translations uploads the translations of the open file to Transifex.</div>
 <details id="tx-log" style="margin-top:10px"><summary id="tx-ls">Command log (0)</summary><pre id="tx-lg"></pre><div class="kr"><button id="tx-lc" type="button">Copy log</button><button id="tx-lx" type="button">Clear log</button></div></details>
 <div class="dr"><button id="tx-x" type="button">Close</button></div>
 </div></div>
@@ -339,6 +340,7 @@ undo:'M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62A7.96 7.96 0 0 1 12.5 10
 flt:'M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z',
 check:'M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z',
 note:'M19 3H4.99C3.89 3 3 3.9 3 5l.01 14c0 1.1.89 2 1.99 2h10l6-6V5c0-1.1-.9-2-2-2zM7 8h10v2H7V8zm5 6H7v-2h5v2zm2 5.5V14h5.5L14 19.5z',
+tag:'M21.41 11.41l-8.83-8.83c-.37-.37-.88-.58-1.41-.58H4c-1.1 0-2 .9-2 2v7.17c0 .53.21 1.04.59 1.41l8.83 8.83c.78.78 2.05.78 2.83 0l7.17-7.17c.78-.78.78-2.04-.01-2.83zM6.5 8C5.67 8 5 7.33 5 6.5S5.67 5 6.5 5 8 5.67 8 6.5 7.33 8 6.5 8z',
 help:'M11 18h2v-2h-2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
 eye:'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
 eyeoff:'M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3z',
@@ -469,7 +471,7 @@ const GQDEF='openai/gpt-oss-120b';
 const ORDEF='openai/gpt-4o-mini';
 /* models Groq has shut down: a stored choice or cached list that still has them is replaced / cleaned */
 const GQDEAD={'llama-3.3-70b-versatile':GQDEF,'llama-3.1-8b-instant':'openai/gpt-oss-20b'};
-const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},tro:0};
+const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},txMeta:0,tro:0};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('cfg')||'{}'))}catch(e){}
 delete CFG.pv;   /* a setting saved by an older version */
 CFG.qa=Object.assign({},QADEF,CFG.qa||{});
@@ -1408,12 +1410,13 @@ function sessSnap(){
 }
 async function sessSave(){if(!doc)return;await sPut('state',sessSnap())}
 function sessDirty(){if(!doc)return;clearTimeout(svT);svT=setTimeout(sessSave,1000)}
-async function sessNew(){await sPut('file',{name,raw,mode});await sessSave()}
+const txmSnap=()=>{const l=units.map(u=>u.txm||null);return l.some(Boolean)?{name,n:units.length,l}:null};   /* Transifex metadata belongs to the open file: saved and dropped with it */
+async function sessNew(){await sPut('file',{name,raw,mode});await sPut('txm',txmSnap());await sessSave()}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&doc){clearTimeout(svT);sessSave()}});
 addEventListener('pagehide',()=>{if(doc){clearTimeout(svT);sessSave()}});
 async function sessCheck(){
   if(doc)return;
-  const f=await sGet('file'),st=await sGet('state');
+  const f=await sGet('file'),st=await sGet('state'),tm=await sGet('txm');
   if(!f||!f.raw||doc)return;
   const ok=st&&st.name===f.name&&st.d;
   const ne=ok?Object.values(st.d).filter(o=>o.v!==undefined||o.a!==undefined||o.r!==undefined||o.f!==undefined).length:0;
@@ -1422,6 +1425,7 @@ async function sessCheck(){
   $('sr-r').onclick=async()=>{
     $('sr').hidden=true;
     const good=await loadText(f.raw,f.name,()=>{
+      if(tm&&tm.name===f.name&&tm.n===units.length&&Array.isArray(tm.l))units.forEach((u,i)=>{if(tm.l[i])u.txm=tm.l[i]});
       if(!ok||st.n!==units.length)return;
       units.forEach((u,i)=>{const o=st.d[i];if(!o)return;
         if(o.v!==undefined)u.val=o.v;if(o.a!==undefined)u.ap=!!o.a;if(o.r!==undefined)u.tr=o.r;if(o.f!==undefined)u.fm=!!o.f;if(o.z)u.apAuto=true;if(o.m&&u.val!==undefined)u.mt=u.val;
@@ -1694,6 +1698,22 @@ function paintCtxTree(el,u,empty){
       r.appendChild(b);box.appendChild(r)});
     el.appendChild(box)});
 }
+/* Transifex metadata of a unit (u.txm, set by Download source with "Include Transifex metadata"): the rows the panel shows, as [label, text] */
+const txmJoin=v=>Array.isArray(v)?v.filter(x=>String(x||'').trim()).join(', '):String(v==null?'':v).trim();
+function txmRows(m){
+  if(!m)return [];
+  const r=[],add=(k,v)=>{v=txmJoin(v);if(v)r.push([k,v])};
+  add('context',m.c);add('developer comment',m.d);add('instructions',m.i);
+  if(m.l)add('character limit',String(m.l));
+  add('tags',m.t);add('occurrences',m.o);
+  return r;
+}
+function paintTx(el,m){
+  el.textContent='';
+  txmRows(m).forEach(([k,v])=>{
+    const d=document.createElement('div'),c=document.createElement('span');d.className='cl';c.className='nk';c.textContent=k;
+    d.append(c,document.createTextNode(v));el.appendChild(d)});
+}
 function paintNotes(el,notes,meta){
   el.textContent='';
   if(!notes.length){el.textContent='No notes';return}
@@ -1949,19 +1969,19 @@ function openMtm(u,apply){
 let CARD_T=null;
 function cardTpl(){
   if(CARD_T)return CARD_T;
-  const t=document.createElement('div');t.innerHTML='<div class="tp"><input type="checkbox" class="sel" title="Select"><div class="idw"><div class="id"></div><div class="id rn"></div></div></div><div class="bt"><button class="ap"></button><button class="hd"></button><button class="fx"></button><button class="cx"></button><button class="nb"></button><button class="mt"></button><button class="cp"></button><button class="un"></button><button class="cb"></button><button class="sg"></button></div><div class="cxt" hidden></div><div class="cxt nbx" hidden></div><div class="src"></div><div class="cnt sc"><span class="cvl"></span></div><div class="tw"><div class="hl"></div><textarea rows="1"></textarea></div><div class="esc"></div><div class="cnt tc"><span class="mtb" hidden title="Machine translated (not edited)">MT</span><span class="cvl"></span></div><div class="qa" hidden></div>';
-  [['.mt','mt'],['.ap','check'],['.cx','help'],['.nb','note'],['.cp','copy'],['.un','undo'],['.cb','clip'],['.sg','sg'],['.fx','pct']].forEach(([sl,k])=>{t.querySelector(sl).innerHTML=ic(k)});
+  const t=document.createElement('div');t.innerHTML='<div class="tp"><input type="checkbox" class="sel" title="Select"><div class="idw"><div class="id"></div><div class="id rn"></div></div></div><div class="bt"><button class="ap"></button><button class="hd"></button><button class="fx"></button><button class="cx"></button><button class="nb"></button><button class="tm"></button><button class="mt"></button><button class="cp"></button><button class="un"></button><button class="cb"></button><button class="sg"></button></div><div class="cxt" hidden></div><div class="cxt nbx" hidden></div><div class="cxt txx" hidden></div><div class="src"></div><div class="cnt sc"><span class="cvl"></span></div><div class="tw"><div class="hl"></div><textarea rows="1"></textarea></div><div class="esc"></div><div class="cnt tc"><span class="mtb" hidden title="Machine translated (not edited)">MT</span><span class="cvl"></span></div><div class="qa" hidden></div>';
+  [['.mt','mt'],['.ap','check'],['.cx','help'],['.nb','note'],['.tm','tag'],['.cp','copy'],['.un','undo'],['.cb','clip'],['.sg','sg'],['.fx','pct']].forEach(([sl,k])=>{t.querySelector(sl).innerHTML=ic(k)});
   return CARD_T=t;
 }
 let ESC_CUR=null;
 function card(u){
   const d=cardTpl().cloneNode(true);d.className='u';
   const q=s=>d.querySelector(s);
-  const clb=q('.cb'),mtb=q('.mt'),ap=q('.ap'),hd=q('.hd'),fx=q('.fx'),cx=q('.cx'),ntb=q('.nb'),nbx=q('.nbx'),cp=q('.cp'),un=q('.un'),sgb=q('.sg'),cxt=q('.cxt'),ta=q('textarea'),hl=q('.hl');
-  const hasC=ctxLines(u).length>0||(mode!=='strings'&&!!u.rty),hasN=mode!=='strings'&&(u.notes||[]).length>0;
-  u.showCtx=u.showNote=u.showSeg=false;   /* context / comment, notes and the whole-source view are information: they open on demand and close when the cursor goes to another box */
-  cx.hidden=!hasC;sgb.hidden=u.seg===undefined;sgb.title='Show the whole source (other segments highlighted)';sgb.setAttribute('aria-label','Show the whole source');ntb.hidden=!hasN;fx.hidden=mode!=='strings';
-  [[ap,'Approve'],[hd,'Visible'],[cx,mode==='strings'?'Comment':'Context'],[ntb,'Notes'],[mtb,'Machine translate \u00b7 '+engName()+' / similar translations'],[cp,'Copy source'],[un,'Undo changes']].forEach(([e,t])=>{e.title=t;e.setAttribute('aria-label',t)});
+  const clb=q('.cb'),mtb=q('.mt'),ap=q('.ap'),hd=q('.hd'),fx=q('.fx'),cx=q('.cx'),ntb=q('.nb'),nbx=q('.nbx'),tmb=q('.tm'),txx=q('.txx'),cp=q('.cp'),un=q('.un'),sgb=q('.sg'),cxt=q('.cxt'),ta=q('textarea'),hl=q('.hl');
+  const hasC=ctxLines(u).length>0||(mode!=='strings'&&!!u.rty),hasN=mode!=='strings'&&(u.notes||[]).length>0,hasT=txmRows(u.txm).length>0;
+  u.showCtx=u.showNote=u.showSeg=u.showTx=false;   /* context / comment, notes and the whole-source view are information: they open on demand and close when the cursor goes to another box */
+  cx.hidden=!hasC;sgb.hidden=u.seg===undefined;sgb.title='Show the whole source (other segments highlighted)';sgb.setAttribute('aria-label','Show the whole source');ntb.hidden=!hasN;tmb.hidden=!hasT;fx.hidden=mode!=='strings';
+  [[ap,'Approve'],[hd,'Visible'],[cx,mode==='strings'?'Comment':'Context'],[ntb,'Notes'],[tmb,'Transifex metadata'+(u.txm&&u.txm.r?' \u00b7 '+u.txm.r:'')],[mtb,'Machine translate \u00b7 '+engName()+' / similar translations'],[cp,'Copy source'],[un,'Undo changes']].forEach(([e,t])=>{e.title=t;e.setAttribute('aria-label',t)});
   const cb=q('.sel');cb.setAttribute('aria-label','Select unit');cb.checked=!!u.sel;cb.onchange=()=>{u.sel=cb.checked;upd()};
   q('.id').textContent=u.id;q('.rn').textContent=u.rn;q('.rn').hidden=!u.rn;
   /* a segment can show the whole <seg-source>: its own text as it is, everything else (the other segments and what lies between) highlighted */
@@ -1973,6 +1993,7 @@ function card(u){
   if(mode==='strings')cxt.textContent=ctxLines(u).length?(u.ih?'\u21b3 ':'')+ctxLines(u).join('\n'):'No comment';
   else paintCtxTree(cxt,u,'No context');   /* XLIFF: the context-type is shown as a coloured tag, like syntax highlighting */
   paintNotes(nbx,u.notes||[],u.nmeta);
+  if(hasT)paintTx(txx,u.txm);
   const fit=()=>{ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px'};
   /* target counter: the count of this text against its own limit (per segment, never the sum of a unit's segments); red when over maxwidth or maxbytes */
   const cntUpd=()=>{const n=lenOf(u,ta.value),tc=q('.tc'),over=!!(u.max&&n>u.max)||!!(u.mb&&bytesOf(ta.value)>u.mb);
@@ -2012,7 +2033,7 @@ function card(u){
     if(d._fm!==u.fm){d._fm=u.fm;paintSrc();paint()}   /* placeholders were switched on / off: highlight again */
     ap.disabled=!u.is12;hd.disabled=!canTr(u);
     const qe=q('.qa'),iss=qaOf(u);qaSet(u,iss.length>0);qe.hidden=!iss.length;qe.textContent=iss.map(x=>'\u26a0 '+x).join('\n');
-    if(d._foc)ebBuild();sgb.classList.toggle('on',!!u.showSeg);eb.hidden=!d._foc;btb.hidden=!d._foc;cx.classList.toggle('on',!!u.showCtx);cxt.hidden=!u.showCtx||!hasC;ntb.classList.toggle('on',!!u.showNote);nbx.hidden=!u.showNote||!hasN;
+    if(d._foc)ebBuild();sgb.classList.toggle('on',!!u.showSeg);eb.hidden=!d._foc;btb.hidden=!d._foc;cx.classList.toggle('on',!!u.showCtx);cxt.hidden=!u.showCtx||!hasC;ntb.classList.toggle('on',!!u.showNote);nbx.hidden=!u.showNote||!hasN;tmb.classList.toggle('on',!!u.showTx);txx.hidden=!u.showTx||!hasT;
     const nb=(u.cb||[]).length,ct='Clipboard'+(nb?' ('+nb+'/'+CB_MAX+')':'');
     clb.classList.toggle('on',nb>0);clb.title=ct;clb.setAttribute('aria-label',ct);
   };
@@ -2071,8 +2092,9 @@ function card(u){
   mtb.onclick=()=>openMtm(u,(v,m)=>{setText(v);setVal(u,v,m);sync()});
   cx.onclick=()=>{u.showCtx=!u.showCtx;refresh();vsNudge();if(u.showCtx)ctxToast(ctxKinds(u))};
   ntb.onclick=()=>{u.showNote=!u.showNote;refresh();vsNudge()};
+  tmb.onclick=()=>{u.showTx=!u.showTx;refresh();vsNudge()};
   /* the escape bar opens when the box gets the cursor and stays until the cursor shows up in another box (ESC_CUR: the one that is open) */
-  const escHide=()=>{if(!d._foc)return;d._foc=0;const sg=u.showSeg;u.showCtx=u.showNote=u.showSeg=false;if(sg)paintSrc();refresh();vsNudge()};
+  const escHide=()=>{if(!d._foc)return;d._foc=0;const sg=u.showSeg;u.showCtx=u.showNote=u.showSeg=u.showTx=false;if(sg)paintSrc();refresh();vsNudge()};
   ta.addEventListener('focus',()=>{if(ESC_CUR&&ESC_CUR!==escHide)ESC_CUR();ESC_CUR=escHide;if(d._foc)return;d._foc=1;refresh();vsNudge()});
   sgb.onclick=()=>{u.showSeg=!u.showSeg;paintSrc();refresh();vsNudge()};
   refresh();d._fit=fit;d._u=u;d._rf=refresh;
@@ -3487,6 +3509,41 @@ async function txRun(msg,fn){
   try{const r=await fn();txLog(r===false?'# finished with errors':'# OK');return r}catch(e){txLog('! '+e.message);alert('Transifex: '+e.message);return null}
   finally{bs.forEach(b=>b.disabled=false);$('tx-s').textContent=''}
 }
+/* Transifex metadata of a resource: GET /resource_strings?filter[resource]=... -> one entry per source string (context, developer_comment, instructions, character_limit, tags, occurrences) */
+async function txStrings(tok,rid,rname){
+  const out=[];let url=TXAPI+'/resource_strings?filter[resource]='+encodeURIComponent(rid)+'&limit=1000';
+  for(let i=0;i<500&&url;i++){
+    const j=(await txReq(tok,'GET',url)).json||{};
+    (j.data||[]).forEach(d=>{const a=d.attributes||{};
+      out.push({k:String(a.key==null?'':a.key),ord:typeof a.appearance_order==='number'?a.appearance_order:1e9,
+        c:txmJoin(a.context),d:txmJoin(a.developer_comment),i:txmJoin(a.instructions),l:+a.character_limit||0,t:Array.isArray(a.tags)?a.tags.slice():[],o:txmJoin(a.occurrences),r:rname||''})});
+    url=(j.links&&j.links.next)||'';if(url&&url[0]==='/')url=TXAPI+url;
+  }
+  txLog('  '+out.length+' string(s) with metadata');
+  return out;
+}
+/* Gives every unit of the open file the metadata of its Transifex string. The Transifex key of a unit is its name (strings.xml: name, plurals: name, array item: name[i]) or,
+   in an XLIFF, its resname / id. Strings that share a key (they differ by context) are taken in the order they appear. Returns how many units got metadata. */
+function txAttach(list){
+  const by=new Map();
+  list.slice().sort((a,b)=>a.ord-b.ord).forEach(m=>{if(!txmRows(m).length)return;const a=by.get(m.k);if(a)a.push(m);else by.set(m.k,[m])});
+  const used=new Map();
+  const take=keys=>{const k=keys.find(x=>x&&by.has(x));if(k===undefined)return null;const a=by.get(k),n=used.get(k)||0;used.set(k,n+1);return a[Math.min(n,a.length-1)]};
+  const strip=m=>{const o={};['c','d','i','l','t','o','r'].forEach(k=>o[k]=m[k]);return o};
+  let n=0;
+  const give=(us,keys)=>{const m=take(keys);if(!m)return;const o=strip(m);us.forEach(u=>u.txm=o);n+=us.length};
+  if(mode==='strings'){
+    strGroups().forEach(g=>{if(g[0].kind==='a')g.forEach(u=>give([u],[u.name+'['+u.sub+']']));else give(g,[g[0].name])});
+  }else{
+    for(let i=0;i<units.length;){
+      const u=units[i];let j=i+1;
+      if(u.gk!==undefined)while(j<units.length&&units[j].gk===u.gk)j++;   /* the segments of one <trans-unit> share its string */
+      give(units.slice(i,j),[u.rn0!==undefined?u.rn0:u.rn,u.tid!==undefined?u.tid:u.id]);
+      i=j;
+    }
+  }
+  return n;
+}
 async function txLoadRes(){
   const ids=txIds();if(!ids)return;
   txLog('Load resources '+ids.pid);
@@ -3530,6 +3587,7 @@ function txOpen(){
   if(!(CFG.txTok||'').trim()||!ids){alert('Enter your Transifex API token and project link in Settings first');openCfg();return}
   $('tx-p').textContent='Project: '+ids.org+' / '+ids.proj;
   $('tx-l').value=txLangMem();
+  $('tx-meta').checked=!!CFG.txMeta;
   $('tx-lh').textContent=txFollowsTl()?'Linked with the target language selector: changing one updates the other.':'Taken from the target language of the open XLIFF file.';
   $('tx').hidden=false;
   if(TXK!==ids.pid)TXR=[];
@@ -3568,6 +3626,7 @@ $('tx-rf').innerHTML=ic('refresh');$('c-txe').innerHTML=ic('eye');
 $('tx-rf').onclick=txLoadRes;
 $('tx-pl').onchange=()=>txPickLang($('tx-pl').value);
 $('tx-r').onchange=()=>{CFG.txRes=$('tx-r').value;saveCfg()};
+$('tx-meta').onchange=()=>{CFG.txMeta=$('tx-meta').checked?1:0;saveCfg()};
 $('c-txe').onclick=()=>{const k=$('c-txt');k.type=k.type==='password'?'text':'password'};
 $('c-txtest').onclick=async()=>{
   const tok=$('c-txt').value.trim(),p=txParse($('c-txl').value);
@@ -3583,13 +3642,28 @@ $('tx-ds').onclick=async()=>{
   const c=txCheck();if(!c)return;
   if(doc&&edited()&&!confirm('Replace the open file with the source from Transifex? Unsaved changes will be lost.'))return;
   txLog('Download source '+c.r.id);
-  const t=await txRun('Downloading source\u2026',()=>txJob(CFG.txTok.trim(),'resource_strings_async_downloads',{content_encoding:'text',file_type:'default'},{resource:{data:{type:'resources',id:c.r.id}}}));
+  const tok=CFG.txTok.trim(),withMeta=!!CFG.txMeta;let meta=null,metaErr='';
+  const t=await txRun('Downloading source\u2026',async()=>{
+    const x=await txJob(tok,'resource_strings_async_downloads',{content_encoding:'text',file_type:'default'},{resource:{data:{type:'resources',id:c.r.id}}});
+    if(withMeta&&typeof x==='string'){   /* a failure here must not lose the source: it opens without the metadata */
+      $('tx-s').textContent='Downloading metadata\u2026';txLog('Download metadata '+c.r.id);
+      try{meta=await txStrings(tok,c.r.id,c.r.name)}catch(e){metaErr=e.message;txLog('! '+e.message)}
+    }
+    return x;
+  });
   if(typeof t!=='string')return;
   const x=t.replace(/^\uFEFF/,''),isRes=/<resources[\s>]/.test(x);
   $('tx').hidden=true;
   const fn=isRes?'strings.xml':((c.r.slug||'source')+'.xlf');
   TXRAW={name:fn,text:x};
-  try{await loadText(x,fn)}finally{TXRAW=null}
+  let given=0;
+  let ok=false;
+  try{ok=await loadText(x,fn,()=>{if(meta)given=txAttach(meta)})}finally{TXRAW=null}
+  if(!ok)return;
+  if(meta){
+    txLog('Metadata: '+given+' unit(s) of '+units.length+' matched, from '+meta.length+' Transifex string(s)');
+    if(!given)alert('Transifex metadata was downloaded ('+meta.length+' string(s)) but none of it matched the units of this file.');
+  }else if(metaErr)alert('Transifex: the metadata could not be downloaded ('+metaErr+').\n\nThe source was opened without it.');
 };
 $('tx-dt').onclick=async()=>{
   if(!doc){alert('Open a file or download the source first, then download the translations into it');return}
