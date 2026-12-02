@@ -2,6 +2,10 @@
 
 A mobile-first localization app that fits right in your pocket. Open a file, translate, run QA checks and save it, all from your phone.
 
+**[▶ Try the live demo](https://hoangdexiong01.github.io/Android-Localization/)** — runs in any mobile or desktop browser, no install needed.
+
+> The web demo works the same way as the app, with two differences: files are saved through the browser's download instead of the Documents folder, and some machine translation / Transifex requests may be blocked by the provider's CORS policy (the Android app uses native HTTP and is not affected).
+
 <p align="center">
   <img src="screenshots/xliff-editor.png" alt="XLIFF editor" width="30%">
   <img src="screenshots/strings-xml-editor.png" alt="strings.xml editor" width="30%">
