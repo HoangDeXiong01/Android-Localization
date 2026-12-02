@@ -1550,7 +1550,7 @@ function fchips(){document.querySelectorAll('#fl button[data-f]').forEach(b=>b.c
   document.querySelectorAll('#fl button[data-k]').forEach(b=>b.classList.toggle('on',!!KF[b.dataset.k]));
   $('rx').classList.toggle('on',RX);$('q').placeholder=RX?'Regex':'Search';
   $('flt').classList.toggle('on',Object.values(F).some(v=>!v)||$('so').value!=='none'||RX||kfOn())}
-const SORTS=[['none','Original order',0],['mod','Edited first',0],['mtf','Machine translated first',0],['qa','QA issues first',0],['cb','Clipboard first',0],['unap','Unapproved first',1],['hid','Hidden first',1],['untr','Untranslated first',0],['same','Same as source first',0],['lsrc','Longest source first',0],['ssrc','Shortest source first',0],['ltgt','Longest target first',0],['stgt','Shortest target first',0],['over','Over max length first',0,'max'],['fmf','Formatted="false" first',0]];
+const SORTS=[['none','Original order',0],['mod','Edited first',0],['mtf','Machine translated first',0],['qa','QA issues first',0],['cb','Clipboard first',0],['unap','Unapproved first',1],['hid','Hidden first',1],['empty','Empty translation first',0],['untr','Untranslated first',1],['same','Same as source first',0],['lsrc','Longest source first',0],['ssrc','Shortest source first',0],['ltgt','Longest target first',0],['stgt','Shortest target first',0],['over','Over max length first',0,'max'],['fmf','Formatted="false" first',0]];
 function fillSort(){
   const so=$('so'),v=so.value||'none';
   so.innerHTML=SORTS.filter(x=>(!x[2]||mode==='xliff'||x[0]==='hid')&&(x[0]!=='fmf'||mode==='strings')&&(!x[3]||units.some(u=>u.max))).map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
@@ -1567,7 +1567,8 @@ const sortKey=(k,u)=>{
     case 'unap':return u.is12&&!ap?0:1;
     case 'hid':return canTr(u)&&tr==='no'?0:1;
     case 'fmf':return u.fm?0:1;
-    case 'untr':return c.trim()===''?0:1;
+    case 'empty':return c.trim()===''?0:1;
+    case 'untr':return /^(?:new|needs-translation|needs-l10n|needs-adaptation)$/.test(u.ost||'')&&u.val===undefined?0:1;   /* XLIFF only: target state new / needs-translation / needs-l10n / needs-adaptation (Crowdin keeps the source text in the target), not an empty target */
     case 'same':return c!==''&&c===u.rs?0:1;
     case 'over':return u.max&&lenOf(u,c)>u.max?0:1;
     case 'lsrc':return -clen(u.rs);
@@ -2212,7 +2213,7 @@ function W_parse(txt,emit,ihc){
     const b=txt.slice(a,end),sm=START.exec(b),stg=sm?sm[0]:'';
     let ti=null;   /* translate inherited from a <group>: {v: its value, g: its id / resname}; none when the unit has its own translate */
     if(ga(stg,'translate')===null)for(let j=stk.length-1;j>=0;j--){if(stk[j].t!=='group')continue;const v=ga(stk[j].a,'translate');if(v!==null){ti={v:v==='no'?'no':'yes',g:W_dec(ga(stk[j].a,'id')||ga(stk[j].a,'resname')||'')};break}}
-    const u={idx,id:W_dec(ga(stg,'id')||''),rs:grabTagM(b,bm,'source'),rt:grabTagM(b,bm,'target'),is12:true,
+    const u={idx,id:W_dec(ga(stg,'id')||''),rs:grabTagM(b,bm,'source'),rt:grabTagM(b,bm,'target'),is12:true,ost:(()=>{const t=/<(?:[\w.\-]+:)?target(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*)>/.exec(bm);return t?(ga(t[1],'state')||''):''})(),
       rn:ga(stg,'resname')||'',rty:(ga(stg,'restype')||inh('restype',1)||'').trim(),oAp:ga(stg,'approved')==='yes',
       oTr:(ga(stg,'translate')!==null?ga(stg,'translate'):inh('translate',1))==='no'?'no':'yes',
       ctx:[],cg:[],notes:[],nt:'',max:0,ct:'',fi:Math.max(fIdx,0)};
@@ -2354,7 +2355,8 @@ function W_query(U,LC,p){
         case 'unap':return u.is12&&!ap?0:1;
         case 'hid':return (u.is12||u.kind!==undefined)&&tr==='no'?0:1;
         case 'fmf':return ((d&&d.f)?!u.fm:u.fm)?0:1;   /* the worker's copy holds the value read from the file; d.f marks a change made since */
-        case 'untr':return c.trim()===''?0:1;
+        case 'empty':return c.trim()===''?0:1;
+        case 'untr':return /^(?:new|needs-translation|needs-l10n|needs-adaptation)$/.test(u.ost||'')&&(!d||d.v===undefined)?0:1;
         case 'same':return c!==''&&c===u.rs?0:1;
         case 'over':return u.max&&(u.slr?txtlen(c):clen(c))>u.max?0:1;
         case 'lsrc':return -clen(u.rs);
