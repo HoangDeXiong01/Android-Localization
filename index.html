@@ -1596,10 +1596,10 @@ $('pgi').onblur=goPage;
 const sync=()=>{const v=want();if(document.body.classList.contains('tf')===v)return;document.body.classList.toggle('tf',v);sbUpd()};
 document.addEventListener('focusin',sync);
 document.addEventListener('focusout',()=>setTimeout(sync,0))}
-/* While the page is scrolling, the header turns static for 2 s after the last scroll event, unless the search box has the cursor */
-{const q=$('q');let t=0;const off=()=>{clearTimeout(t);t=0;if(document.body.classList.contains('ss')){document.body.classList.remove('ss');sbUpd()}};
-addEventListener('scroll',()=>{if(document.activeElement===q)return;if(!document.body.classList.contains('ss')){document.body.classList.add('ss');sbUpd()}clearTimeout(t);t=setTimeout(off,2000)},{passive:true});
-q.addEventListener('focus',off)}
+/* While the page is scrolling, the header turns static for 2 s after the last scroll event, unless the search box or the page-number box has the cursor */
+{const q=$('q'),pg=$('pgi'),busy=()=>document.activeElement===q||document.activeElement===pg;let t=0;const off=()=>{clearTimeout(t);t=0;if(document.body.classList.contains('ss')){document.body.classList.remove('ss');sbUpd()}};
+addEventListener('scroll',()=>{if(busy())return;if(!document.body.classList.contains('ss')){document.body.classList.add('ss');sbUpd()}clearTimeout(t);t=setTimeout(off,2000)},{passive:true});
+q.addEventListener('focus',off);pg.addEventListener('focus',off)}
 /* ---- right-hand scrollbar (paged mode only; hidden in the \u221e view) ---- */
 const SB=$('sb'),SBT=SB.firstElementChild;let sbDrag=null,sbRaf=0;
 function sbGeom(){
