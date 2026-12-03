@@ -19,7 +19,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--pg);color:var(--fg);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#131415;z-index:10;pointer-events:none}
 header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 10px 8px;border-bottom:1px solid var(--card);z-index:2}
-body.tf header,body.nsh header{position:static}   /* a translation box has the cursor, or Settings > Sticky header is off: the header scrolls with the page */
+body.tf header,body.ss header{position:static}   /* a translation box has the cursor, or the page is scrolling: the header scrolls with the page */
 .row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
 .row:last-child{margin-bottom:0}
 button,select{background:var(--card);color:var(--fg);border:0;border-radius:10px;height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;padding:0 8px}
@@ -223,8 +223,6 @@ body.busy,body.busy *{cursor:progress}
 <h3>Settings</h3>
 <label>Theme<select id="c-theme"><option value="system">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <div class="swr" id="c-acc" role="radiogroup" aria-label="Accent color"><button type="button" class="sw" role="radio" data-a="sage" style="--sl:#3f7d6b;--sd:#8cc7b2" aria-label="Green"></button><button type="button" class="sw" role="radio" data-a="blue" style="--sl:#3b6ea5;--sd:#8fb8e6" aria-label="Blue"></button><button type="button" class="sw" role="radio" data-a="teal" style="--sl:#2f7f86;--sd:#86c5ca" aria-label="Teal"></button><button type="button" class="sw" role="radio" data-a="rose" style="--sl:#a15d6b;--sd:#e0a5b1" aria-label="Rose"></button><button type="button" class="sw" role="radio" data-a="slate" style="--sl:#5c6b7a;--sd:#a9b8c6" aria-label="Slate"></button><button type="button" class="sw" role="radio" data-a="moss" style="--sl:#5f7330;--sd:#b5c97e" aria-label="Moss"></button><button type="button" class="sw" role="radio" data-a="clay" style="--sl:#b0603f;--sd:#e8a98d" aria-label="Terracotta"></button><button type="button" class="sw" role="radio" data-a="sky" style="--sl:#2c7da0;--sd:#8ccbe8" aria-label="Sky"></button></div>
-<label class="ck"><input type="checkbox" id="c-sh"> Sticky header</label>
-<div class="hint">On: the header (search, menu, Settings) stays at the top while you scroll. Off: it scrolls away with the page.</div>
 <label class="ck"><input type="checkbox" id="c-ws"> Show whitespace</label>
 <div class="hint">Source and translation: each space is shown as • and each line break as ¬, in green. They are drawn over the text and are exactly as wide as one space, so nothing moves and nothing is added to the text.</div>
 <label class="ck"><input type="checkbox" id="c-ai"> Auto indent</label>
@@ -473,7 +471,7 @@ const GQDEF='openai/gpt-oss-120b';
 const ORDEF='openai/gpt-4o-mini';
 /* models Groq has shut down: a stored choice or cached list that still has them is replaced / cleaned */
 const GQDEAD={'llama-3.3-70b-versatile':GQDEF,'llama-3.1-8b-instant':'openai/gpt-oss-20b'};
-const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,sh:1,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},txMeta:0,tro:0};
+const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},txMeta:0,tro:0};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('cfg')||'{}'))}catch(e){}
 delete CFG.pv;   /* a setting saved by an older version */
 CFG.qa=Object.assign({},QADEF,CFG.qa||{});
@@ -487,8 +485,6 @@ function applyTheme(th=CFG.theme,ac=CFG.accent){
   if(t==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);
 }
 applyTheme();
-const applyHdr=()=>document.body.classList.toggle('nsh',!CFG.sh);   /* Settings > Sticky header */
-applyHdr();
 if(GQDEAD[CFG.qmodel])CFG.qmodel=GQDEAD[CFG.qmodel];
 CFG.qmodels=(Array.isArray(CFG.qmodels)?CFG.qmodels:[]).filter(m=>!GQDEAD[m]);
 const saveCfg=()=>{try{localStorage.setItem('cfg',JSON.stringify(CFG))}catch(e){}};
@@ -1148,7 +1144,7 @@ function aiShow(e){
 function openCfg(){
   draft={};mdl={};GLd=null;uiEng='';
   $('c-theme').value=CFG.theme||'system';accDraft=ACCS.includes(CFG.accent)?CFG.accent:'sage';accUi();$('c-eng').value=CFG.eng;$('c-notes').value=CFG.gnotes;$('c-rpmf').value=CFG.rpmF;
-  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-tro').checked=!!CFG.tro;$('c-ih').checked=!!CFG.ih;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-sh').checked=!!CFG.sh;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
+  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-tro').checked=!!CFG.tro;$('c-ih').checked=!!CFG.ih;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
   $('c-txt').value=CFG.txTok||'';$('c-txt').type='password';$('c-txl').value=CFG.txLink||'';
   $('cfg').hidden=false;aiShow(CFG.eng);
 }
@@ -1158,9 +1154,9 @@ function applyCfg(persist=true){
   for(const e in AIF){const f=AIF[e],d=draft[e];if(!d)continue;CFG[f.key]=d.key;CFG[f.model]=d.model||f.def;CFG[f.rpm]=rp(d.rpm,f.rpmDef)}
   CFG.rpmF=rp($('c-rpmf').value,30);
   {const l=$('c-txl').value.trim();if(l!==(CFG.txLink||''))CFG.txRes='';CFG.txTok=$('c-txt').value.trim();CFG.txLink=l}
-  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.tro=$('c-tro').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.sh=$('c-sh').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
+  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.tro=$('c-tro').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
   for(const k in mdl)CFG[k]=mdl[k];
-  if(persist){QV++;saveCfg();applyHdr();sbUpd()}
+  if(persist){QV++;saveCfg()}
 }
 /* Theme and accent preview: shown at once, but only kept by Save; Close puts the saved ones back */
 const themePrev=()=>applyTheme($('c-theme').value,accDraft);
@@ -1600,6 +1596,10 @@ $('pgi').onblur=goPage;
 const sync=()=>{const v=want();if(document.body.classList.contains('tf')===v)return;document.body.classList.toggle('tf',v);sbUpd()};
 document.addEventListener('focusin',sync);
 document.addEventListener('focusout',()=>setTimeout(sync,0))}
+/* While the page is scrolling, the header turns static for 2 s after the last scroll event, unless the search box has the cursor */
+{const q=$('q');let t=0;const off=()=>{clearTimeout(t);t=0;if(document.body.classList.contains('ss')){document.body.classList.remove('ss');sbUpd()}};
+addEventListener('scroll',()=>{if(document.activeElement===q)return;if(!document.body.classList.contains('ss')){document.body.classList.add('ss');sbUpd()}clearTimeout(t);t=setTimeout(off,2000)},{passive:true});
+q.addEventListener('focus',off)}
 /* ---- right-hand scrollbar (paged mode only; hidden in the \u221e view) ---- */
 const SB=$('sb'),SBT=SB.firstElementChild;let sbDrag=null,sbRaf=0;
 function sbGeom(){
