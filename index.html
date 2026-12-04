@@ -54,7 +54,6 @@ button.on{background:var(--ac)!important;color:var(--bg)!important}
 select{font-size:16px}button,select,input,label{touch-action:manipulation}button{cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #tl{display:none!important}
 #tlb{height:36px;min-width:64px;max-width:110px;padding:0 8px;gap:4px;font-size:14px;flex:none}#tlb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lp{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
 #lp .dlg{display:flex;flex-direction:column;overflow:hidden;padding-bottom:12px;height:min(90vh,640px)}
 #lp-q{margin-top:12px;flex:none}
 #lp-l{flex:1 1 auto;min-height:120px;overflow:auto;margin:8px -6px 0;overscroll-behavior:contain}
@@ -75,18 +74,20 @@ body.sm .ap{display:none}
 .u.hv{opacity:.40}
 body.sm #fl [data-f=rn],body.sm #fl [data-f=note]{display:none}
 body:not(.sm) #fl [data-k]{display:none}
-.cxt .nk{font:600 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 6px;border-radius:6px;margin-right:6px;white-space:nowrap;color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent)}
-.cxt .nm{font:600 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 6px;border-radius:6px;margin-right:6px;color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent);word-break:break-word}
+.cxt .nk,.cxt .nm,.cxt .gn,.cxt .cnm,.cxt .rt{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:6px}
+.cxt .nk,.cxt .nm{font-weight:600;padding:1px 6px;margin-right:6px;color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent)}
+.cxt .nk{white-space:nowrap}
+.cxt .nm{word-break:break-word}
 .cxt .nm b{font-weight:700}
 .cxt .cl+.cl{margin-top:4px}
 .cxt .cg+.cg{margin-top:6px}
-.cxt .gn{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 8px;border-radius:6px;color:var(--gn);background:color-mix(in srgb,var(--gn) 18%,transparent);word-break:break-word}   /* group purpose: always green, whatever the accent colour */
-.cxt .cnm{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 8px;border-radius:6px;color:var(--cn);background:color-mix(in srgb,var(--cn) 16%,transparent);word-break:break-word}   /* context-group name: its own colour, next to the purpose */
+.cxt .gn{font-weight:700;padding:1px 8px;color:var(--gn);background:color-mix(in srgb,var(--gn) 18%,transparent);word-break:break-word}   /* group purpose: always green, whatever the accent colour */
+.cxt .cnm{font-weight:700;padding:1px 8px;color:var(--cn);background:color-mix(in srgb,var(--cn) 16%,transparent);word-break:break-word}   /* context-group name: its own colour, next to the purpose */
 #tst{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 76px);z-index:12;margin:0;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,var(--card));cursor:pointer}   /* the context panel's surface with a light tint of the accent colour; flat, no border */
 #tst .tk{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #tst .tk>span{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:0}
 .cxt .cgh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cxt .rt{font:700 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 8px;border-radius:6px;color:var(--rt);background:color-mix(in srgb,var(--rt) 16%,transparent);word-break:break-word}   /* restype: its own colour, on the same row as the group's purpose */
+.cxt .rt{font-weight:700;padding:1px 8px;color:var(--rt);background:color-mix(in srgb,var(--rt) 16%,transparent);word-break:break-word}   /* restype: its own colour, on the same row as the group's purpose */
 .cxt .ci{display:flex;gap:6px;align-items:flex-start;margin-top:2px}
 .cxt .cv{min-width:0}
 .cxt{font-size:13px;color:var(--mut);white-space:pre-wrap;word-break:break-word;margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--card)}
@@ -125,7 +126,6 @@ mark.cd{background:rgba(229,115,115,.36)}
 
 .src mark.iv::before{content:attr(data-u);font-size:.65em;vertical-align:super;color:var(--mut)}
 .hl mark{color:transparent}
-#cfg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
 .dlg{background:var(--bg);color:var(--fg);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
 .dlg h3{margin:0 0 4px;font-size:17px}
 .dlg label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
@@ -145,7 +145,7 @@ mark.cd{background:rgba(229,115,115,.36)}
 .dr{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
 .dr button{padding:0 16px}
 #fnw{flex:1;min-width:0}
-#bm,#prog,#ip,#rp,#gm,#cm,#sr,#ms,#mn,#mtm,#tx,#mtl{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
+#bm,#prog,#ip,#rp,#gm,#cm,#sr,#ms,#mn,#mtm,#tx,#mtl,#cfg,#lp{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
 #sw{width:40px;height:40px;display:flex;align-items:center;justify-content:center;flex:none}
 .sel,#sa{width:20px;height:20px;accent-color:var(--ac);margin:2px 0 0;flex:none}
 #sa{margin:0}
@@ -199,8 +199,9 @@ body.busy,body.busy *{cursor:progress}
 #sm-pgr{justify-content:center;margin:8px 0 0}
 #sm-pi{width:52px;padding:0 4px;text-align:center}
 #sm-sz{width:auto}
-#mtl-lg{max-height:52vh;min-height:120px;overflow:auto;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--card);border-radius:10px;padding:8px;margin:8px 0 0}
-#tx-lg{max-height:180px;overflow:auto;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--card);border-radius:10px;padding:8px;margin:8px 0 0}#tx-log summary{cursor:pointer;font-size:13px;color:var(--mut)}
+#mtl-lg,#tx-lg{overflow:auto;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;background:var(--card);border-radius:10px;padding:8px;margin:8px 0 0}
+#mtl-lg{max-height:52vh;min-height:120px}
+#tx-lg{max-height:180px}#tx-log summary{cursor:pointer;font-size:13px;color:var(--mut)}
 #tx .kr{margin-top:8px}#tx .kr select{flex:1;min-width:0}#tx .kr button:not(#tx-rf){flex:1}#tx-rf{flex:none;width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center}#tx-rf svg{width:20px;height:20px;fill:currentColor}
 </style></head><body>
 <header>
@@ -331,6 +332,7 @@ body.busy,body.busy *{cursor:progress}
 <div id="list"></div>
 <script>
 const $=id=>document.getElementById(id);
+async function jsonOk(r){const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}
 const IC={menu:'M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z',
 open:'M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z',
 save:'M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7zm-5 16a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm3-10H5V5h10z',
@@ -412,6 +414,7 @@ const setVal=(u,v,mt)=>{
 const CB_MAX=3;
 const cbHas=u=>!!(u.cb&&u.cb.length);
 const cbCan=u=>{const c=cur(u);return c.trim()!==''&&c!==u.rt&&!(u.cb||[]).includes(c)};
+const useBtn=(u,go)=>{const b=document.createElement('button');b.type='button';b.textContent='Use';b.onclick=()=>{if(cbCan(u)&&!confirm('Replace the current translation? It is not saved in the clipboard.'))return;go()};return b};
 const cbAdd=u=>{if(!cbCan(u)||(u.cb||[]).length>=CB_MAX)return false;(u.cb=u.cb||[]).unshift(cur(u));return true};
 function openClip(u,apply,done){
   const dlg=$('cm'),list=$('cm-l'),info=$('cm-i'),sv=$('cm-s');
@@ -421,8 +424,7 @@ function openClip(u,apply,done){
     cb.forEach((t,i)=>{
       const r=document.createElement('div');r.className='cbi';
       const x=document.createElement('div');x.className='t';const v=t;x.textContent=v.length>240?v.slice(0,240)+'\u2026':v;
-      const use=document.createElement('button');use.type='button';use.textContent='Use';
-      use.onclick=()=>{if(cbCan(u)&&!confirm('Replace the current translation? It is not saved in the clipboard.'))return;dlg.hidden=true;apply(t)};
+      const use=useBtn(u,()=>{dlg.hidden=true;apply(t)});
       const del=document.createElement('button');del.type='button';del.textContent='Delete';
       del.onclick=()=>{cb.splice(i,1);if(!cb.length)delete u.cb;done();draw()};
       r.append(x,use,del);list.appendChild(r)});
@@ -1085,8 +1087,7 @@ async function listGemini(key){
   const out=[];let tok='';
   for(let i=0;i<10;i++){
     const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000'+(tok?'&pageToken='+encodeURIComponent(tok):''),{headers:{'x-goog-api-key':key}});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+    const j=await jsonOk(r);
     (j.models||[]).forEach(m=>{
       const id=String(m.name||'').replace(/^models\//,'');
       if(/^gemini/i.test(id)&&(m.supportedGenerationMethods||[]).includes('generateContent'))out.push(id);
@@ -1097,15 +1098,13 @@ async function listGemini(key){
 }
 async function listGroq(key){
   const r=await fetch('https://api.groq.com/openai/v1/models',{headers:{'Authorization':'Bearer '+key}});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const j=await jsonOk(r);
   /* chat models only: skip speech, text-to-speech and safety classifiers */
   return (j.data||[]).filter(m=>m.active!==false&&!/whisper|tts|orpheus|guard|embed/i.test(m.id||'')).map(m=>m.id).sort();
 }
 async function listOpenRouter(key){
   const r=await fetch('https://openrouter.ai/api/v1/models',{headers:key?{'Authorization':'Bearer '+key}:{}});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const j=await jsonOk(r);
   /* text-output chat models only (skip image / audio generators and embeddings) */
   return (j.data||[]).filter(m=>{const o=m.architecture&&m.architecture.output_modalities;return !o||o.includes('text')}).map(m=>m.id).filter(Boolean).sort();
 }
@@ -1915,8 +1914,7 @@ function openMtm(u,apply){
       const h=document.createElement('div');h.className='smh';
       const qn=parseFloat(a.q),b=document.createElement('span');b.className='pc'+(qn>=100?' f':'');b.textContent=a.q?(isNaN(qn)?a.q:Math.round(qn)+'%'):'alt';
       const o=document.createElement('span');o.className='alo';o.textContent=[a.o,a.tl,a.ty&&a.ty!=='proposal'?a.ty:'',a.l].filter(Boolean).join(' \u00b7 ');
-      const use=document.createElement('button');use.type='button';use.textContent='Use';
-      use.onclick=()=>{if(cbCan(u)&&!confirm('Replace the current translation? It is not saved in the clipboard.'))return;close();apply(a.t)};
+      const use=useBtn(u,()=>{close();apply(a.t)});
       h.append(b,o,use);r.appendChild(h);
       const cut=t=>t.length>300?t.slice(0,300)+'\u2026':t;
       if(a.s&&a.s!==u.rs){const x=document.createElement('div');x.className='smt';x.dataset.l='Source';x.textContent=cut(a.s);r.appendChild(x)}
@@ -1937,8 +1935,7 @@ function openMtm(u,apply){
       const h=document.createElement('div');h.className='smh';
       const b=document.createElement('span');b.className='pc'+(s>=1?' f':'');b.textContent=(s>=1?100:Math.floor(s*100))+'%';
       const id=document.createElement('span');id.className='id';id.textContent=x.id;
-      const use=document.createElement('button');use.type='button';use.textContent='Use';
-      use.onclick=()=>{if(cbCan(u)&&!confirm('Replace the current translation? It is not saved in the clipboard.'))return;close();apply(tr)};
+      const use=useBtn(u,()=>{close();apply(tr)});
       h.append(b,id,use);
       const cut=t=>{return t.length>300?t.slice(0,300)+'\u2026':t};
       const a=document.createElement('div');a.className='smt'+(SIM.by==='src'?' m':'');a.dataset.l='Source';a.textContent=cut(x.rs);
@@ -2754,8 +2751,7 @@ async function geminiText(sys,prompt,json){
   const send=b=>net(async()=>{const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(b)});if(retryable(r.status))throw httpErr(r);return r});
   let r=await send({...base,generationConfig:Object.assign({thinkingConfig:{thinkingLevel:'low'}},json?{responseMimeType:'application/json'}:{})});
   if(r.status===400){mtLog('  HTTP 400: retrying without thinkingConfig');r=await send(base)}
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const j=await jsonOk(r);
   const c=j.candidates&&j.candidates[0];
   let t=c&&c.content&&c.content.parts?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join(''):'';
   if(!t.trim())throw new Error(j.promptFeedback&&j.promptFeedback.blockReason?'Blocked: '+j.promptFeedback.blockReason:'Empty response'+(c&&c.finishReason?' ('+c.finishReason+')':''));
@@ -2772,8 +2768,7 @@ async function oaiChat(e,messages,temp){
   const headers={'Content-Type':'application/json','Authorization':'Bearer '+String(CFG[f.key]||'').trim()};
   if(e==='openrouter')headers['X-Title']='Android string translator';
   const r=await net(async()=>{const r=await fetch(OAI[e],{method:'POST',headers,body:JSON.stringify({model,messages,temperature:temp===undefined?0.2:temp})});if(retryable(r.status))throw httpErr(r);return r});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const j=await jsonOk(r);
   if(j.error)throw new Error(j.error.message||'Request failed');   /* OpenRouter can report a provider error with HTTP 200 */
   const c=j.choices&&j.choices[0];
   const t=String((c&&c.message&&c.message.content)||'').replace(/<think>[\s\S]*?<\/think>/g,'').trim();   /* reasoning models may print their thinking */
@@ -2801,8 +2796,7 @@ async function geminiTest(){
   const send=b=>net(async()=>{const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(b)});if(retryable(r.status))throw httpErr(r);return r});
   let r=await send({...base,generationConfig:{temperature:1,thinkingConfig:{thinkingLevel:'low'}}});
   if(r.status===400){mtLog('  HTTP 400: retrying without thinkingConfig');r=await send(base)}
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  const j=await jsonOk(r);
   const c=j.candidates&&j.candidates[0];
   const t=c&&c.content&&c.content.parts?c.content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim():'';
   if(!t)throw new Error(j.promptFeedback&&j.promptFeedback.blockReason?'Blocked: '+j.promptFeedback.blockReason:'Empty response');
