@@ -18,14 +18,14 @@
 --sec:color-mix(in srgb,var(--ac) 20%,#f6f6f5);     /* secondary container: tonal buttons, selected chips / rows */
 --osec:color-mix(in srgb,var(--ac) 50%,#000);       /* on secondary container */
 --fg:#1b1c1b;--mut:color-mix(in srgb,var(--ac) 12%,#5b5f5d);
---ol:color-mix(in srgb,var(--ac) 14%,#7f8582);      /* outline */
+      /* outline */
 --ov:color-mix(in srgb,var(--ac) 12%,#cdd0cf);      /* outline variant: dividers */
 --er:#ba1a1a;
 --e1:0 1px 2px rgba(0,0,0,.30),0 1px 3px 1px rgba(0,0,0,.15);
 --e3:0 1px 3px rgba(0,0,0,.30),0 4px 8px 3px rgba(0,0,0,.15);
 --hn:#a85d00;--rt:#7a4fa8;--gn:#2e7d32;--cn:#0b6fa4;--ws:#81c784}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ac:var(--acd);--oa:color-mix(in srgb,var(--ac) 22%,#000);--pg:color-mix(in srgb,var(--ac) 3%,#0a0b0a);--bg:color-mix(in srgb,var(--ac) 5%,#131413);--dbg:color-mix(in srgb,var(--ac) 9%,#1a1b1a);--card:color-mix(in srgb,var(--ac) 12%,#252625);--sec:color-mix(in srgb,var(--ac) 22%,#1f201f);--osec:color-mix(in srgb,var(--ac) 32%,#fff);--fg:#e3e4e2;--mut:color-mix(in srgb,var(--ac) 8%,#a3a6a5);--ol:color-mix(in srgb,var(--ac) 18%,#7c7f7d);--ov:color-mix(in srgb,var(--ac) 14%,#3b3c3b);--er:#ffb4ab;--hn:#e6b566;--rt:#c4a6ea;--gn:#81c784;--cn:#6cc1ee;--ws:#a5d6a7}}
-:root[data-theme=dark]{--ac:var(--acd);--oa:color-mix(in srgb,var(--ac) 22%,#000);--pg:color-mix(in srgb,var(--ac) 3%,#0a0b0a);--bg:color-mix(in srgb,var(--ac) 5%,#131413);--dbg:color-mix(in srgb,var(--ac) 9%,#1a1b1a);--card:color-mix(in srgb,var(--ac) 12%,#252625);--sec:color-mix(in srgb,var(--ac) 22%,#1f201f);--osec:color-mix(in srgb,var(--ac) 32%,#fff);--fg:#e3e4e2;--mut:color-mix(in srgb,var(--ac) 8%,#a3a6a5);--ol:color-mix(in srgb,var(--ac) 18%,#7c7f7d);--ov:color-mix(in srgb,var(--ac) 14%,#3b3c3b);--er:#ffb4ab;--hn:#e6b566;--rt:#c4a6ea;--gn:#81c784;--cn:#6cc1ee;--ws:#a5d6a7;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ac:var(--acd);--oa:color-mix(in srgb,var(--ac) 22%,#000);--pg:color-mix(in srgb,var(--ac) 3%,#0a0b0a);--bg:color-mix(in srgb,var(--ac) 5%,#131413);--dbg:color-mix(in srgb,var(--ac) 9%,#1a1b1a);--card:color-mix(in srgb,var(--ac) 12%,#252625);--sec:color-mix(in srgb,var(--ac) 22%,#1f201f);--osec:color-mix(in srgb,var(--ac) 32%,#fff);--fg:#e3e4e2;--mut:color-mix(in srgb,var(--ac) 8%,#a3a6a5);--ov:color-mix(in srgb,var(--ac) 14%,#3b3c3b);--er:#ffb4ab;--hn:#e6b566;--rt:#c4a6ea;--gn:#81c784;--cn:#6cc1ee;--ws:#a5d6a7}}
+:root[data-theme=dark]{--ac:var(--acd);--oa:color-mix(in srgb,var(--ac) 22%,#000);--pg:color-mix(in srgb,var(--ac) 3%,#0a0b0a);--bg:color-mix(in srgb,var(--ac) 5%,#131413);--dbg:color-mix(in srgb,var(--ac) 9%,#1a1b1a);--card:color-mix(in srgb,var(--ac) 12%,#252625);--sec:color-mix(in srgb,var(--ac) 22%,#1f201f);--osec:color-mix(in srgb,var(--ac) 32%,#fff);--fg:#e3e4e2;--mut:color-mix(in srgb,var(--ac) 8%,#a3a6a5);--ov:color-mix(in srgb,var(--ac) 14%,#3b3c3b);--er:#ffb4ab;--hn:#e6b566;--rt:#c4a6ea;--gn:#81c784;--cn:#6cc1ee;--ws:#a5d6a7;color-scheme:dark}
 :root[data-accent=blue]{--acl:#3b6ea5;--acd:#8fb8e6}
 :root[data-accent=teal]{--acl:#2f7f86;--acd:#86c5ca}
 :root[data-accent=rose]{--acl:#a15d6b;--acd:#e0a5b1}
@@ -100,13 +100,13 @@ input:not([type=checkbox]):focus-visible,select:focus-visible,textarea:focus-vis
 .lpg{font-size:12px;color:var(--mut);padding:10px 14px 4px;font-weight:600}
 #lp-a{flex:none;border-bottom:1px solid var(--ov);padding-bottom:12px;margin-top:4px}
 #lp-row{align-items:center;margin-top:6px}#lp-code{flex:0 0 92px;width:92px;min-width:0}#lp-name{flex:1 1 auto;width:auto;min-width:0}#lp-row button{flex:none;padding:0 12px}#lp-cancel{padding:0!important;width:40px}#lp-row #lp-save.ico{width:40px;padding:0}#lp-save svg{width:18px;height:18px}#lp-cancel svg{width:18px;height:18px}
+.lppq{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.lppq button{height:34px;min-width:0;padding:0 12px;font-size:13px}
 .lperr{font-size:13px;color:var(--er);margin-top:6px}
 #lp .dr{margin-top:10px}
 #mnb{height:36px}
 body.sm .ap{display:none}
 .u.hv{opacity:.40}
 body.sm #fl [data-f=rn],body.sm #fl [data-f=note]{display:none}
-body:not(.sm) #fl [data-k]{display:none}
 .cxt .nk,.cxt .nm,.cxt .gn,.cxt .cnm,.cxt .rt{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border-radius:6px}
 .cxt .nk,.cxt .nm{font-weight:600;padding:1px 6px;margin-right:6px;color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent)}
 .cxt .nk{white-space:nowrap}
@@ -185,11 +185,38 @@ mark.es{background:rgba(102,187,106,.42)}
 mark.xg{background:rgba(171,71,188,.34)}
 mark.xp{background:rgba(171,71,188,.14)}
 mark.cd{background:rgba(229,115,115,.36)}
+mark.ic{background:rgba(0,172,193,.34)}
 .src mark{unicode-bidi:isolate}
 .sg-o{color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent);border-radius:6px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}   /* same colours as the tags in Context */
 
 .src mark.iv::before{content:attr(data-u);font-size:.65em;vertical-align:super;color:var(--mut)}
 .hl mark{color:transparent}
+
+/* ---- strings.xml <plurals>: one card, the sources of its forms on top, one box per quantity below ---- */
+.ug .pql{display:inline-block;margin-top:10px;font:600 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:1px 8px;border-radius:6px;color:var(--hn);background:color-mix(in srgb,var(--hn) 16%,transparent)}
+.ug .pgs .pql:first-child{margin-top:6px}
+.ug .pgt{margin-top:14px;padding-top:6px;border-top:1px solid var(--ov)}
+.ug .pgb{position:relative;margin-top:12px}
+.ug .pgl{position:absolute;top:-8px;right:12px;z-index:1;padding:0 5px;border-radius:4px;background:var(--bg);color:var(--mut);font:600 10px/14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;pointer-events:none;opacity:0;transition:opacity .15s}   /* sits on the top edge of a filled box, so it never covers the text */
+.ug .pgb.f .pgl{opacity:1}
+.ug .pgb.mtm .pgl::after{content:" \00b7  MT";color:#b58900}
+.ug .pgb .tw textarea::placeholder{color:var(--mut);opacity:.7}
+.ug .pgb .qa{margin:4px 2px 0}.ug .pgq{margin-top:10px}
+.ug .pgb.need .pgl{opacity:1;color:#b58900}.ug .pgb.need .pgl::after{content:" \00b7  needed"}
+.ug .pgb.off .pgl::after{content:" \00b7  not used"}
+/* the x of an unused form: a small "ear" (notch) that grows out of the top edge of the box, same surface as the box, with concave curves where it meets it;
+   the transparent border only makes the touch target bigger */
+.ug .pgb.off .pgl{right:62px}
+.ug .pgb.off{margin-top:34px}   /* room for the ear, so it does not run into the box above */
+.ug .pgx{position:absolute;top:-28px;right:4px;z-index:2;box-sizing:content-box;width:34px;height:20px;min-width:0;padding:0;border:solid transparent;border-width:8px 8px 0;background:transparent;border-radius:0;
+  color:var(--mut);font:400 15px/20px inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ug .pgx::before{content:"";position:absolute;inset:0 0 0 0;border-radius:10px 10px 0 0;background:var(--card);z-index:-1}
+.ug .pgx::after{content:"";position:absolute;left:-8px;right:-8px;bottom:0;height:8px;pointer-events:none;
+  background:radial-gradient(circle at 0 0,transparent 7.5px,var(--card) 8px) left bottom/8px 8px no-repeat,radial-gradient(circle at 100% 0,transparent 7.5px,var(--card) 8px) right bottom/8px 8px no-repeat}
+.ug .pgx:focus-visible{outline:2px solid var(--ac,currentColor);outline-offset:-2px}
+@media(hover:hover){.ug .pgx:hover{color:#c0392b}}
+.ug .pgx:active{color:#c0392b;filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){.ug .pgl{transition:none}}
 
 /* ---- dialogs: extra-large corners, surface container high, elevation 3, 32 % scrim ---- */
 .dlg{background:var(--dbg);color:var(--fg);border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:90vh;overflow:auto;box-shadow:var(--e3)}
@@ -325,7 +352,7 @@ button{transition:background-color .15s,color .15s}
 <div class="row">
 <input id="q" type="search" placeholder="Search"><button id="flt" title="Search in…" aria-label="Search in"></button>
 <input id="f" type="file" accept="*/*" hidden><input id="f2" type="file" accept="*/*" hidden></div>
-<div class="row" id="fl"><button data-f="id" type="button" title="Search in ID">ID</button><button data-f="rn" type="button" title="Search in resource name">Name</button><button data-f="src" type="button" title="Search in source text">Source</button><button data-f="ctx" type="button" title="Search in context">Context</button><button data-f="note" type="button" title="Search in notes">Note</button><button data-f="tgt" type="button" title="Search in target text">Target</button><button data-k="a" type="button" title="Include string-arrays">Arrays</button><button data-k="p" type="button" title="Include plurals">Plurals</button><button id="rx" type="button" title="Regex search" aria-label="Regex search">.*</button><select id="so" title="Show first"></select></div>
+<div class="row" id="fl"><button data-f="id" type="button" title="Search in ID">ID</button><button data-f="rn" type="button" title="Search in resource name">Name</button><button data-f="src" type="button" title="Search in source text">Source</button><button data-f="ctx" type="button" title="Search in context">Context</button><button data-f="note" type="button" title="Search in notes">Note</button><button data-f="tgt" type="button" title="Search in target text">Target</button><button id="rx" type="button" title="Regex search" aria-label="Regex search">.*</button><select id="so" title="Show first"></select></div>
 <div class="row" id="mkb" hidden><span id="mkt"></span><button id="mkc" type="button">Clear marks</button></div>
 <div class="row">
 <label id="sw" title="Select all shown"><input id="sa" type="checkbox"></label><button id="bulk" title="Actions for selected units" aria-label="Actions for selected units" disabled></button>
@@ -376,9 +403,11 @@ button{transition:background-color .15s,color .15s}
 <label class="ck"><input type="checkbox" id="c-xh"> Export hidden units as translatable="false"</label>
 <div class="hint">Applies to Save (strings.xml) and to Save as strings.xml (XLIFF 1.2). On: hidden units are written with translatable="false". Off: hidden units are left out of the exported file.</div>
 <label class="ck"><input type="checkbox" id="c-tro"> Save translated only (strings.xml)</label>
-<div class="hint">Applies to Save of a strings.xml. On: Save writes a new strings-xx.xml that holds only the translated strings (the layout and comments of the original file are not kept). A &lt;plurals&gt; or &lt;string-array&gt; is written only when every one of its items is translated. Transifex Sync always pushes translated items only, the same way.</div>
+<div class="hint">Applies to Save of a strings.xml. On: Save writes a new strings-xx.xml that holds only the translated strings (the layout and comments of the original file are not kept). A &lt;plurals&gt; is written only when every form that the target language needs is translated, a &lt;string-array&gt; only when every one of its items is. Transifex Sync always pushes translated items only, the same way.</div>
 <label class="ck"><input type="checkbox" id="c-ih"> Inherit comments (strings.xml)</label>
 <div class="hint">A comment placed before a string also applies to the strings that follow it, until a blank line or the next comment. Section titles such as &lt;!-- Home - Status --&gt; are inherited; notes ending with a full stop, or starting with "To translators", only apply to the string right after them. Inherited comments are shown with a ↳ and are also sent to the AI as context (unless turned off under Send to the AI).</div>
+<label class="ck"><input type="checkbox" id="c-icu"> Highlight ICU MessageFormat</label>
+<div class="hint">Highlights ICU syntax such as {name} and {n, plural, one {# file} other {# files}} in the source and the translation, and protects it from the free engines (Google / MyMemory): the texts inside the branches are still translated. The AI engines do not get that protection, but their result is checked: QA and the translation warning flag an ICU argument that is missing or broken. Before any engine translates, the branches of a {n, plural, ...} are made to match the plural forms of the target language: a form it needs and the source lacks is added (copied from other), a form it does not use is dropped, and =0 / =1 branches stay. In a strings.xml, Android unescapes the text before ICU reads it, so an ICU literal apostrophe is written \'\'.</div>
 <label>QA checks</label>
 <div id="qac"></div>
 <div class="dr"><button id="c-cancel" type="button">Close</button><button id="c-save" type="button" class="p">Save</button></div>
@@ -411,6 +440,7 @@ button{transition:background-color .15s,color .15s}
 <h3 id="lp-h">Target language</h3>
 <div id="lp-a"><label id="lp-ah">Add custom language</label>
 <div class="kr" id="lp-row"><input id="lp-code" placeholder="Code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Language code, e.g. pt-BR"><input id="lp-name" placeholder="Name (optional)" autocomplete="off" aria-label="Language name"><button id="lp-cancel" type="button" title="Cancel edit" aria-label="Cancel edit" hidden></button><button id="lp-save" type="button">Add</button></div>
+<label>Plural forms of this language</label><div id="lp-pq" class="lppq"></div>
 <div id="lp-err" class="lperr" hidden></div></div>
 <input id="lp-q" type="search" placeholder="Search language or code" autocomplete="off" spellcheck="false" aria-label="Search language">
 <div id="lp-l" role="listbox"></div>
@@ -485,8 +515,6 @@ $('mn').onclick=e=>{if(e.target===$('mn')||e.target.closest('#ml .mi'))$('mn').h
 let nRes=0,shown=[],doc=null,raw='',name='file.xlf',units=[],page=0,size=20,pages=1,mode='xliff',svT=0;
 let RX=false,MARK=null,MKJ=false;   /* MARK: items of plurals / arrays that a pending hide/unhide would change (shown with a dashed border) */
 const F={id:1,rn:1,src:1,ctx:1,note:1,tgt:1};
-const KF={a:1,p:1};   /* strings.xml kind filter, by exclusion: arrays / plurals are included (on) until switched off; plain strings are always included */
-const kfOn=()=>!(KF.a&&KF.p),kfPass=u=>(u.kind!=='a'||!!KF.a)&&(u.kind!=='p'||!!KF.p);
 const ga=(t,n)=>{const r=new RegExp('\\s'+n+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')').exec(t);return r?(r[1]!==undefined?r[1]:r[2]):null};
 const setAttr=(t,n,v)=>{const re=new RegExp('(\\s'+n+'\\s*=\\s*)(?:"[^"]*"|\'[^\']*\')');
   return re.test(t)?t.replace(re,'$1"'+v+'"'):t.replace(/\s*(\/?>)$/,' '+n+'="'+v+'"$1')};
@@ -506,13 +534,56 @@ const setApG=(u,n)=>sgOf(u).forEach(x=>setAp(x,n));
 const grpUndo=u=>{delete u.val;delete u.mt;const g=sgOf(u);g.forEach(x=>{delete x.ap;delete x.apAuto;delete x.tr});
   if(g.some(x=>x.val!==undefined))g.forEach(x=>{if(x.is12&&x.oAp){x.ap=false;x.apAuto=true}})};   /* another segment is still edited: the unit stays unapproved */
 /* formatted is an attribute of the <string> / <plurals> / <string-array>, so the items of a group share it; QA of each is recomputed */
-const fmSet=(u,v)=>grpOf(u).forEach(x=>{x.fm=v;qaSet(x,qaOf(x).length>0)});
+const fmSet=(u,v)=>{const g=grpOf(u);g.forEach(x=>{x.fm=v});g.forEach(x=>qaSet(x,qaFlag(x)))};
 const trOf=u=>u.tr!==undefined?u.tr:u.oTr;
 /* hide / unhide (translate="no" in XLIFF, translatable="false" in strings.xml): strings.xml units are the ones that have a kind */
 const canTr=u=>u.is12||u.kind!==undefined;
 /* wording for a group that shares one visibility: the items of a strings.xml <plurals> / <string-array> */
 const GW=()=>mode==='xliff'?{u:'segmented unit',s:'segment',e:'<trans-unit>'}:{u:'plurals / array',s:'item',e:'<plurals> / <string-array>'};
-const changed=u=>u.val!==undefined||u.ap!==undefined||u.tr!==undefined||u.fm!==u.oFm;   /* fm: formatted="false" of a strings.xml unit, oFm: as read from the file */
+/* strings.xml <plurals>: one card for the whole element. PQ = the quantities Android knows. A quantity that the file does not have yet is an extra form:
+   its text lives in xf = {quantity: text} of the FIRST item of the plurals and is written as a new <item quantity="..."> on Save. */
+const PQ=['zero','one','two','few','many','other'];
+const pqL=q=>q.charAt(0).toUpperCase()+q.slice(1);
+/* plural quantities (CLDR cardinal) of the built-in target languages; a custom language carries its own list (CL entry [code, name, quantities]) */
+const PQ_LANG={vi:['other'],en:['one','other'],zh:['other'],ja:['other'],ko:['other'],fr:['one','many','other'],de:['one','other'],es:['one','many','other'],pt:['one','many','other'],
+  ru:['one','few','many','other'],it:['one','many','other'],id:['other'],th:['other'],tr:['one','other'],ar:['zero','one','two','few','many','other'],hi:['one','other'],
+  nl:['one','other'],pl:['one','few','many','other'],uk:['one','few','many','other'],ms:['other']};
+const pqBase=c=>{c=String(c||'').toLowerCase();return PQ_LANG[c]||PQ_LANG[c.split('-')[0]]||['one','other']};   /* unknown language: the two forms most languages have */
+const pqFor=c=>{const k=String(c||'').toLowerCase(),cl=CL.find(x=>x[0].toLowerCase()===k);return cl&&Array.isArray(cl[2])?cl[2]:pqBase(k)};
+const pqOn=q=>!PQ.includes(q)||q==='other'||pqFor($('tl').value).includes(q);   /* other is required by Android, so it is always on */
+const pqI=q=>{const i=PQ.indexOf(q);return i<0?PQ.length:i};
+const isPG=u=>mode==='strings'&&u.kind==='p';
+const xfList=o=>o&&o.xf?Object.entries(o.xf).filter(e=>e[1].trim()!=='').sort((a,b)=>pqI(a[0])-pqI(b[0])):[];
+const xfSet=(o,q,v)=>{if(v.trim()===''){if(o.xf){delete o.xf[q];if(!Object.keys(o.xf).length)delete o.xf}}else(o.xf||(o.xf={}))[q]=v};
+/* ---- a <plurals> is one piece of work: what its target language needs ---- */
+const pgO=u=>grpOf(u)[0];   /* the first item: it owns the extra forms (xf) */
+const pgRef=g=>g.find(x=>x.sub==='other')||g[g.length-1];   /* the source that stands in for a form the file does not have */
+const pgTxt=(u,q)=>{const o=pgO(u),x=grpOf(u).find(y=>y.sub===q);return x?cur(x):((o.xf&&o.xf[q])||'')};
+const pgNeed=()=>PQ.filter(q=>q==='other'||pqFor($('tl').value).includes(q));   /* the quantities of the target language */
+const pgForms=u=>{const qs=PQ.slice();grpOf(u).forEach(x=>{if(!qs.includes(x.sub))qs.push(x.sub)});return qs.filter(q=>pqOn(q)||pgTxt(u,q)!=='')};   /* the boxes of the card: the needed forms, and an unneeded one only while it holds text */
+const pgFilled=u=>pgForms(u).some(q=>pgTxt(u,q).trim()!=='');
+const pgMissing=u=>pgFilled(u)?pgNeed().filter(q=>pgTxt(u,q).trim()===''):[];   /* some form has text, but a needed one has none */
+const pgEmpty=u=>pgNeed().some(q=>pgTxt(u,q).trim()==='');   /* not finished: a needed form has no text */
+const pgUnused=u=>PQ.filter(q=>!pqOn(q)&&pgTxt(u,q).trim()!=='');
+const pqAct=u=>!isPG(u)||pqOn(u.sub)||cur(u)!=='';   /* a form that the target language does not use and that has no text is not part of the work (bulk translate, copy source, counts) */
+/* QA of the <plurals> as a whole: missing / unused forms, and the extra forms (no item in the file), checked like an item against the source of "other" */
+function qaGrp(u){
+  const o=pgO(u);
+  if(!CFG.qa.pl||(trOf(o)==='no'&&!CFG.qa.hid))return [];
+  const out=[],mi=pgMissing(o),un=pgUnused(o);
+  if(mi.length)out.push('Missing form'+(mi.length>1?'s':'')+': '+mi.map(pqL).join(', '));
+  if(un.length)out.push($('tl').value+' does not use: '+un.map(pqL).join(', '));
+  const ref=pgRef(grpOf(o));
+  xfList(o).forEach(([q,t])=>{
+    const xp=o._xp||(o._xp={}),p=xp[q]||(xp[q]=Object.assign({},ref,{_qa:undefined,xf:undefined,gk:undefined,rt:''}));
+    p.val=t;p.tr=ref.tr;p.fm=ref.fm;
+    qaOf(p).forEach(m=>out.push('Form:'+pqL(q)+': '+m))});
+  return out}
+const qaTot=u=>grpOf(u).reduce((n,x)=>n+qaOf(x).length,0)+qaGrp(u).length;
+const qaFlag=u=>isPG(u)?(pgO(u)===u&&qaTot(u)>0):qaOf(u).length>0;   /* one flag per card: a plurals counts once in "QA issues" */
+function pgIncomplete(){const out=[];strGroups().forEach(g=>{if(g[0].kind==='p'&&!(trOf(g[0])==='no'&&!CFG.xh)&&pgMissing(g[0]).length)out.push(g[0])});return out}
+function pgCollapse(f){const seen=new Set(),out=[];for(const u of f){if(u.kind==='p'){const o=grpOf(u)[0];if(seen.has(o))continue;seen.add(o);out.push(o)}else out.push(u)}return out}
+const changed=u=>u.val!==undefined||u.ap!==undefined||u.tr!==undefined||u.fm!==u.oFm||!!u.xf;   /* fm: formatted="false" of a strings.xml unit, oFm: as read from the file */
 const cur=u=>u.val!==undefined?u.val:u.rt;
 const edited=()=>units.filter(changed).length;
 const isMT=u=>u.mt!==undefined&&u.val!==undefined&&u.val===u.mt;   /* machine translated and not edited since */
@@ -582,16 +653,15 @@ function toAndroidQuotes(c){
 }
 
 const DEFMODEL='gemini-3.6-flash';
-const QALAB=[['ph','Placeholders & tags'],['ws','Spaces & line breaks'],['dsp','Double spaces'],['pu','End punctuation'],['num','Numbers'],['xml','Valid XML'],['gl','Glossary terms'],['apo','Unescaped quotes, \\ and % (strings.xml)'],['len','Max length / storage'],['hid','Also check hidden'],['apr','Also check approved trans-unit']];
-const QADEF={ph:1,ws:1,dsp:1,pu:1,num:1,xml:1,gl:1,apo:1,len:1,hid:1,apr:1};
+const QALAB=[['ph','Placeholders & tags'],['ws','Spaces & line breaks'],['dsp','Double spaces'],['pu','End punctuation'],['num','Numbers'],['xml','Valid XML'],['gl','Glossary terms'],['apo','Unescaped quotes, \\ and % (strings.xml)'],['pl','Missing / unused plural forms (strings.xml)'],['icu','ICU plural / select messages'],['len','Max length / storage'],['hid','Also check hidden'],['apr','Also check approved trans-unit']];
+const QADEF={ph:1,ws:1,dsp:1,pu:1,num:1,xml:1,gl:1,apo:1,pl:1,icu:1,len:1,hid:1,apr:1};
 let QV=0;
 const GQDEF='openai/gpt-oss-120b';
 const ORDEF='openai/gpt-4o-mini';
 /* models Groq has shut down: a stored choice or cached list that still has them is replaced / cleaned */
 const GQDEAD={'llama-3.3-70b-versatile':GQDEF,'llama-3.1-8b-instant':'openai/gpt-oss-20b'};
-const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},txMeta:0,tro:0};
+const CFG={eng:'free',gkey:'',gmodel:DEFMODEL,gmodels:[],qkey:'',qmodel:GQDEF,qmodels:[],okey:'',omodel:ORDEF,omodels:[],gnotes:'',rpmG:10,rpmQ:30,rpmO:20,sgn:1,rpmF:30,xh:1,ih:1,mrg:1,mrn:10,ws:0,ai:0,aik:1,aic:1,aig:1,ain:0,ail:1,qa:{},theme:'system',accent:'sage',txTok:'',txLink:'',txRes:'',txLangs:{},txMeta:0,tro:0,icu:1};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('cfg')||'{}'))}catch(e){}
-delete CFG.pv;   /* a setting saved by an older version */
 CFG.qa=Object.assign({},QADEF,CFG.qa||{});
 /* Theme: 'system' follows the device, 'light' / 'dark' force it. The status bar stays dark (fixed theme-color + body::before strip) in every theme. */
 const ACCS=['sage','blue','teal','rose','slate','moss','clay','sky'];
@@ -644,11 +714,229 @@ function setGlossary(pairs){
 }
 const saveGl=()=>{try{localStorage.setItem('glossary',JSON.stringify(GL.map(e=>[e.s,e.t])))}catch(e){alert('The glossary is too large to store on this device')}};
 try{setGlossary(JSON.parse(localStorage.getItem('glossary')||'[]'))}catch(e){}
-/* parts of a text that are never translated: <xliff:g> elements, placeholders, tags, escapes, entities ([from,to] pairs) */
+/* ICU MessageFormat: [from,to] spans of the syntax of {name}, {n, number}, {n, plural, one {# file} other {# files}}, select, selectordinal: an argument, a head
+   "{n, plural, ", a selector with its opening brace "one {", a closing brace and #. The texts inside the branches are not in a span (they stay translatable).
+   Hand written (no ICU library). A message that fails to parse keeps the spans found before the error.
+   Android file (strings.xml, or an XLIFF made from one): Android unescapes the text first and ICU reads the result, so \' is one apostrophe for ICU and an ICU literal apostrophe '' is written \'\' there. */
+const ICU_TYPES=/^(?:number|date|time|spellout|ordinal|duration|plural|select|selectordinal)$/;
+function icuSpans(t,nms,tree){
+  if(!CFG.icu||t.indexOf('{')<0)return [];
+  const n=t.length,sp=[];let i=0;
+  const ws=()=>{while(i<n&&/\s/.test(t[i]))i++};
+  const word=()=>{const a=i;while(i<n&&!/[\s{},]/.test(t[i]))i++;return t.slice(a,i)};
+  const add=(a,b,st)=>sp.push([a,b,st]);
+  let and=false;try{and=isAndroid()}catch(e){}
+  const ap=k=>{const c=t[k];return c==="'"?1:c==='&'?(t.startsWith('&apos;',k)||t.startsWith('&#x27;',k)?6:t.startsWith('&#39;',k)?5:0):and&&c==='\\'&&t[k+1]==="'"?2:0};   /* width of the apostrophe at k: ', &apos; &#39; &#x27; or, in an Android file, \' */
+  function msg(pl,end){
+    while(i<n){
+      const c=t[i];
+      const w=ap(i);
+      if(w){
+        const j=i+w,w2=ap(j);
+        if(w2){i=j+w2;continue}   /* '' (\'\' in an Android file): a literal apostrophe */
+        const d=t[j];
+        if(d==='{'||d==='}'||(pl&&d==='#')){   /* quoted text up to the closing apostrophe */
+          i=j+1;
+          while(i<n){const x=ap(i);if(x){const y=ap(i+x);if(y){i+=x+y;continue}i+=x;break}i++}
+          continue}
+        i=j;continue}
+      if(c==='{'){const s0=i,r=arg();if(r===null&&!end){i=s0+1;continue}   /* not an argument ({curly braces}, {{name}}, JSON): a literal { and the scan goes on (top level only: inside a branch it would unbalance the }) */
+        if(!r)return false;continue}
+      if(c==='}'){if(end)return true;i++;continue}
+      if(c==='#'&&pl){add(i,i+1,1);i++;continue}
+      i++;
+    }
+    return !end;
+  }
+  function arg(){
+    const s0=i;i++;ws();
+    const nm=word();if(!nm)return null;
+    const ok=()=>{if(nms)nms.push(nm);return true};   /* the argument parsed completely: its name is kept (QA / machine translation compare them) */
+    ws();
+    if(t[i]==='}'){i++;add(s0,i,0);return ok()}
+    if(t[i]!==',')return null;   /* the name is not followed by } or , */
+    i++;ws();
+    const ty=word();ws();
+    if(!ICU_TYPES.test(ty)){
+      /* a word that is not an ICU type but is followed by clauses (name, word, one {..} other {..}): a translated or misspelled keyword. The whole block is skipped,
+         so its inner {a} {b} are not taken for arguments, and the QA names the word. {n, choice, 0#a|1#b} has no clauses, so it is not touched */
+      if(t[i]===','&&/^,\s*(?:offset\s*:\s*\d+\s*)?[=\w-]+\s*\{/.test(t.slice(i,i+80))){
+        let d=0,k=s0;for(;k<n;k++){if(t[k]==='{')d++;else if(t[k]==='}'&&--d===0)break}
+        if(k<n){if(tree)(tree.typo||(tree.typo=[])).push({name:nm,type:ty});i=k+1;return true}
+      }
+      return null}   /* a translated keyword ("pluriel", "chọn") is not an ICU argument type: the argument is broken */
+    if(t[i]==='}'){i++;add(s0,i,0);return ok()}
+    if(t[i]!==',')return false;
+    i++;
+    if(ty!=='plural'&&ty!=='select'&&ty!=='selectordinal'){   /* number, date, time...: the style up to the closing brace */
+      for(let d=1;i<n;){
+        const w=ap(i);
+        if(w){i+=w;while(i<n&&!ap(i))i++;if(i>=n)return false;i+=ap(i);continue}   /* quoted text inside the style ('on {' of a date pattern): its braces are text */
+        if(t[i]==='{')d++;else if(t[i]==='}'&&--d===0){i++;add(s0,i,0);return ok()}
+        i++}
+      return false}
+    ws();
+    let off='';
+    if(ty!=='select'&&t.startsWith('offset:',i)){i+=7;ws();const o1=i;while(i<n&&/\d/.test(t[i]))i++;off=t.slice(o1,i);ws()}
+    add(s0,i,1);
+    const mo={name:nm,type:ty,off,br:[]};   /* for the QA: the keyword and the text of every branch */
+    for(;;){
+      if(i>=n)return false;
+      if(t[i]==='}'){add(i,i+1,1);i++;mo.s=s0;mo.e=i;if(tree)tree.push(mo);return ok()}
+      const a=i,kw=word();if(!kw)return false;
+      ws();if(t[i]!=='{')return false;
+      i++;add(a,i,1);
+      const b0=i;
+      if(!msg(ty!=='select',true)||t[i]!=='}')return false;
+      mo.br.push({k:kw,b:t.slice(b0,i),a:b0,z:i,ks:a});
+      add(i,i+1,1);i++;ws();
+    }
+  }
+  const okAll=msg(0,0);
+  /* syntax pieces that touch each other ("} other {", "}}", "{#") are one span: a machine translation gets one placeholder for them */
+  const out=[];
+  for(const x of sp){const q=out[out.length-1];
+    if(q&&q[2]&&x[2]&&!t.slice(q[1],x[0]).trim())q[1]=x[1];else out.push([x[0],x[1],x[2]])}
+  out.bad=okAll===false;   /* the message does not parse to its end (unbalanced braces...) */
+  return out;
+}
+/* The structure of the plural / select / selectordinal messages of t: argument, type, offset, and for every branch its keyword and whether it holds words.
+   A machine translation must keep the structure of what was sent: a token that moved to another clause leaves "{n, plural, one {# file}} files} other {#" (every token is still there),
+   a clause that lost its words is "other {#}". */
+function icuSig(t){
+  const tree=[];icuSpans(t,null,tree);
+  const words=b=>/\p{L}/u.test(b.replace(/\{[^{}]*\}/g,'').replace(/%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]/g,'').replace(/<[^>]*>/g,''));
+  return tree.sort((x,y)=>x.s-y.s).map(m=>({h:m.name+'|'+m.type+'|'+m.off+'|'+m.br.map(b=>b.k).join(','),w:m.br.map(b=>words(b.b))}));
+}
+function icuSigDiff(src,out){
+  try{
+    if(!CFG.icu||src.indexOf('{')<0)return false;
+    const a=icuSig(src);if(!a.length)return false;
+    const b=icuSig(out);if(a.length!==b.length)return true;
+    return a.some((x,i)=>x.h!==b[i].h||x.w.some((w,j)=>w&&!b[i].w[j]));   /* a branch that had words must still have some */
+  }catch(e){return false}
+}
+/* A quoted literal such as '{name}' (or \'{name}\' in an Android file): the apostrophes make it text, an engine that drops them turns it into a live argument.
+   Only a short quote without spaces is protected (l'{item} et d'{x} is a broken string, not a quoted literal). */
+function icuQuoted(t){
+  if(!CFG.icu||(t.indexOf('{')<0&&t.indexOf('}')<0&&t.indexOf('#')<0))return [];
+  let and=false;try{and=isAndroid()}catch(e){}
+  const A=and?String.raw`(?:\\'|&apos;|')`:String.raw`(?:&apos;|')`;
+  const re=new RegExp(A+'(?=[{}#])(?:(?!'+A+')[\\s\\S]|'+A+A+')*'+A+'(?!'+A+')','g'),out=[];
+  for(const m of t.matchAll(re)){const inner=m[0].replace(new RegExp('^'+A+'|'+A+'$','g'),'');if(inner&&inner.length<=40&&!/\s/.test(inner))out.push([m.index,m.index+m[0].length])}
+  return out;
+}
+/* Before machine translation: the branches of every outermost {n, plural, ...} of the source are made to match the plural forms of the target language, so the engine
+   translates the branches that will be used. A form that the language needs and the source lacks is added (the text of "other"), one that it does not use is dropped;
+   =N branches and "other" always stay; selectordinal and select are not touched. */
+function icuAdapt(t,tlr){
+  try{
+    if(!CFG.icu||t.indexOf('{')<0||t.indexOf('plural')<0)return t;
+    const tree=[];icuSpans(t,null,tree);
+    const need=pqFor(tlr);
+    const ms=tree.filter(m=>m.type==='plural'&&m.br.length&&!tree.some(o=>o!==m&&o.type==='plural'&&o.s<m.s&&m.e<=o.e)).sort((x,y)=>y.s-x.s);
+    for(const m of ms){
+      const other=m.br.find(b=>b.k==='other');if(!other)continue;
+      const raw=b=>t.slice(b.ks,b.z+1),parts=[],keys=[];
+      m.br.filter(b=>b.k[0]==='=').forEach(b=>{parts.push(raw(b));keys.push(b.k)});
+      m.br.filter(b=>b.k[0]!=='='&&!PQ.includes(b.k)).forEach(b=>{parts.push(raw(b));keys.push(b.k)});   /* any other keyword stays as it is */
+      PQ.forEach(q=>{
+        if(q!=='other'&&!need.includes(q))return;
+        const b=m.br.find(x=>x.k===q);parts.push(b?raw(b):q+' {'+other.b+'}');keys.push(q)});
+      const old=m.br.map(b=>b.k);
+      if(keys.length===old.length&&keys.every(k=>old.includes(k)))continue;   /* the branches already are the ones the language uses */
+      t=t.slice(0,m.s)+t.slice(m.s,m.br[0].ks)+parts.join(' ')+'}'+t.slice(m.e);
+    }
+  }catch(e){}
+  return t;
+}
+/* ICU arguments that s has and c does not (miss) or the other way round (extra), by name. A name is "present" when its argument parses completely, so a translated keyword,
+   a missing } or an apostrophe before { (that quotes the argument: l'{item}) all show up as a missing argument. Names, not counts: a language may drop plural branches. */
+function icuDiff(s,c){
+  const o={miss:[],extra:[]};
+  try{
+    if(!CFG.icu||(s.indexOf('{')<0&&c.indexOf('{')<0))return o;
+    const a=[],b=[];icuSpans(s,a);icuSpans(c,b);
+    const A=new Set(a),B=new Set(b);
+    o.miss=[...A].filter(k=>!B.has(k));o.extra=[...B].filter(k=>!A.has(k));
+  }catch(e){}
+  return o;
+}
+/* QA of ICU plural / select / selectordinal messages in the translation, compared with the source (by argument name):
+   other branch, keywords (not translated), the plural forms of the target language, # in the branches, offset, =N branches, select values. */
+function icuEdit(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i,...new Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+const ICU_KW=/^(?:zero|one|two|few|many|other|=\d+)$/;
+function icuQa(s,c){
+  const out=[];
+  try{
+    if(!CFG.icu||(s.indexOf('{')<0&&c.indexOf('{')<0))return out;
+    const S=[],C=[],ps=icuSpans(s,null,S),pc=icuSpans(c,null,C);
+    if(pc.bad&&!ps.bad)out.push('ICU syntax error: a { or } is missing or misplaced');
+    (C.typo||[]).forEach(x=>{const near=['plural','select','selectordinal'].find(k=>icuEdit(x.type.toLowerCase(),k)<=2);
+      out.push('ICU {'+x.name+'}: "'+x.type+'" is not an ICU type'+(near?' (did you mean '+near+'?)':'')+'; keywords are not translated')});
+    if(!C.length)return [...new Set(out)].slice(0,5);
+    const tl=$('tl').value,need=pqFor(tl),used=new Set();
+    C.forEach(m=>{
+      const nm='{'+m.name+'}',ks=m.br.map(b=>b.k);
+      [...new Set(ks.filter((k,i)=>ks.indexOf(k)!==i))].forEach(k=>out.push('ICU '+nm+': the "'+k+'" branch appears twice'));
+      const si=S.findIndex((x,j)=>!used.has(j)&&x.name===m.name),src=si>=0?S[si]:null;if(si>=0)used.add(si);
+      if(src&&src.type!==m.type){out.push('ICU '+nm+' is '+m.type+', the source has '+src.type);return}
+      if(!ks.includes('other'))out.push('ICU '+nm+': no "other" branch (required)');
+      m.br.forEach(b=>{if(!b.b.trim())out.push('ICU '+nm+': the "'+b.k+'" branch is empty')});
+      if(m.type==='select'){
+        if(src){const sk=src.br.map(b=>b.k),mi=sk.filter(k=>!ks.includes(k)),ex=ks.filter(k=>!sk.includes(k));
+          if(mi.length)out.push('ICU '+nm+': missing select value '+mi.slice(0,3).join(', '));
+          if(ex.length)out.push('ICU '+nm+': select value '+ex.slice(0,3).join(', ')+' is not in the source (values are not translated)')}
+        return}
+      const bad=ks.filter(k=>!ICU_KW.test(k));
+      if(bad.length)out.push('ICU '+nm+': "'+bad[0]+'" is not a plural keyword (keywords are not translated)');
+      if(m.type==='plural'){   /* selectordinal has its own categories: only the checks above and below */
+        const mi=need.filter(q=>q!=='other'&&!ks.includes(q)),un=ks.filter(k=>PQ.includes(k)&&k!=='other'&&!need.includes(k));
+        if(mi.length)out.push('ICU '+nm+': '+tl+' needs '+mi.map(pqL).join(', '));
+        if(un.length)out.push('ICU '+nm+': '+tl+' does not use '+un.map(pqL).join(', '))}
+      if(src){
+        if((src.off||'')!==(m.off||''))out.push('ICU '+nm+': offset differs from the source');
+        src.br.map(b=>b.k).filter(k=>k[0]==='='&&!ks.includes(k)).slice(0,3).forEach(k=>out.push('ICU '+nm+': missing branch '+k));
+        if(m.type==='plural'&&src.br.some(b=>b.b.includes('#')))
+          m.br.forEach(b=>{if((b.k==='few'||b.k==='many'||b.k==='other')&&!/#|\{/.test(b.b))out.push('ICU '+nm+': the "'+b.k+'" branch has no # (the number)')})}
+    });
+  }catch(e){}
+  return [...new Set(out)].slice(0,5);
+}
+/* t with the ICU syntax (not the texts inside the branches) replaced by spaces: its digits (=1, offset:1, {0}) are not numbers of the text */
+function icuBlank(t){
+  try{icuSpans(t).slice().reverse().forEach(([a,b])=>{t=t.slice(0,a)+' '+t.slice(b)})}catch(e){}
+  return t;
+}
+/* like icuBlank, and a digit that only repeats the selector of its own branch ("one {1 day}", "=0 {0 items}", "two {2 days}") is not a number of the text either:
+   a language with other forms writes # there, or has no such branch */
+function icuNumText(t){
+  try{
+    const tree=[];icuSpans(t,null,tree);
+    const LIT={zero:'0',one:'1',two:'2'},cut=[];
+    tree.forEach(m=>{if(m.type==='select')return;m.br.forEach(b=>{
+      const lit=b.k[0]==='='?b.k.slice(1):LIT[b.k];if(!lit)return;
+      const re=new RegExp('(?<![\\w.,])'+lit.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\w.,])','g');let x;
+      while((x=re.exec(b.b)))cut.push([b.a+x.index,b.a+x.index+x[0].length])})});
+    cut.sort((p,q)=>q[0]-p[0]).forEach(([a,z])=>{t=t.slice(0,a)+' '.repeat(z-a)+t.slice(z)});
+  }catch(e){}
+  return icuBlank(t);
+}
+/* adds an ICU span to a list of protected parts: a span that contains parts (the \' of a date pattern 'on') takes them over, one that only overlaps a part is left out.
+   e(x) = end of a part (parts start at x[0]) */
+function icuPut(list,a,b,mk,e=x=>x[1]){
+  const inn=list.filter(x=>x[0]>=a&&e(x)<=b);
+  if(list.some(x=>x[0]<b&&e(x)>a&&!inn.includes(x)))return;
+  inn.forEach(x=>list.splice(list.indexOf(x),1));
+  list.push(mk());
+}
+/* parts of a text that are never translated: <xliff:g> elements, placeholders, tags, escapes, entities, ICU syntax ([from,to] pairs) */
 function protSpans(t,u){
   const out=[];
   try{xgSpans(t).filter(x=>x.d===0).forEach(x=>out.push([x.from,x.to]))}catch(e){}
   for(const m of t.matchAll(tkx(u))){const a=m.index,b=a+m[0].length;if(m[0]&&!out.some(x=>a<x[1]&&b>x[0]))out.push([a,b])}
+  try{icuSpans(t).forEach(([a,b])=>icuPut(out,a,b,()=>[a,b]))}catch(e){}
   return out;
 }
 /* every place a glossary term occurs in text: [from,to,entry], in text order. The longest term wins where terms overlap, and a term is never taken from inside
@@ -807,18 +1095,22 @@ function xmlPlain(c){
   return ok;
 }
 function qaOf(u){
-  const c=cur(u),tr=trOf(u),apv=!!(apOf(u));   /* apv: approved (XLIFF 1.2 approved="yes"); strings.xml units are never approved */
-  if(u._qa&&u._qv===QV&&u._qm===mode&&u._qt===tr&&u._qap===apv&&u._qc===c&&u._qf===u.fm)return u._qa;
+  const c=cur(u),tr=trOf(u),apv=!!(apOf(u)),LG=$('tl').value;   /* apv: approved (XLIFF 1.2 approved="yes"); strings.xml units are never approved. LG: the plural forms and the direction depend on the target language */
+  if(u._qa&&u._qv===QV&&u._qm===mode&&u._qt===tr&&u._qap===apv&&u._qc===c&&u._qf===u.fm&&u._ql===LG)return u._qa;
   const out=[];
   if(c.trim()&&(tr!=='no'||CFG.qa.hid)&&(!apv||CFG.qa.apr)){
     const Q=CFG.qa,s=u.rs;
     if(Q.ph){const a=tokCount(s,tkx(u)),b=tokCount(c,tkx(u)),miss=[],extra=[];
       a.forEach((n,t)=>{if((b.get(t)||0)<n)miss.push(t)});
-      b.forEach((n,t)=>{if((a.get(t)||0)<n)extra.push(t)});
+      /* a plural form may use a placeholder that only another form of the <plurals> has in the source (English "One day ago" has no %d, the Russian form needs it) */
+      const a2=isPG(u)?new Map(a):a;if(isPG(u))grpOf(u).forEach(x=>{if(x!==u)tokCount(x.rs,tkx(u)).forEach((n,t)=>{if((a2.get(t)||0)<n)a2.set(t,n)})});
+      b.forEach((n,t)=>{if((a2.get(t)||0)<n)extra.push(t)});
       if(miss.length)out.push('Missing: '+miss.slice(0,4).join(' '));
       if(extra.length)out.push('Extra: '+extra.slice(0,4).join(' '));
       const xc=xgChanged(s,c);if(xc.length)out.push('Protected text inside <xliff:g> changed: '+xc.slice(0,3).join(', '));
+      const id=icuDiff(s,c);if(id.miss.length)out.push('Missing ICU: '+id.miss.slice(0,4).map(k=>'{'+k+'}').join(' '));if(id.extra.length)out.push('Extra ICU: '+id.extra.slice(0,4).map(k=>'{'+k+'}').join(' '));
     }
+    if(Q.icu)icuQa(s,c).forEach(m=>out.push(m));
     if(Q.ws){
       /* strings.xml: indentation and line breaks around / inside the text are only layout of the file (Android collapses them); a real line break is the \n escape, which the tag check covers */
       const s1=mode==='strings'?wsEdge(s):s,c1=mode==='strings'?wsEdge(c):c;
@@ -826,7 +1118,7 @@ function qaOf(u){
       if(mode!=='strings'&&(s.match(/\n/g)||[]).length!==(c.match(/\n/g)||[]).length)out.push('Line breaks differ')}
     if(Q.dsp&&/ {2,}/.test(c)&&!/ {2,}/.test(s))out.push('Double spaces');
     if(Q.pu&&tcls(s)!==tcls(c))out.push('End punctuation differs');
-    if(Q.num){const n1=(s.replace(tkx(u),' ').match(/\d+/g)||[]).sort().join(),n2=(c.replace(tkx(u),' ').match(/\d+/g)||[]).sort().join();
+    if(Q.num&&!(isPG(u)&&u.sub!=='other')){const n1=(icuNumText(s).replace(tkx(u),' ').match(/\d+/g)||[]).sort().join(),n2=(icuNumText(c).replace(tkx(u),' ').match(/\d+/g)||[]).sort().join();
       if(n1!==n2)out.push('Numbers differ')}
     if(Q.xml&&/[<&\x00-\x08\x0B\x0C\x0E-\x1F]/.test(c)&&!xmlPlain(c)&&new DOMParser().parseFromString(xmlWrap(c),'application/xml').querySelector('parsererror'))out.push('Invalid XML');
     if(Q.gl&&GL.length){const lcc=glDec(c).normalize('NFC').toLowerCase();glossHits(s,u).forEach(h=>{if(!lcc.includes(glDec(h.t).toLowerCase()))out.push('Glossary: '+h.s+' \u2192 '+h.t)})}
@@ -836,7 +1128,7 @@ function qaOf(u){
       if(u.fm){if(e.pp)out.push('%% does not need escaping: formatted="false" (write a single %)')}
       else if(e.p)out.push('Unescaped % (a literal percent is written %%)')}
   }
-  u._qv=QV;u._qm=mode;u._qt=tr;u._qap=apv;u._qc=c;u._qf=u.fm;u._qa=out;return out;
+  u._qv=QV;u._qm=mode;u._qt=tr;u._qap=apv;u._qc=c;u._qf=u.fm;u._ql=LG;u._qa=out;return out;
 }
 const lastReq={};let onNet=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -862,7 +1154,7 @@ async function net(fn){
   }
 }
 const LANGS=[['vi','Vietnamese'],['en','English'],['zh-CN','Chinese (Simplified)'],['zh-TW','Chinese (Traditional)'],['ja','Japanese'],['ko','Korean'],['fr','French'],['de','German'],['es','Spanish'],['pt','Portuguese'],['ru','Russian'],['it','Italian'],['id','Indonesian'],['th','Thai'],['tr','Turkish'],['ar','Arabic'],['hi','Hindi'],['nl','Dutch'],['pl','Polish'],['uk','Ukrainian'],['ms','Malay']];
-let CL=[];
+let CL,TLR=null;CL=[];
 try{CL=JSON.parse(localStorage.getItem('clangs')||'[]').filter(x=>Array.isArray(x)&&x[0])}catch(e){}
 const saveCL=()=>{try{localStorage.setItem('clangs',JSON.stringify(CL))}catch(e){}};
 const allLangs=()=>LANGS.concat(CL);
@@ -877,7 +1169,8 @@ fillLangs();
 try{const v=localStorage.getItem('tl');if(v)fillLangs(v)}catch(e){}
 const keepTl=()=>{try{localStorage.setItem('tl',$('tl').value)}catch(e){}};
 /* the <select id="tl"> stays as the single source of truth for the target language (the rest of the app reads it); the user only sees the button and the picker below */
-function tlSync(){$('tlb').innerHTML='<span>'+lesc($('tl').value)+'</span>';$('tlb').title='Target language: '+lnameOf($('tl').value);txOnTl()}
+function tlSync(){$('tlb').innerHTML='<span>'+lesc($('tl').value)+'</span>';$('tlb').title='Target language: '+lnameOf($('tl').value);txOnTl();
+  const ch=TLR!==null&&TLR!==$('tl').value;TLR=$('tl').value;if(ch&&doc&&mode==='strings')render()}   /* the plural boxes of a strings.xml follow the target language */
 function lnameOf(c){const k=String(c).toLowerCase(),l=allLangs().find(x=>x[0].toLowerCase()===k);return l&&l[1]?l[1]+' ('+l[0]+')':c}
 const tlObs=new MutationObserver(()=>{$('tlb').hidden=$('tl').hidden});tlObs.observe($('tl'),{attributes:true,attributeFilter:['hidden']});
 $('tlb').hidden=$('tl').hidden;tlSync();
@@ -885,7 +1178,11 @@ $('lp-cancel').innerHTML=ic('close');
 const LP_CHK='<svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 let lpEdit='';   /* code of the custom language being edited, '' = adding */
 const lpErr=t=>{$('lp-err').textContent=t||'';$('lp-err').hidden=!t};
-function lpReset(){lpEdit='';$('lp-code').value='';$('lp-name').value='';$('lp-save').textContent='Add';$('lp-save').classList.remove('ico');$('lp-save').title='';$('lp-save').removeAttribute('aria-label');$('lp-cancel').hidden=true;$('lp-ah').textContent='Add custom language';lpErr('')}
+let lpPq=new Set(['one','other']),lpPqT=false;   /* quantities switched on in the form; lpPqT: the user touched them, so the code no longer fills them in */
+function lpPqDraw(){const b=$('lp-pq');b.innerHTML='';PQ.forEach(q=>{const x=document.createElement('button');x.type='button';x.textContent=pqL(q);x.className=lpPq.has(q)||q==='other'?'on':'';x.setAttribute('aria-pressed',x.className==='on');
+  if(q==='other'){x.disabled=true;x.title='Android always needs other'}
+  x.onclick=()=>{lpPqT=true;if(lpPq.has(q))lpPq.delete(q);else lpPq.add(q);lpPqDraw()};b.appendChild(x)})}
+function lpReset(){lpPq=new Set(['one','other']);lpPqT=false;lpPqDraw();lpEdit='';$('lp-code').value='';$('lp-name').value='';$('lp-save').textContent='Add';$('lp-save').classList.remove('ico');$('lp-save').title='';$('lp-save').removeAttribute('aria-label');$('lp-cancel').hidden=true;$('lp-ah').textContent='Add custom language';lpErr('')}
 function lpPick(code){$('tl').value=code;keepTl();tlSync();$('lp').hidden=true}
 function lpRender(scroll){
   const L=$('lp-l'),q=$('lp-q').value.trim().toLowerCase(),cur=$('tl').value.toLowerCase();
@@ -903,7 +1200,7 @@ function lpRender(scroll){
       b.onclick=()=>lpPick(l[0]);r.appendChild(b);
       if(custom){
         const e=document.createElement('button');e.type='button';e.className='ab';e.innerHTML=ic('edit');e.title='Edit';e.setAttribute('aria-label','Edit '+l[0]);
-        e.onclick=()=>{lpEdit=l[0];$('lp-code').value=l[0];$('lp-name').value=l[1]||'';$('lp-save').innerHTML=LP_CHK;$('lp-save').classList.add('ico');$('lp-save').title='Update';$('lp-save').setAttribute('aria-label','Update');$('lp-cancel').hidden=false;$('lp-ah').textContent='Edit custom language';lpErr('');$('lp-code').focus()};
+        e.onclick=()=>{lpEdit=l[0];lpPq=new Set(l[2]||pqBase(l[0]));lpPqT=true;lpPqDraw();$('lp-code').value=l[0];$('lp-name').value=l[1]||'';$('lp-save').innerHTML=LP_CHK;$('lp-save').classList.add('ico');$('lp-save').title='Update';$('lp-save').setAttribute('aria-label','Update');$('lp-cancel').hidden=false;$('lp-ah').textContent='Edit custom language';lpErr('');$('lp-code').focus()};
         const d=document.createElement('button');d.type='button';d.className='ab';d.innerHTML=ic('close');d.title='Delete';d.setAttribute('aria-label','Delete '+l[0]);
         d.onclick=()=>{
           CL=CL.filter(x=>x[0]!==l[0]);saveCL();
@@ -930,14 +1227,16 @@ $('lp-save').onclick=()=>{
   if(!/^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(code)){lpErr('Enter a valid language code, e.g. pt-BR, fil or sr-Latn');return}
   const dup=LANGS.concat(CL.filter(x=>x[0]!==lpEdit)).some(l=>l[0].toLowerCase()===code.toLowerCase());
   if(dup){lpErr('This language code already exists');return}
-  const adding=!lpEdit;
+  const adding=!lpEdit,pq=PQ.filter(q=>q==='other'||lpPq.has(q));
   if(lpEdit){
     const sel=$('tl').value===lpEdit;
-    CL=CL.map(x=>x[0]===lpEdit?[code,name]:x);saveCL();fillLangs(sel?code:$('tl').value);
-  }else{CL.push([code,name]);saveCL();fillLangs($('tl').value)}
+    CL=CL.map(x=>x[0]===lpEdit?[code,name,pq]:x);saveCL();fillLangs(sel?code:$('tl').value);
+  }else{CL.push([code,name,pq]);saveCL();fillLangs($('tl').value)}
   keepTl();tlSync();lpReset();lpRender();
+  if(doc&&mode==='strings')render();   /* the quantities of the current language may have changed without its code changing */
   if(adding)$('lp-l').scrollTop=$('lp-l').scrollHeight;
 };
+$('lp-code').addEventListener('input',()=>{if(!lpPqT&&!lpEdit){lpPq=new Set(pqBase($('lp-code').value.trim().replace(/_/g,'-')));lpPqDraw()}});   /* a code such as ru-UA starts with the forms of ru */
 ['lp-code','lp-name'].forEach(i=>$(i).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('lp-save').click()}});
 $('tl').onchange=()=>{keepTl();tlSync()};
 function setMode(m){
@@ -1010,9 +1309,10 @@ function buildStrings(tro){
     const g=units.slice(i,j);i=j;
     if(!CFG.xh&&trOf(u)==='no')continue;   /* Settings: hidden units are not exported */
     if(u.kind==='s'){if(has(cur(u)))L.push('    <string name="'+u.name+'"'+pa(u)+'>'+cur(u)+'</string>')}
-    else if(u.kind==='p'){const it=g.filter(x=>has(cur(x)));
-      if(TRO?it.length===g.length:it.length){L.push('    <plurals name="'+u.name+'"'+pa(u)+'>');
-        it.forEach(x=>L.push('        <item quantity="'+x.sub+'">'+cur(x)+'</item>'));L.push('    </plurals>')}}
+    else if(u.kind==='p'){const it=g.filter(x=>has(cur(x))),ex=xfList(g[0]);
+      if(TRO?!pgEmpty(g[0]):(it.length||ex.length)){L.push('    <plurals name="'+u.name+'"'+pa(u)+'>');
+        const all=it.map(x=>[x.sub,cur(x)]).concat(ex);if(ex.length)all.sort((a,b)=>pqI(a[0])-pqI(b[0]));   /* extra forms (not in the source file) go in the usual order */
+        all.forEach(([q,t])=>L.push('        <item quantity="'+q+'">'+t+'</item>'));L.push('    </plurals>')}}
     else if(TRO?g.every(x=>has(cur(x))):g.some(x=>has(cur(x)))){L.push('    <string-array name="'+u.name+'"'+pa(u)+'>');
       g.forEach(x=>L.push('        <item>'+(has(cur(x))?cur(x):x.rs)+'</item>'));L.push('    </string-array>')}
   }
@@ -1062,13 +1362,20 @@ function patchStrings(){
     const base=m.index+m[0].lastIndexOf('</')-bodyM.length;
     const ir=/<item(?=[\s>\/])((?:"[^"]*"|'[^']*'|[^>"'])*?)(?:\/>|>([\s\S]*?)<\/item\s*>)/g;let im;
     const kind=m[1]==='plurals'?'p':'a';
-    const ed0=ed.length;let first=null;
+    const ed0=ed.length;let first=null,li=null;
     while((im=ir.exec(bodyM))){
       const u=units[k++];if(!u||u.kind!==kind||u.name!==name)return null;
       if(!first){first=u;attrEdit(u,m,ed0)}
+      /* a quantity that the target language does not use and that has no text: the item of the source language is left out (an English "one" in a Vietnamese file) */
+      if(kind==='p'&&!has(cur(u))&&!pqOn(u.sub)){ed.push(cut(base+im.index,base+im.index+im[0].length));continue}
+      li=[base+im.index,base+im.index+im[0].length];
       if(im[2]===undefined)fill(u,'item',base+im.index,im[0].length,null);
       else{const e=base+im.index+im[0].lastIndexOf('</');fill(u,'item',0,0,[e-im[2].length,e])}
     }
+    /* extra forms of a <plurals> (quantities the file does not have): new <item>s after the last one, with its indentation */
+    if(kind==='p'&&first&&li&&first.xf&&!drop(first)){const ex=xfList(first);
+      if(ex.length){const ls=raw.lastIndexOf('\n',li[0]-1)+1,pre=raw.slice(ls,li[0]),ind=/^[ \t]*$/.test(pre)?pre:'        ';
+        ed.push([li[1],li[1],ex.map(([q,t])=>'\n'+ind+'<item quantity="'+q+'">'+t+'</item>').join('')])}}
     if(first&&drop(first)){ed.length=ed0;ed.push(cut(m.index,m.index+m[0].length))}
   }
   if(k!==units.length)return null;
@@ -1148,9 +1455,21 @@ $('f2').onchange=async e=>{
     if(trOf(u)==='no'){nHid++;return}   /* hidden units are not imported */
     if(noInl&&inl.test(v0)){nInl++;return}
     hits.push([u,adj(v0)])}});
+  /* strings.xml: a plural quantity of the imported file that this file has no item for (ru few / many when the source has only one / other) goes to the extra form of its <plurals> */
+  const xhits=[];
+  if(mode==='strings'){
+    const own=new Map();strGroups().forEach(g=>{if(g[0].kind==='p')own.set(g[0].name+(g[0].prod?'@'+g[0].prod:''),g[0])});
+    mp.forEach((v0,k)=>{if(matched.has(k))return;
+      const m=/^([^:@\u0001]+):(zero|one|two|few|many|other)(?:@([^\u0001]*))?(?:\u0001\d+)?$/.exec(k);if(!m)return;
+      const o=own.get(m[1]+(m[3]?'@'+m[3]:''))||own.get(m[1]);if(!o)return;
+      matched.add(k);
+      if(trOf(o)==='no'){nHid++;return}
+      if(noInl&&inl.test(v0)){nInl++;return}
+      xhits.push([o,m[2],adj(v0)])})}
   const skipped=mp.size-matched.size+nInl;
   const xf=(mode==='strings')!==!!mp.strings;   /* strings.xml <-> XLIFF: the quotes are written differently in the two formats, so \' \" &apos; &quot; are the same text; same format on both sides: compared as written */
-  const plan=hits.map(([u,v])=>({u,v,k:(cur(u)===v||(xf&&rawQ(cur(u))===rawQ(v)))?'same':cur(u).trim()?'over':'fill'}));
+  const plan=hits.map(([u,v])=>({u,v,k:(cur(u)===v||(xf&&rawQ(cur(u))===rawQ(v)))?'same':cur(u).trim()?'over':'fill'}))
+    .concat(xhits.map(([o,q,v])=>{const c=pgTxt(o,q);return{u:o,q,v,k:(c===v||(xf&&rawQ(c)===rawQ(v)))?'same':c.trim()?'over':'fill'}}));   /* q: an extra form */
   const nf=plan.filter(p=>p.k==='fill').length,no=plan.filter(p=>p.k==='over').length,same=plan.length-nf-no;
   const nm=skipped?', '+skipped+(mode==='strings'?' not in source':' with no match'):'';
   const nmH=nm+(nHid?', '+nHid+' hidden skipped':'');
@@ -1158,8 +1477,8 @@ $('f2').onchange=async e=>{
   const choice=await previewImport(plan,nf,no,same,skipped,nHid);
   if(!choice)return;
   const todo=plan.filter(p=>p.k==='fill'||(choice==='all'&&p.k==='over'));
-  todo.forEach(p=>setVal(p.u,p.v));
-  units.forEach(u=>delete u.sel);todo.forEach(p=>p.u.sel=true);
+  todo.forEach(p=>{if(p.q)xfSet(p.u,p.q,p.v);else setVal(p.u,p.v)});
+  units.forEach(u=>delete u.sel);todo.forEach(p=>(isPG(p.u)?grpOf(p.u):[p.u]).forEach(x=>{x.sel=true}));
   $('q').value='';$('so').value='mod';page=0;fchips();RES=null;render(1);
 };
 function previewImport(plan,nf,no,same,skipped,nHid){
@@ -1170,10 +1489,10 @@ function previewImport(plan,nf,no,same,skipped,nHid){
     const items=plan.filter(p=>p.k!=='same');
     items.slice(0,150).forEach(p=>{
       const d=document.createElement('div');d.className='pi';
-      const k=document.createElement('div');k.className='pk';k.textContent=(p.u.rn?p.u.id+' · '+p.u.rn:p.u.id);
+      const k=document.createElement('div');k.className='pk';k.textContent=p.q?p.u.id+' · ['+p.q+']':(p.u.rn?p.u.id+' · '+p.u.rn:p.u.id);
       const tg=document.createElement('span');tg.className='tag '+(p.k==='over'?'o':'n');tg.textContent=p.k==='over'?'overwrite':'new';k.appendChild(tg);
       d.appendChild(k);
-      if(p.k==='over'){const o=document.createElement('div');o.className='po';o.textContent=clip(cur(p.u));d.appendChild(o)}
+      if(p.k==='over'){const o=document.createElement('div');o.className='po';o.textContent=clip(p.q?pgTxt(p.u,p.q):cur(p.u));d.appendChild(o)}
       const n=document.createElement('div');n.textContent=clip(p.v);d.appendChild(n);
       L.appendChild(d);
     });
@@ -1259,7 +1578,7 @@ function aiShow(e){
 function openCfg(){
   draft={};mdl={};GLd=null;uiEng='';
   $('c-theme').value=CFG.theme||'system';accDraft=ACCS.includes(CFG.accent)?CFG.accent:'sage';accUi();$('c-eng').value=CFG.eng;$('c-notes').value=CFG.gnotes;$('c-rpmf').value=CFG.rpmF;
-  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-tro').checked=!!CFG.tro;$('c-ih').checked=!!CFG.ih;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
+  document.querySelectorAll('#qac input').forEach(c=>c.checked=!!CFG.qa[c.dataset.q]);$('c-xh').checked=!!CFG.xh;$('c-tro').checked=!!CFG.tro;$('c-ih').checked=!!CFG.ih;$('c-icu').checked=!!CFG.icu;$('c-mrg').checked=!!CFG.mrg;$('c-mrn').value=CFG.mrn;$('c-aik').checked=!!CFG.aik;$('c-aic').checked=!!CFG.aic;$('c-aig').checked=!!CFG.aig;$('c-ws').checked=!!CFG.ws;$('c-ai').checked=!!CFG.ai;$('c-ain').checked=!!CFG.ain;$('c-ail').checked=!!CFG.ail;qaUi();glInfo();
   $('c-txt').value=CFG.txTok||'';$('c-txt').type='password';$('c-txl').value=CFG.txLink||'';
   $('cfg').hidden=false;aiShow(CFG.eng);
 }
@@ -1269,7 +1588,7 @@ function applyCfg(persist=true){
   for(const e in AIF){const f=AIF[e],d=draft[e];if(!d)continue;CFG[f.key]=d.key;CFG[f.model]=d.model||f.def;CFG[f.rpm]=rp(d.rpm,f.rpmDef)}
   CFG.rpmF=rp($('c-rpmf').value,30);
   {const l=$('c-txl').value.trim();if(l!==(CFG.txLink||''))CFG.txRes='';CFG.txTok=$('c-txt').value.trim();CFG.txLink=l}
-  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.tro=$('c-tro').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
+  document.querySelectorAll('#qac input').forEach(c=>CFG.qa[c.dataset.q]=c.checked?1:0);CFG.xh=$('c-xh').checked?1:0;CFG.tro=$('c-tro').checked?1:0;CFG.ih=$('c-ih').checked?1:0;CFG.icu=$('c-icu').checked?1:0;CFG.mrg=$('c-mrg').checked?1:0;CFG.mrn=Math.min(30,Math.max(2,Math.floor(+$('c-mrn').value)||10));CFG.aik=$('c-aik').checked?1:0;CFG.aic=$('c-aic').checked?1:0;CFG.aig=$('c-aig').checked?1:0;CFG.ws=$('c-ws').checked?1:0;CFG.ai=$('c-ai').checked?1:0;CFG.ain=$('c-ain').checked?1:0;CFG.ail=$('c-ail').checked?1:0;
   for(const k in mdl)CFG[k]=mdl[k];
   if(persist){QV++;saveCfg()}
 }
@@ -1282,7 +1601,7 @@ $('qac').innerHTML=QALAB.map(([k,t])=>'<label class="ck"><input type="checkbox" 
    strings.xml: no len / apr.  XLIFF: no apo.  No file open: every option is available. */
 function qaUi(){
   const sm=!!doc&&mode==='strings',has=!!doc;
-  const off={apo:has&&!sm,len:sm,apr:sm};
+  const off={apo:has&&!sm,pl:has&&!sm,len:sm,apr:sm};
   document.querySelectorAll('#qac input').forEach(x=>{const d=!!off[x.dataset.q];x.disabled=d;x.parentElement.style.opacity=d?.5:''});
 }
 let GLd=null;   /* draft glossary [[source,target]...] while Settings is open; null = unchanged. Applied only by Save */
@@ -1348,9 +1667,9 @@ $('bulk').onclick=()=>{
   $('bm').hidden=false;
 };
 $('bclose').onclick=()=>{$('bm').hidden=true};
-$('sa').onchange=()=>{const v=$('sa').checked;shown.forEach(u=>u.sel=v);document.querySelectorAll('.u .sel').forEach(c=>c.checked=v);upd()};
+$('sa').onchange=()=>{const v=$('sa').checked;shown.forEach(u=>(isPG(u)?grpOf(u):[u]).forEach(x=>x.sel=v));document.querySelectorAll('.u .sel').forEach(c=>c.checked=v);upd()};
 async function bulkMT(sel){
-  const todo=sel.filter(u=>u.rs.trim());
+  const todo=sel.filter(u=>u.rs.trim()&&pqAct(u));   /* a plural form that the target language does not use is not translated */
   if(aiOn(CFG.eng)&&!aiKey()){alert('Enter your '+engName()+' API key in the settings first');openCfg();return}
   const have=todo.filter(u=>cur(u).trim()).length;
   let list=todo;
@@ -1470,7 +1789,7 @@ async function bulk(a){
     const n=sel.filter(changed).length;
     if(!n){alert('No changes in the selected units');return}
     if(!confirm('Discard the changes in '+n+' selected units?'))return;
-    sel.forEach(u=>{grpUndo(u);if(u.fm!==u.oFm)fmSet(u,u.oFm)});render();return;
+    sel.forEach(u=>{grpUndo(u);delete u.xf;if(u.fm!==u.oFm)fmSet(u,u.oFm)});render();return;
   }
   if(a==='cb'){
     let n=0,same=0,full=0,skip=0;
@@ -1490,9 +1809,11 @@ async function bulk(a){
   }
   if(a==='mt'){await bulkMT(sel);return}
   if(a==='cs'){
-    const diff=sel.filter(u=>cur(u).trim()&&cur(u)!==u.rs).length;
+    const act=sel.filter(pqAct),diff=act.filter(u=>cur(u).trim()&&cur(u)!==u.rs).length;
     if(diff&&!confirm('Replace '+diff+' existing translations with the source text?'))return;
-    sel.forEach(u=>setVal(u,u.rs));
+    act.forEach(u=>setVal(u,u.rs));
+    /* a plural form that the target language needs and the file does not have yet gets the source of "other" */
+    if(mode==='strings')new Set(sel.filter(isPG).map(pgO)).forEach(o=>{const g=grpOf(o);pgNeed().forEach(q=>{if(!g.some(x=>x.sub===q)&&pgTxt(o,q).trim()==='')xfSet(o,q,pgRef(g).rs)})});
   }else{
     if(a==='hd'||a==='sh'){
       const to=a==='hd'?'no':'yes',gs=msGroups(sel,to),io=msInhUnits(sel,to);   /* io: units that would override a translate inherited from their <group> */
@@ -1520,7 +1841,7 @@ function sessSnap(){
     const o={};
     if(u.val!==undefined)o.v=u.val;if(u.ap!==undefined)o.a=u.ap?1:0;if(u.tr!==undefined)o.r=u.tr;if(u.fm!==u.oFm)o.f=u.fm?1:0;if(u.apAuto)o.z=1;if(isMT(u))o.m=1;
     if(cbHas(u))o.c=u.cb;if(u.sel)o.s=1;if(u.showCtx)o.x=1;if(u.showNote)o.n=1;if(u.showSeg)o.g=1;
-    if(Object.keys(o).length)d[i]=o});
+    if(u.xf)o.xf=Object.assign({},u.xf);if(Object.keys(o).length)d[i]=o});
   return {t:Date.now(),name,n:units.length,d,ui:{q:$('q').value,F:Object.assign({},F),rx:RX,sz:$('sz').value,so:$('so').value,page}};
 }
 async function sessSave(){if(!doc)return;await sPut('state',sessSnap())}
@@ -1544,7 +1865,7 @@ async function sessCheck(){
       if(!ok||st.n!==units.length)return;
       units.forEach((u,i)=>{const o=st.d[i];if(!o)return;
         if(o.v!==undefined)u.val=o.v;if(o.a!==undefined)u.ap=!!o.a;if(o.r!==undefined)u.tr=o.r;if(o.f!==undefined)u.fm=!!o.f;if(o.z)u.apAuto=true;if(o.m&&u.val!==undefined)u.mt=u.val;
-        if(o.c)u.cb=o.c;if(o.s)u.sel=true;if(o.x)u.showCtx=true;if(o.n)u.showNote=true;if(o.g)u.showSeg=true});
+        if(o.xf)u.xf=o.xf;if(o.c)u.cb=o.c;if(o.s)u.sel=true;if(o.x)u.showCtx=true;if(o.n)u.showNote=true;if(o.g)u.showSeg=true});
       const ui=st.ui||{};
       $('q').value=ui.q||'';Object.assign(F,ui.F||{});RX=!!ui.rx;
       if(ui.sz!==undefined&&[...$('sz').options].some(o=>o.value===ui.sz)){$('sz').value=ui.sz;size=+ui.sz}
@@ -1643,7 +1964,7 @@ async function loadText(txt,fname,pre){
   GEN++;qaJob++;qaN=0;
   name=fname;raw=txt;doc={mode:info.mode,android:info.mode==='strings'||fromStringsXml(txt)};units=list;WSYNC=sync;
   units.forEach(u=>{u._gen=GEN});MARK=null;MKJ=false;
-  page=0;$('q').value='';KF.a=KF.p=1;
+  page=0;$('q').value='';
   setMode(info.mode);
   if(pre){pre();fchips()}
   busy('');
@@ -1654,7 +1975,7 @@ $('close').onclick=()=>{
   if(!doc)return;
   if(edited()&&!confirm('Close this file? Unsaved changes will not be saved.'))return;
   LSEQ++;GEN++;qaJob++;qaN=0;qaBusy=false;WSYNC=false;wDrop();
-  doc=null;raw='';units=[];MARK=null;MKJ=false;page=0;$('q').value='';KF.a=KF.p=1;setMode('xliff');sessClear();render();
+  doc=null;raw='';units=[];MARK=null;MKJ=false;page=0;$('q').value='';setMode('xliff');sessClear();render();
 };
 let qt;$('q').oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{RES=null;page=0;render(1)},150)};   /* every edit of the search box refreshes the results, even back to the earlier text */
 $('rx').onclick=()=>{RX=!RX;fchips();page=0;render(1)};
@@ -1676,15 +1997,13 @@ fb.onclick=()=>{
   const mine=anim;mine.onfinish=()=>{anim=null;fl.classList.toggle('show',want);mine.cancel();if(!want)still()}
 }}
 document.querySelectorAll('#fl button[data-f]').forEach(b=>b.onclick=()=>{F[b.dataset.f]=F[b.dataset.f]?0:1;fchips();page=0;render(1)});
-document.querySelectorAll('#fl button[data-k]').forEach(b=>b.onclick=()=>{KF[b.dataset.k]=KF[b.dataset.k]?0:1;fchips();page=0;render(1)});
 function fchips(){document.querySelectorAll('#fl button[data-f]').forEach(b=>b.classList.toggle('on',!!F[b.dataset.f]));
-  document.querySelectorAll('#fl button[data-k]').forEach(b=>b.classList.toggle('on',!!KF[b.dataset.k]));
   $('rx').classList.toggle('on',RX);$('q').placeholder=RX?'Regex':'Search';
-  $('flt').classList.toggle('on',Object.values(F).some(v=>!v)||$('so').value!=='none'||RX||kfOn())}
-const SORTS=[['none','Original order',0],['mod','Edited first',0],['mtf','Machine translated first',0],['qa','QA issues first',0],['cb','Clipboard first',0],['unap','Unapproved first',1],['hid','Hidden first',1],['empty','Empty translation first',0],['untr','Untranslated first',1],['same','Same as source first',0],['lsrc','Longest source first',0],['ssrc','Shortest source first',0],['ltgt','Longest target first',0],['stgt','Shortest target first',0],['over','Over max length first',0,'max'],['fmf','Formatted="false" first',0]];
+  $('flt').classList.toggle('on',Object.values(F).some(v=>!v)||$('so').value!=='none'||RX)}
+const SORTS=[['none','Original order',0],['mod','Edited first',0],['mtf','Machine translated first',0],['qa','QA issues first',0],['cb','Clipboard first',0],['arr','Arrays first',0,0,1],['plu','Plurals first',0,0,1],['unap','Unapproved first',1],['hid','Hidden first',1],['empty','Empty translation first',0],['untr','Untranslated first',1],['same','Same as source first',0],['lsrc','Longest source first',0],['ssrc','Shortest source first',0],['ltgt','Longest target first',0],['stgt','Shortest target first',0],['over','Over max length first',0,'max'],['fmf','Formatted="false" first',0]];
 function fillSort(){
   const so=$('so'),v=so.value||'none';
-  so.innerHTML=SORTS.filter(x=>(!x[2]||mode==='xliff'||x[0]==='hid')&&(x[0]!=='fmf'||mode==='strings')&&(!x[3]||units.some(u=>u.max))).map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
+  so.innerHTML=SORTS.filter(x=>(!x[2]||mode==='xliff'||x[0]==='hid')&&(x[0]!=='fmf'||mode==='strings')&&(!x[4]||mode==='strings')&&(!x[3]||units.some(u=>u.max))).map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join('');
   so.value=[...so.options].some(o=>o.value===v)?v:'none';
 }
 $('so').onchange=()=>{page=0;fchips();render(1)};
@@ -1693,12 +2012,14 @@ const sortKey=(k,u)=>{
   switch(k){
     case 'mod':return changed(u)?0:1;
     case 'mtf':return isMT(u)?0:1;
-    case 'qa':return -qaOf(u).length;
+    case 'qa':return isPG(u)?-qaTot(u):-qaOf(u).length;
     case 'cb':return cbHas(u)?0:1;
+    case 'arr':return u.kind==='a'?0:1;   /* strings.xml: <string-array> items first */
+    case 'plu':return u.kind==='p'?0:1;   /* strings.xml: <plurals> first */
     case 'unap':return u.is12&&!ap?0:1;
     case 'hid':return canTr(u)&&tr==='no'?0:1;
     case 'fmf':return u.fm?0:1;
-    case 'empty':return c.trim()===''?0:1;
+    case 'empty':return isPG(u)?(pgEmpty(u)?0:1):c.trim()===''?0:1;   /* a plurals is empty while a form that its language needs has no text */
     case 'untr':return /^(?:new|needs-translation|needs-l10n|needs-adaptation)$/.test(u.ost||'')&&u.val===undefined?0:1;   /* XLIFF only: target state new / needs-translation / needs-l10n / needs-adaptation (Crowdin keeps the source text in the target), not an empty target */
     case 'same':return c!==''&&c===u.rs?0:1;
     case 'over':return u.max&&lenOf(u,c)>u.max?0:1;
@@ -1965,14 +2286,18 @@ function hlight(t,u){
   const hesc=CFG.ws?x=>wsv(hesc0(x)):hesc0;   /* hesc, with the markers when Show whitespace is on */
   let out='',last=0,xd=0;   /* inside CDATA the tags are markup of the text itself (HTML) and stay highlighted */
   const txt=x=>{if(x)out+=xd>0?'<mark class="xp">'+hesc(x)+'</mark>':hesc(x)};   /* text inside <xliff:g> is protected: it is not translated */
-  t.replace(tkx(u),(m,off)=>{
+  const pcs=[];for(const m of t.matchAll(tkx(u)))pcs.push([m.index,m[0],0]);
+  try{icuSpans(t).forEach(([a,b])=>icuPut(pcs,a,b,()=>[a,t.slice(a,b),1],p=>p[0]+p[1].length))}catch(e){}   /* ICU syntax (takes over the tokens inside it, not where it overlaps one) */
+  pcs.sort((x,y)=>x[0]-y[0]);
+  for(const [off,m,ic] of pcs){
     txt(t.slice(last,off));last=off+m.length;
+    if(ic){out+='<mark class="ic">'+hesc(m)+'</mark>';continue}
     let c=pcls(m);
     const iv=INV.test(m)?' iv" data-u="'+uPlus(m):'';
-    if(c==='xg'&&m[1]!=='/'&&!/\/>$/.test(m)){out+='<mark class="xg">'+hesc(m)+'</mark>';xd++;return m}
+    if(c==='xg'&&m[1]!=='/'&&!/\/>$/.test(m)){out+='<mark class="xg">'+hesc(m)+'</mark>';xd++;continue}
     if(c==='xg'&&m[1]==='/'&&xd>0)xd--;
-    out+='<mark class="'+c+iv+'">'+hesc(m)+'</mark>';return m;
-  });
+    out+='<mark class="'+c+iv+'">'+hesc(m)+'</mark>';
+  }
   txt(t.slice(last));return out;
 }
 const clen=t=>[...t].length;
@@ -2190,6 +2515,7 @@ function cardTpl(){
 }
 let ESC_CUR=null;
 function card(u){
+  if(isPG(u))return pcard(u);   /* a strings.xml <plurals>: one card with a box per form */
   const d=cardTpl().cloneNode(true);d.className='u';
   const q=s=>d.querySelector(s);
   const clb=q('.cb'),mtb=q('.mt'),ap=q('.ap'),hd=q('.hd'),fx=q('.fx'),cx=q('.cx'),ntb=q('.nb'),nbx=q('.nbx'),tmb=q('.tm'),txx=q('.txx'),cp=q('.cp'),un=q('.un'),sgb=q('.sg'),cxt=q('.cxt'),ta=q('textarea'),hl=q('.hl');
@@ -2319,8 +2645,146 @@ function card(u){
   const escHide=()=>{if(!d._foc)return;d._foc=0;const sg=u.showSeg;u.showCtx=u.showNote=u.showSeg=u.showTx=false;if(sg)paintSrc();d._nx=1;refresh();d._nx=0;vsNudge()};
   ta.addEventListener('focus',()=>{if(ESC_CUR&&ESC_CUR!==escHide)ESC_CUR();ESC_CUR=escHide;if(d._foc)return;d._foc=1;refresh();vsNudge()});
   sgb.onclick=()=>{u.showSeg=!u.showSeg;paintSrc();refresh();vsNudge()};
-  refresh();d._fit=fit;d._u=u;d._rf=refresh;
+  refresh();d._u=u;d._rf=refresh;
   d.classList.toggle('mk',!!(MARK&&MARK.has(u)));
+  return d;
+}
+/* ---------- strings.xml <plurals>: ONE card for the whole element ----------
+   Top: the source of every form that the file has ([One] / [Other] ...). Below: one box per quantity (Form:Zero ... Form:Other).
+   A quantity the file has is bound to its item; one it does not have is an extra form (see xf above) and is written as a new <item> on Save.
+   Visible / formatted are attributes of the whole <plurals>, so they apply to the card. The toolbar and the escape bar act on the box that has the cursor. */
+function pcard(o0){
+  const g=grpOf(o0),o=g[0],items=new Map(g.map(x=>[x.sub,x])),qs=pgForms(o);   /* the boxes: the quantities of the target language (a custom language chooses its own) */
+  const d=document.createElement('div');d.className='u ug';
+  d.innerHTML='<div class="tp"><input type="checkbox" class="sel" title="Select"><div class="idw"><div class="id"></div></div></div>'+
+    '<div class="bt" hidden><button class="hd"></button><button class="fx"></button><button class="cx"></button><button class="tm"></button><button class="mt"></button><button class="cp"></button><button class="un"></button><button class="cb"></button></div>'+
+    '<div class="cxt" hidden></div><div class="cxt txx" hidden></div><div class="pgs"></div><div class="pgt"></div><div class="qa pgq" hidden></div><div class="esc" hidden></div>';
+  const q=s=>d.querySelector(s);
+  const hd=q('.hd'),fx=q('.fx'),cx=q('.cx'),tmb=q('.tm'),mtb=q('.mt'),cp=q('.cp'),un=q('.un'),clb=q('.cb'),btb=q('.bt'),cxt=q('.cxt'),txx=q('.txx'),eb=q('.esc'),pgs=q('.pgs'),pgt=q('.pgt'),gqa=q('.pgq');
+  [['.fx','pct'],['.cx','help'],['.tm','tag'],['.mt','mt'],['.cp','copy'],['.un','undo'],['.cb','clip']].forEach(([sl,k])=>{q(sl).innerHTML=ic(k)});
+  const ctl=[...new Set(g.flatMap(x=>ctxLines(x)))],hasC=ctl.length>0,hasT=txmRows(o.txm).length>0;
+  o.showCtx=o.showTx=false;
+  [[cx,'Comment'],[tmb,'Transifex metadata'+(o.txm&&o.txm.r?' \u00b7 '+o.txm.r:'')],[mtb,'Machine translate \u00b7 '+engName()+' / similar translations'],[cp,'Copy source'],[un,'Undo changes'],[clb,'Clipboard']].forEach(([e,t])=>{e.title=t;e.setAttribute('aria-label',t)});
+  cx.hidden=!hasC;tmb.hidden=!hasT;
+  const cb=q('.sel');cb.setAttribute('aria-label','Select plurals');cb.checked=g.every(x=>x.sel);cb.onchange=()=>{g.forEach(x=>{x.sel=cb.checked});upd()};
+  q('.id').textContent=o.name+(o.prod?' \u00b7 '+o.prod:'');
+  cxt.textContent=ctl.length?(o.ih?'\u21b3 ':'')+ctl.join('\n'):'No comment';
+  if(hasT)paintTx(txx,o.txm);
+  const paintSrc=()=>{pgs.innerHTML=g.map(x=>'<div class="pql">['+hesc0(pqL(x.sub))+']</div><div class="src">'+hlight(x.rs,x)+'</div>').join('')};
+  d._fm=o.fm;paintSrc();
+  const srcOf=r=>(r.x||items.get('other')||g[g.length-1]).rs;
+  /* one record per quantity: its box, bound to the item of that quantity or (no item) to the extra form */
+  const bx=qs.map(qn=>{
+    const x=items.get(qn)||null,w=document.createElement('div');w.className='pgb';
+    w.innerHTML='<span class="pgl"></span><div class="tw"><div class="hl"></div><textarea rows="1"></textarea></div><div class="qa" hidden></div>';
+    const ta=w.querySelector('textarea');
+    w.querySelector('.pgl').textContent='Form:'+pqL(qn);
+    ta.placeholder='Form:'+pqL(qn);ta.setAttribute('aria-label','Translation, form '+qn);
+    const r={q:qn,x,w,ta,hl:w.querySelector('.hl'),qa:w.querySelector('.qa'),
+      get:()=>x?cur(x):((o.xf&&o.xf[qn])||''),set:(v,mt)=>{if(x)setVal(x,v,mt);else xfSet(o,qn,v)}};
+    ta.value=r.get();pgt.appendChild(w);
+    if(!pqOn(qn)){   /* a form that the target language does not use (it only shows because it has text): the x deletes it */
+      const xb=document.createElement('button');xb.type='button';xb.className='pgx';xb.textContent='\u00d7';
+      xb.title='Delete Form:'+pqL(qn)+' (not used by '+$('tl').value+')';xb.setAttribute('aria-label',xb.title);
+      xb.onclick=()=>{
+        if(r.get().trim()!==''&&!confirm('Delete the text of Form:'+pqL(qn)+'? '+lnameOf($('tl').value)+' does not use this form.'))return;
+        r.set('');const i=bx.indexOf(r);if(i>=0)bx.splice(i,1);w.remove();
+        if(act===r)act=bx[bx.length-1];
+        sync()};
+      w.appendChild(xb)}
+    return r});
+  let act=bx[bx.length-1];   /* the box that has / had the cursor */
+  const paint=r=>{r.hl.innerHTML=hlight(r.ta.value,r.x||o)+' ';r.w.classList.toggle('f',r.ta.value!=='')};
+  const fit=r=>{r.ta.style.height='auto';r.ta.style.height=(r.ta.scrollHeight+2)+'px'};
+  const setText=(r,v)=>{r.ta.value=v;paint(r);fit(r)};
+  bx.forEach(paint);
+  const ebHas=r=>r.x?r.x.val!==undefined:!!(o.xf&&o.xf[r.q]);
+  /* escape bar: same buttons as the other cards; it is moved under the box that has the cursor */
+  let ebDone=false;
+  const ebBuild=()=>{if(ebDone)return;ebDone=true;[['&','&amp;'],['<','&lt;'],['>','&gt;'],['"','\\"'],["'","\\'"],
+   ['%','%%',1],['\\','\\\\',1],['\u21b2','\\n',1],['\u21e5','\\t',1],['@','@',1,1],['?','?',1,1]].filter(x=>!x[2]||isAndroid()).forEach(([ch,se,all,lead])=>{
+    const b=document.createElement('button');b.type='button';b.textContent=ch;b.setAttribute('aria-label','Insert '+se);b.title='Insert '+se;
+    b.onpointerdown=b.onmousedown=e=>e.preventDefault();   /* the box keeps its focus, so the keyboard stays open */
+    b.onclick=()=>{
+      const ta=act.ta;ta.focus({preventScroll:true});
+      const a=ta.selectionStart,z=ta.selectionEnd,pre=ta.value.slice(0,a),oc=pre.lastIndexOf('<![CDATA['),inCd=oc>=0&&pre.indexOf(']]>',oc+9)<0;
+      const atStart=lead&&/^\s*$/.test(pre.replace(/<!\[CDATA\[/g,''));
+      ta.setRangeText(ch==='%'&&o.fm?'%':lead?(atStart?'\\'+ch:ch):(inCd&&!all?ch:se),a,z,'end');
+      ta.dispatchEvent(new Event('input'));
+    };
+    eb.appendChild(b);
+  });};
+  const pset=(el,on)=>{
+    if(el._out){if(on)el._out.cancel();return}
+    const was=el.hidden;
+    if(on){el.hidden=false;if(was&&d._r)panelIn(el);return}
+    if(!was&&d._r&&!d._nx&&el.getClientRects().length){panelOut(el);return}
+    el.hidden=true};
+  const refresh=()=>{
+    const t=trOf(o),ch=g.some(changed);
+    d.classList.toggle('ch',ch);
+    {const ek=t==='yes'?'eye':'eyeoff';if(hd._k!==ek){hd._k=ek;hd.innerHTML=ic(ek)}}hd.classList.toggle('on',t==='yes');
+    {const ht=(t==='yes'?'Visible (tap to hide: translatable="false")':'Hidden, translatable="false" (tap to unhide)')+(g.length>1?' \u00b7 applies to the whole <plurals>':'');hd.title=ht;hd.setAttribute('aria-label',ht)}
+    d.classList.toggle('hv',t==='no');
+    fx.classList.toggle('on',!!o.fm);{const ft='formatted="false" is '+(o.fm?'ON: % placeholders are not detected (tap to turn off)':'off: % placeholders are detected (tap to turn on)')+' \u00b7 applies to the whole <plurals>';fx.title=ft;fx.setAttribute('aria-label',ft)}
+    if(d._fm!==o.fm){d._fm=o.fm;paintSrc();bx.forEach(paint)}   /* placeholders were switched on / off: highlight again */
+    const miss=new Set(pgMissing(o));
+    bx.forEach(r=>{
+      if(r.x){const iss=qaOf(r.x);r.qa.hidden=!iss.length;r.qa.textContent=iss.map(s=>'\u26a0 '+s).join('\n');r.w.classList.toggle('mtm',isMT(r.x))}
+      r.w.classList.toggle('off',!pqOn(r.q));r.w.classList.toggle('need',miss.has(r.q))});
+    {const gq=qaGrp(o);gqa.hidden=!gq.length;gqa.textContent=gq.map(m=>'\u26a0 '+m).join('\n')}
+    qaSet(o,qaTot(o)>0);g.slice(1).forEach(x=>qaSet(x,false));   /* one QA flag for the whole card */
+    const attrCh=g.some(x=>x.tr!==undefined)||o.fm!==o.oFm;
+    un.disabled=!(act&&ebHas(act))&&!attrCh;
+    un.title=act&&ebHas(act)?'Undo changes of Form:'+pqL(act.q):'Undo hide / formatted changes';
+    const bound=!!(act&&act.x);
+    clb.disabled=!bound;mtb.disabled=!act;
+    clb.classList.toggle('on',g.some(cbHas));
+    if(d._foc)ebBuild();eb.hidden=!d._foc;btb.hidden=!d._foc;
+    cx.classList.toggle('on',!!o.showCtx);pset(cxt,o.showCtx&&hasC);tmb.classList.toggle('on',!!o.showTx);pset(txx,o.showTx&&hasT);d._r=1;
+  };
+  const sync=()=>{refresh();upd();vsNudge()};
+  bx.forEach(r=>{
+    const ta=r.ta;
+    /* Auto indent: Enter copies the leading spaces / tabs of the current line */
+    ta.addEventListener('beforeinput',e=>{
+      if(!CFG.ai||e.isComposing||(e.inputType!=='insertLineBreak'&&e.inputType!=='insertParagraph'))return;
+      const a=ta.selectionStart,v=ta.value,ls=v.lastIndexOf('\n',a-1)+1,ind=/^[ \t]*/.exec(v.slice(ls,a))[0];
+      if(!ind)return;
+      e.preventDefault();
+      if(!(document.execCommand&&document.execCommand('insertText',false,'\n'+ind))){ta.setRangeText('\n'+ind,a,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}
+    });
+    ta.oninput=()=>{r.set(ta.value);paint(r);fit(r);refresh();updLater();vsNudge()};
+    ta.addEventListener('focus',()=>{
+      if(ESC_CUR&&ESC_CUR!==escHide)ESC_CUR();ESC_CUR=escHide;
+      act=r;r.w.after(eb);d._foc=1;refresh();vsNudge()});
+  });
+  /* the toolbar buttons keep the focus of the box (so the keyboard stays open) and act on it */
+  const keepFocus=(b,fn)=>{b.onpointerdown=b.onmousedown=e=>e.preventDefault();b.onclick=()=>{act.ta.focus({preventScroll:true});fn()}};
+  keepFocus(cp,()=>{const r=act,t=srcOf(r);setText(r,t);r.set(t);sync()});
+  keepFocus(un,()=>{const r=act;
+    if(ebHas(r)){const t=r.x?r.x.rt:'';setText(r,t);r.set(t)}
+    else{g.forEach(x=>delete x.tr);if(o.fm!==o.oFm)fmSet(o,o.oFm)}
+    sync()});
+  clb.onclick=()=>{const r=act;if(!r||!r.x)return;openClip(r.x,v=>{setText(r,v);setVal(r.x,v);sync()},sync)};
+  /* machine translation of an extra form works from the source of "other" */
+  const xu=r=>Object.assign({},pgRef(g),{sub:r.q,rn:'['+r.q+']'+(o.prod?' \u00b7 '+o.prod:''),val:o.xf&&o.xf[r.q]!==undefined?o.xf[r.q]:undefined,mt:undefined,cb:undefined});
+  mtb.onclick=()=>{const r=act;if(!r)return;openMtm(r.x||xu(r),(v,m)=>{setText(r,v);r.set(v,m);sync()})};
+  hd.onclick=()=>{setTrG(o,trOf(o)==='yes'?'no':'yes');sync()};
+  fx.onclick=async()=>{
+    const to=!o.fm,n=g.length;
+    const r=await msAsk(to?{h:'Turn on formatted="false"?',
+      t:'The formatted="false" attribute will be applied to "'+o.name+'"'+(n>1?' ('+n+' items)':'')+'. % placeholders will no longer be detected and protected. Only use this option if the strings do not contain any format arguments.'}
+      :{h:'Turn off formatted="false"?',
+      t:'"'+o.name+'" will be a normal format string again: % placeholders are detected and protected, and a literal % must be written %% (QA flags a lone %).'});
+    if(r!=='apply')return;
+    fmSet(o,to);sync();
+  };
+  cx.onclick=()=>{o.showCtx=!o.showCtx;refresh();vsNudge();if(o.showCtx)ctxToast(ctxKinds(o))};
+  tmb.onclick=()=>{o.showTx=!o.showTx;refresh();vsNudge()};
+  const escHide=()=>{if(!d._foc)return;d._foc=0;o.showCtx=o.showTx=false;d._nx=1;refresh();d._nx=0;vsNudge()};
+  refresh();d._u=o;d._rf=refresh;
+  d.classList.toggle('mk',!!(MARK&&g.some(x=>MARK.has(x))));
   return d;
 }
 /* ---------- Pure code shared by the Web Worker and the main-thread fallback ---------- */
@@ -2546,6 +3010,7 @@ function W_query(U,LC,p){
   const n=U.length,q=p.q,F=p.F,D=new Map();
   p.dyn.forEach(d=>D.set(d.p,d));
   const curOf=i=>{const d=D.get(i);return d&&d.v!==undefined?d.v:U[i].rt};
+  const xOf=i=>{const d=D.get(i);return d&&d.x||''};   /* extra plural forms of a <plurals> (strings.xml) */
   let idx=[];
   if(!q){for(let i=0;i<n;i++)idx.push(i)}
   else{
@@ -2553,7 +3018,7 @@ function W_query(U,LC,p){
     if(p.rx){
       let re;try{re=new RegExp(q,'i')}catch(e){return {bad:true,idx:new Int32Array(0)}}
       for(let i=0;i<n;i++){const u=U[i];
-        if((F.id&&re.test(u.id||''))||(F.rn&&re.test(u.rn||''))||(F.src&&re.test(u.rs||''))||(fctx&&re.test(u.ct||''))||(fnt&&re.test(u.nt||''))||(F.tgt&&re.test(curOf(i)||'')))idx.push(i)}
+        if((F.id&&re.test(u.id||''))||(F.rn&&re.test(u.rn||''))||(F.src&&re.test(u.rs||''))||(fctx&&re.test(u.ct||''))||(fnt&&re.test(u.nt||''))||(F.tgt&&(re.test(curOf(i)||'')||re.test(xOf(i)))))idx.push(i)}
     }else{
       const ql=q.toLowerCase();
       const low=(k,f)=>LC[k]||(LC[k]=U.map(u=>(f(u)||'').toLowerCase()));
@@ -2561,7 +3026,7 @@ function W_query(U,LC,p){
         Lct=fctx?low('ct',u=>u.ct):null,Lnt=fnt?low('nt',u=>u.nt):null,Lrt=F.tgt?low('rt',u=>u.rt):null;
       for(let i=0;i<n;i++){
         let ok=(Lid&&Lid[i].includes(ql))||(Lrn&&Lrn[i].includes(ql))||(Lrs&&Lrs[i].includes(ql))||(Lct&&Lct[i].includes(ql))||(Lnt&&Lnt[i].includes(ql));
-        if(!ok&&F.tgt){const d=D.get(i);ok=d&&d.v!==undefined?(d.v||'').toLowerCase().includes(ql):Lrt[i].includes(ql)}
+        if(!ok&&F.tgt){const d=D.get(i);ok=d&&d.v!==undefined?(d.v||'').toLowerCase().includes(ql):Lrt[i].includes(ql);if(!ok){const x=xOf(i);if(x)ok=x.toLowerCase().includes(ql)}}
         if(ok)idx.push(i);
       }
     }
@@ -2576,7 +3041,7 @@ function W_query(U,LC,p){
         case 'unap':return u.is12&&!ap?0:1;
         case 'hid':return (u.is12||u.kind!==undefined)&&tr==='no'?0:1;
         case 'fmf':return ((d&&d.f)?!u.fm:u.fm)?0:1;   /* the worker's copy holds the value read from the file; d.f marks a change made since */
-        case 'empty':return c.trim()===''?0:1;
+        case 'empty':return d&&d.m?0:d&&d.o?1:c.trim()===''?0:1;   /* m: a plurals that still needs a form, o: a form its language does not use */
         case 'untr':return /^(?:new|needs-translation|needs-l10n|needs-adaptation)$/.test(u.ost||'')&&(!d||d.v===undefined)?0:1;
         case 'same':return c!==''&&c===u.rs?0:1;
         case 'over':return u.max&&(u.slr?txtlen(c):clen(c))>u.max?0:1;
@@ -2655,8 +3120,10 @@ const wDrop=()=>{if(WK)try{WK.postMessage({t:'drop'})}catch(e){}};
 function wDyn(){
   const out=[];
   for(let i=0;i<units.length;i++){const u=units[i],cb=u.cb&&u.cb.length;
-    if(changed(u)||cb){
-      const d={p:i};if(u.fm!==u.oFm)d.f=1;if(u.val!==undefined)d.v=u.val;if(u.ap!==undefined)d.a=u.ap;if(u.tr!==undefined)d.r=u.tr;if(cb)d.c=1;out.push(d)}}
+    let pm=0,po=0,px='';
+    if(isPG(u)){po=pqAct(u)?0:1;if(pgO(u)===u){pm=pgEmpty(u)?1:0;px=xfList(u).map(e=>e[1]).join('\n')}}
+    if(changed(u)||cb||pm||po||px){
+      const d={p:i};if(u.fm!==u.oFm)d.f=1;if(u.val!==undefined)d.v=u.val;if(u.ap!==undefined)d.a=u.ap;if(u.tr!==undefined)d.r=u.tr;if(cb)d.c=1;if(pm)d.m=1;if(po)d.o=1;if(px)d.x=px;out.push(d)}}
   return out;
 }
 
@@ -2668,7 +3135,7 @@ function qaScan(done){
   const step=()=>{
     if(job!==qaJob)return;
     const t=performance.now();
-    while(i<n&&performance.now()-t<10){const u=units[i++];qaSet(u,qaOf(u).length>0)}
+    while(i<n&&performance.now()-t<10){const u=units[i++];qaSet(u,qaFlag(u))}
     if(i<n){setTimeout(step,0);return}
     qaBusy=false;upd(true);if(done)done();
   };
@@ -2754,14 +3221,15 @@ function vsResize(){
   VS.W=$('list').clientWidth;VS.h.fill(0);VS.sum=0;VS.cnt=0;
   const els=[...VS.nodes.values()];fitAll(els);els.forEach(vsMeasure);vsRelayout();
 }
-const fitAll=cs=>{const t=cs.map(c=>c.querySelector('textarea'));t.forEach(x=>x.style.height='auto');const h=t.map(x=>x.scrollHeight);t.forEach((x,i)=>x.style.height=(h[i]+2)+'px')};
+const fitAll=cs=>{const t=cs.flatMap(c=>[...c.querySelectorAll('textarea')]);t.forEach(x=>x.style.height='auto');const h=t.map(x=>x.scrollHeight);t.forEach((x,i)=>x.style.height=(h[i]+2)+'px')};
 let RSEQ=0;const BIGN=2500;
-const sortByQa=f=>f.map((u,i)=>[u,i,-qaOf(u).length]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]);
+const sortBy=(f,k)=>f.map((u,i)=>[u,i,sortKey(k,u)]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]);
+const sortByQa=f=>f.map((u,i)=>[u,i,isPG(u)?-qaTot(u):-qaOf(u).length]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]);
 /* top=true: the search / filter / sort / page size changed, so start again from the top */
 /* The result list is a snapshot: it is rebuilt only when the search changes (text, scope, regex, sort) or the file does, not when a page is turned
    or units are edited / approved / bulk-processed. RK = key of the latest render, RES = the finished result list. */
 let RES=null;
-const resKey=()=>{const q=$('q').value,sk=$('so').value;return JSON.stringify([GEN,mode,q,q?RX:0,q?F:0,sk,sk==='qa'?QV:0,KF.a,KF.p])};
+const resKey=()=>{const q=$('q').value,sk=$('so').value;return JSON.stringify([GEN,mode,q,q?RX:0,q?F:0,sk,sk==='qa'?QV:0,mode==='strings'?$('tl').value:0])};   /* the plural forms (and so the order) follow the target language */
 function render(top){
   const seq=++RSEQ,L=$('list');
   if(!doc){
@@ -2788,7 +3256,7 @@ function render(top){
       let hit;
       if(re)hit=v=>re.test(v||'');
       else{const ql=qs.toLowerCase();hit=v=>(v||'').toLowerCase().includes(ql)}
-      let f=units.filter(u=>kfPass(u)&&(!qs||(F.id&&hit(u.id))||(F.rn&&hit(u.rn))||(F.src&&hit(u.rs))||(F.ctx&&hit(u.ct))||(F.note&&hit(u.nt))||(F.tgt&&hit(cur(u)))));
+      let f=units.filter(u=>(!qs||(F.id&&hit(u.id))||(F.rn&&hit(u.rn))||(F.src&&hit(u.rs))||(F.ctx&&hit(u.ct))||(F.note&&hit(u.nt))||(F.tgt&&(hit(cur(u))||(u.xf&&hit(xfList(u).map(e=>e[1]).join('\n')))))));
       if(sk!=='none')f=f.map((u,i)=>[u,i,sortKey(sk,u)]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]);
       fin(f);
     };
@@ -2796,15 +3264,16 @@ function render(top){
   };
   if(big&&WSYNC&&wInit()){
     L.classList.add('wait');
-    wCall({t:'query',q:qs,rx:!!(RX&&qs),F:Object.assign({},F),sk:sk==='qa'?'none':sk,dyn:wDyn()}).then(m=>{
+    wCall({t:'query',q:qs,rx:!!(RX&&qs),F:Object.assign({},F),sk:(sk==='qa'||sk==='arr'||sk==='plu')?'none':sk,dyn:wDyn()}).then(m=>{
       if(seq!==RSEQ)return;
-      let f=Array.from(m.idx,i=>units[i]);if(kfOn())f=f.filter(kfPass);
-      if(sk==='qa')qaScan(()=>fin(sortByQa(f)));else fin(f);
+      let f=Array.from(m.idx,i=>units[i]);
+      if(sk==='qa')qaScan(()=>fin(sortByQa(f)));else if(sk==='arr'||sk==='plu')fin(sortBy(f,sk));else fin(f);
     }).catch(()=>{if(seq===RSEQ){WSYNC=false;local()}});
   }else local();
 }
 function paintList(f,bad,top){
   const L=$('list');
+  if(mode==='strings'&&!bad)f=pgCollapse(f);   /* the items of one <plurals> are one card */
   nRes=bad?0:f.length;
   pages=size>0?Math.max(1,Math.ceil(f.length/size)):1;
   if(page>=pages)page=pages-1;
@@ -2841,22 +3310,25 @@ function upd(quiet){
   $('fn').textContent=doc?name:'No file';$('fn').scrollLeft=0;
   $('imp').hidden=!doc;$('save').disabled=!doc;$('close').disabled=!doc;
   {const x=!!doc&&mode==='xliff';$('sv2').hidden=!x;$('save').querySelector('span').textContent=x?'Save as XLIFF (.xlf)':'Save'}   /* an XLIFF can be saved as XLIFF or exported as strings.xml: both are offered in the menu */
-  let ne=0,nsel=0,nh=0;
+  let ne=0,nsel=0,nh=0,nst=0;   /* nst: strings = cards; the items of one <plurals> count once */
   if(doc){
     for(let i=0;i<units.length;i++){const x=units[i];
+      if(isPG(x)){const g=grpOf(x);if(g[0]!==x)continue;
+        nst++;if(g.some(changed))ne++;if(g.some(y=>y.sel))nsel++;if(trOf(x)==='no')nh++;continue}
+      nst++;
       if(changed(x))ne++;
       if(x.sel)nsel++;
       if(canTr(x)&&trOf(x)==='no')nh++;
       }}
   const nqa=doc?qaN:0;
-  $('info').textContent=!doc?'':`${ne} edited / ${units.length}`+(vsCap?` \u00b7 first ${vsCap.toLocaleString()} shown`:'');
+  $('info').textContent=!doc?'':`${ne} edited / ${nst}`+(vsCap?` \u00b7 first ${vsCap.toLocaleString()} shown`:'');
   $('mkb').hidden=!(doc&&MARK);
   $('qic').textContent=nqa+(qaBusy?'+':'')+' QA issues';$('qic').hidden=!doc||!nqa;
   $('hidc').textContent=nh+' hidden';$('hidc').hidden=!doc||!nh;
   $('selc').textContent=nsel+' selected';$('selc').hidden=!doc||!nsel;
   $('resc').textContent=nRes.toLocaleString()+(nRes===1?' result':' results');$('resc').hidden=!doc||!$('q').value;   /* shown only while a search is active */
   $('bulk').disabled=!nsel;
-  let sc=0;for(let i=0;i<shown.length;i++)if(shown[i].sel)sc++;
+  let sc=0;for(let i=0;i<shown.length;i++)if(isPG(shown[i])?grpOf(shown[i]).some(y=>y.sel):shown[i].sel)sc++;
   $('sa').checked=shown.length>0&&sc===shown.length;$('sa').indeterminate=sc>0&&sc<shown.length;$('sa').disabled=!shown.length;
   const pgOn=doc&&size>0,pgi=$('pgi');
   $('pg').textContent=pgOn?`/ ${pages}`:'\u2013';
@@ -2926,6 +3398,7 @@ function mtSys(multi){
     '- Keep the same line breaks, leading/trailing spaces and punctuation style.',
     '- The key name, context, context group purpose and name, resource type, comments and notes are only hints about meaning and are not to be translated.',
     '- For a plural form, write the correct plural form for the target language.',
+    CFG.icu?'- If the text contains an ICU MessageFormat block such as {n, plural, one {# file} other {# files}} or {g, select, male {He} other {They}}, keep its structure exactly: the variable names, plural / select / selectordinal / number / date / time, the clause keywords (zero, one, two, few, many, other), offset:, =0 / =1 selectors, # and the braces. Translate only the words inside each clause, and every clause keyword stays followed by its own { } body. The keywords of a plural block are the plural categories of the target language: write the form of the words that fits each category.':'',
     mode==='strings'?'- Apostrophes and double quotes in the output must be escaped as \\\' and \\\" (Android strings.xml).':'',
     GL.length?'- If a glossary is given with the string, translate the listed terms exactly as specified (adapt only grammar if the target language requires).':'',
     CFG.gnotes.trim()?'Extra notes from the app author:\n'+CFG.gnotes.trim():''].filter(Boolean).join('\n');
@@ -3068,8 +3541,10 @@ function mtCx(){
 function aiFin(src,txt,quotes,u){
   const out=quotes(mtClean(txt,src));
   const a=tokCount(src,tkx(u)),b=tokCount(out,tkx(u));let miss=false;a.forEach((n,k)=>{if((b.get(k)||0)!==n)miss=true});
+  const sg=icuSigDiff(src,out);if(sg)miss=true;   /* the plural / select structure of the answer is not the source's */
+  if(icuDiff(src,out).miss.length)miss=true;   /* an ICU argument that is gone (translated name / keyword, missing }, l'{x}) */
   const bad=new DOMParser().parseFromString(xmlWrap(out),'application/xml').querySelector('parsererror');
-  return {text:out,warn:miss||!!bad,msg:bad?'The translation may not be valid XML (check &, < and tags). Please review it.':'Some placeholders differ from the source. Please review the translation.'};
+  return {text:out,warn:miss||!!bad,icu:sg,msg:bad?'The translation may not be valid XML (check &, < and tags). Please review it.':sg?'The ICU structure of the translation (branches, # or braces) differs from the source. Please review it.':'Some placeholders differ from the source. Please review the translation.'};
 }
 /* free engine: glossary terms and placeholders become [[n]] tokens (shared array, so several units can be merged); returns the text to send */
 function freePrep(src,toks,quotes,u){
@@ -3078,6 +3553,8 @@ function freePrep(src,toks,quotes,u){
   const pcs=[],xg=xgSpans(src).filter(x=>x.d===0);
   xg.forEach(x=>pcs.push([x.from,x.to,src.slice(x.from,x.to)]));
   for(const m of src.matchAll(tkx(u))){const a=m.index,b=a+m[0].length;if(m[0]&&!xg.some(x=>a<x.to&&b>x.from))pcs.push([a,b,m[0]])}
+  icuSpans(src).forEach(([a,b])=>icuPut(pcs,a,b,()=>[a,b,src.slice(a,b)]));   /* ICU syntax: the texts inside the branches stay translatable */
+  icuQuoted(src).forEach(([a,b])=>icuPut(pcs,a,b,()=>[a,b,src.slice(a,b)]));   /* '{name}' stays quoted */
   glossMatches(src,u).forEach(([a,b,e])=>{
     for(let i=pcs.length-1;i>=0;i--)if(pcs[i][0]>=a&&pcs[i][1]<=b)pcs.splice(i,1);   /* escaped characters inside the term (&amp; \') go with it */
     pcs.push([a,b,quotes(e.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'))]);
@@ -3088,27 +3565,37 @@ function freePrep(src,toks,quotes,u){
   return o+src.slice(l);
 }
 /* free engine answer -> result; only the tokens a..b-1 belong to this unit */
-function freeFin(out,toks,a,b,quotes){
+function freeFin(out,toks,a,b,quotes,src){
   out=out.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   out=quotes(out);
   const used=new Set();
   out=out.replace(/\[\s*\[\s*(\d+)\s*\]\s*\]/g,(m,i)=>{i=+i;if(i<a||i>=b||toks[i]===undefined)return m;used.add(i);return toks[i]});
-  return {text:out,warn:used.size<b-a,msg:'Some placeholders may be missing from the translation. Please review it.'};
+  const im=src!==undefined&&icuDiff(src,out).miss.length>0;   /* e.g. French l'{item}: the apostrophe quotes the argument in ICU */
+  const sg=src!==undefined&&icuSigDiff(src,out);   /* the plural / select structure is not the one that was sent */
+  return {text:out,warn:used.size<b-a||im||sg,icu:sg,msg:sg?'The ICU structure of the translation (branches, # or braces) differs from the source. Please review it.':im&&used.size>=b-a?'An ICU argument is missing or broken (an apostrophe before { quotes it). Please review the translation.':'Some placeholders may be missing from the translation. Please review it.'};
 }
 async function machine(src,u){
   const cx=mtCx(),{sl,slr,tl,tlr,quotes}=cx;
+  src=icuAdapt(src,tlr);   /* the plural branches of the target language */
   if(src.length>1500)throw new Error('Source too long');
   if(aiOn(CFG.eng))return aiFin(src,await (CFG.eng==='gemini'?gemini:(...a)=>oai(CFG.eng,...a))(src,u,slr,tlr),quotes,u);
   const toks=[],p=freePrep(src,toks,quotes,u);
-  let out;
-  try{out=await gtx(p,sl,tl)}catch(e1){
-    try{out=await mym(p,sl,tl)}catch(e2){throw new Error(e1.message+' / '+e2.message)}}
-  const r=freeFin(out.trim(),toks,0,toks.length,quotes);
-  r.text=wsLead(src)+r.text+wsTrail(src);return r;   /* same as the merged path: keep the source's leading / trailing whitespace */
+  let first=null;const errs=[];
+  for(const eng of [gtx,mym]){   /* the second engine answers when the first fails, or when its answer breaks the ICU structure */
+    try{
+      const r=freeFin((await eng(p,sl,tl)).trim(),toks,0,toks.length,quotes,src);
+      r.text=wsLead(src)+r.text+wsTrail(src);   /* same as the merged path: keep the source's leading / trailing whitespace */
+      if(!r.icu)return r;
+      first=first||r;
+    }catch(e){errs.push(e.message)}
+  }
+  if(first)return first;   /* both damaged it: the first answer, with its warning */
+  throw new Error(errs.join(' / '));
 }
 /* several different translations of one unit (AI engines only): up to n suggestions, best first */
 async function machineMulti(src,u,n){
   const cx=mtCx(),{slr,tlr,quotes}=cx;
+  src=icuAdapt(src,tlr);
   if(src.length>1500)throw new Error('Source too long');
   const sys=mtSys(2),info=mtInfo(src,u);
   const prompt=info.join('\n')+'\n\nSource text'+(slr&&slr!=='auto'?' ('+lname(slr)+')':'')+':\n<<<\n'+src+'\n>>>\n\nTranslate into '+lname(tlr)+'. Give the translations that are really worth considering, at most '+n+', best one first. Decide the number yourself: a short or unambiguous text may have only one or two good translations, so never pad the list with near-duplicates or weaker variants. Include several only when they differ in a meaningful way (wording, tone, formality, or a different reading of an ambiguous source). Each one must follow all the rules above. Output only a JSON array of strings.';
@@ -3181,20 +3668,21 @@ function freeSplit(out,n){
 }
 async function machineBatch(list){
   const cx=mtCx(),{sl,slr,tl,tlr,quotes}=cx;
+  const S=list.map(u=>icuAdapt(u.rs,tlr));   /* what is sent: the source with the plural branches of the target language */
   if(aiOn(CFG.eng)){
-    const items=list.map((u,i)=>({id:i+1,text:u.rs,notes:mtInfo(u.rs,u).join('\n')}));
+    const items=list.map((u,i)=>({id:i+1,text:S[i],notes:mtInfo(S[i],u).join('\n')}));
     const sys=mtSys(true),prompt='Translate the "text" of every item'+(slr&&slr!=='auto'?' from '+lname(slr):'')+' into '+lname(tlr)+'. Each "notes" field only gives context for that item and is not to be translated. Output only the JSON array.\n\nInput:\n'+JSON.stringify(items);
     const raw=CFG.eng==='gemini'?await geminiText(sys,prompt,true):await oaiChat(CFG.eng,[{role:'system',content:sys},{role:'user',content:prompt}]);
     const m=mtParse(raw);if(!m)return list.map(()=>null);
-    return list.map((u,i)=>{const t=m.get(String(i+1));return t&&t.trim()?aiFin(u.rs,t,quotes,u):null});
+    return list.map((u,i)=>{const t=m.get(String(i+1)),r=t&&t.trim()?aiFin(S[i],t,quotes,u):null;return r&&r.icu?null:r});   /* a damaged ICU structure: translated alone */
   }
-  const toks=[],pr=list.map(u=>{const a=toks.length,p=freePrep(u.rs,toks,quotes,u);return {a,b:toks.length,p}});
+  const toks=[],pr=list.map((u,i)=>{const a=toks.length,p=freePrep(S[i],toks,quotes,u);return {a,b:toks.length,p}});
   const q=pr.map((x,i)=>'[['+(90000+i)+']]\n'+x.p.trim()).join('\n');
   const parts=freeSplit(await gtx(q,sl,tl),list.length);
   return list.map((u,i)=>{
     const t=parts[i];if(t===null||!t.trim())return null;
-    const r=freeFin(t.trim(),toks,pr[i].a,pr[i].b,quotes);
-    r.text=wsLead(u.rs)+r.text+wsTrail(u.rs);return r;
+    const r=freeFin(t.trim(),toks,pr[i].a,pr[i].b,quotes,S[i]);
+    r.text=wsLead(S[i])+r.text+wsTrail(S[i]);return r.icu?null:r;
   });
 }
 
@@ -3573,6 +4061,8 @@ $('save').onclick=async()=>{
   if(!doc){alert('No file open');return}
   let out,outName=name;
   if(mode==='strings'){
+    const bad=pgIncomplete();   /* a <plurals> with text, but without a form that the target language needs (Android lint: MissingQuantity) */
+    if(bad.length&&!confirm(bad.length+' plurals miss a form that '+lnameOf($('tl').value)+' needs:\n\n'+bad.slice(0,8).map(o=>o.name+' ('+pgMissing(o).map(pqL).join(', ')+')').join('\n')+(bad.length>8?'\n\u2026 and '+(bad.length-8)+' more':'')+'\n\nSave anyway?'))return;
     if(CFG.tro){out=buildStrings(true);outName='strings-'+$('tl').value+'.xml'}   /* translated only: a new file with just the translated strings, not the original one */
     else{const pt=patchStrings();out=pt!==null?pt:buildStrings();outName=pt!==null?name:'strings-'+$('tl').value+'.xml'}   /* original file with the translations patched in; buildStrings only as a fallback */
   }
@@ -3907,7 +4397,7 @@ $('tx-push').onclick=async()=>{
     strGroups().forEach(g=>{
       if(!CFG.xh&&trOf(g[0])==='no')return;
       if(g[0].kind==='s'){if(trDone(g[0]))n++;else skU++}
-      else if(g.every(trDone))n+=g.length;else skG++;
+      else if(g[0].kind==='p'?!pgEmpty(g[0]):g.every(trDone))n+=g.filter(trDone).length+(g[0].kind==='p'?xfList(g[0]).length:0);else skG++;
     });
   }else units.forEach(u=>{if(trOf(u)==='no')return;if(trDone(u))n++;else skU++});
   if(!n){alert('There are no translated strings to push');return}

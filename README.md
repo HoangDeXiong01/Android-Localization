@@ -33,6 +33,7 @@ A mobile-first localization app that fits right in your pocket. Open a file, tra
 Android Localization is a single-page web app (`index.html`, no framework and no build step for the UI) that is also packaged as a native Android app with [Capacitor](https://capacitorjs.com/). It is made for translators and developers who need to edit Android resource files or XLIFF files without opening a desktop CAT tool.
 
 - Edit **Android `strings.xml`** (strings, string arrays and plurals) and **XLIFF 1.2** files.
+- Translate **plurals** the way the target language needs them, and work safely with **ICU MessageFormat** (`plural`, `select`, `selectordinal`).
 - Translate by hand, with machine translation (Google, Gemini, Groq, OpenRouter), or by syncing with **Transifex**.
 - Catch mistakes early with configurable **QA checks** and a **glossary**.
 - Save back to the original format without disturbing the rest of the file.
@@ -43,7 +44,7 @@ Android Localization is a single-page web app (`index.html`, no framework and no
 - **Two formats:** Android `strings.xml` (strings, string arrays and plurals) and XLIFF 1.2 (`.xlf`, `.xliff`). XLIFF 2.x is not supported.
 - **Lossless saving:** `strings.xml` is saved from your original file with only the translated texts replaced, so comments, order, spacing, `xmlns` declarations and untranslated entries stay untouched.
 - **Save XLIFF as `strings.xml`:** convert an XLIFF 1.2 file exported from Android resources straight to an Android `strings.xml`.
-- **Import translations:** bring translations from another `strings.xml` or XLIFF 1.2 file, match them by key or ID (segments included), review them in an import preview, then fill only empty units or apply all. Quote escaping is converted between the two formats automatically.
+- **Import translations:** bring translations from another `strings.xml` or XLIFF 1.2 file, match them by key or ID (segments included), review them in an import preview, then fill only empty units or apply all. Quote escaping is converted between the two formats automatically. A plural quantity that the open file has no item for (for example `few` and `many` from a Russian file) goes to an extra form of the matching `<plurals>`.
 - **XML error report:** if a file is not valid XML, see the errors and save the report as `.txt`.
 - **XLIFF details:** `<group>` inheritance (`translate`, `restype`, `maxwidth`, `maxbytes`, `size-unit`), multi-segment units (`<mrk mtype="seg">`), approval (`approved="yes"`), `<context-group>`, `<note>` with its attributes and `<alt-trans>` proposals.
 - **`strings.xml` details:** `translatable="false"`, `formatted="false"` (toggle per unit), `product` variants and comments inherited by the following strings.
@@ -57,8 +58,32 @@ Android Localization is a single-page web app (`index.html`, no framework and no
 - **Approve and hide:** approve XLIFF units, and hide or unhide units (`translate="no"` in XLIFF, `translatable="false"` in `strings.xml`). Hidden units can be exported as `translatable="false"` or left out.
 - **Undo changes:** revert edited units to the text they had when the file was opened.
 
+### Plurals (`strings.xml`)
+- **One card per `<plurals>`:** the source of every form (`[One]`, `[Other]`, ...) on top, then one box per plural form (`Form:Zero`, `Form:One`, `Form:Two`, `Form:Few`, `Form:Many`, `Form:Other`). Select, hide and `formatted="false"` apply to the whole element, and the toolbar and the special character bar act on the box you are typing in.
+- **Forms follow the target language:** the boxes are the plural categories (CLDR) of the target language, for example Vietnamese: Other; English: One and Other; French: One, Many and Other; Russian: One, Few, Many and Other; Arabic: all six. `Other` is always there. For a **custom language**, choose its forms with the chips in the language dialog; typing a code such as `ru-UA` starts with the forms of `ru`.
+- **Forms the file does not have:** a form the language needs and the file lacks (Few and Many for Russian, from an English source with One and Other) is saved as a new `<item quantity="...">` after the last item.
+- **Forms the language does not use:** an untranslated one is left out of the saved file (an English `one` in a Vietnamese file). One that holds text stays visible with a "not used" tag and a small notch-shaped **×** that deletes it.
+- **Missing forms:** an empty form the language needs is tagged "needed" once the plurals has some text, and QA reports it. Save asks for confirmation when some plurals are incomplete.
+- **Counted once:** the edited, selected, hidden and QA counters count a `<plurals>` as one string.
+- **Bulk actions:** *Copy source* also fills the missing forms (from the source of `other`), *Machine translate* skips forms the language does not use, and *Undo* clears the extra forms.
+- **XLIFF:** plural forms stay separate units there, each with its own `Form:` context.
+
+### ICU MessageFormat
+Turn on **ICU MessageFormat** in Settings. It affects strings in `strings.xml` and XLIFF alike.
+
+- **Highlight:** `{name}`, `{n, number}`, `date`, `time`, `plural`, `select` and `selectordinal` (with `#` and `offset:`) are highlighted in the source and the translation. The `choice` type is not supported. Quote rules are applied as ICU reads them, so `'{name}'` is a literal and the French `l'{item}` quotes the argument (QA flags it).
+- **QA (ICU plural / select messages):**
+  - an argument that is missing or extra, and a `{` or `}` that is missing or misplaced;
+  - no `other` branch, an empty or duplicate branch, a translated or misspelled keyword (`pluriel`, `plurall`, with a "did you mean" hint);
+  - plural forms the target language needs or does not use, missing `=0` / `=1` branches, a changed `offset`, a plural branch without `#`;
+  - select values that were translated or are missing, and a block whose type changed.
+  `selectordinal` is checked for `other` and keywords only, not per language.
+- **Machine translation:** the free engines (Google, MyMemory) never see the ICU syntax: it is replaced by tokens and restored, and only the words inside the branches are translated. The AI providers get a rule to keep the structure and to write each branch in the form of its plural category.
+- **Branches match the target language:** before any engine translates, each outermost `{n, plural, ...}` gets the branches of the target language. A form it needs and the source lacks is added (a copy of `other`), a form it does not use is dropped, and `=0` / `=1` and `other` stay. `select` and `selectordinal` are not changed.
+- **The answer is checked:** if the structure differs from what was sent (a token moved to another branch, a branch that lost its words), the answer is flagged. A free engine that does this is replaced by the other one, and in bulk translation the unit is translated again on its own. Quoted literals such as `'{name}'` are protected from engines that drop apostrophes.
+
 ### QA checks
-- **Placeholders and tags, spaces and line breaks, double spaces, end punctuation, numbers, valid XML, glossary terms, unescaped quotes, backslashes and `%` in `strings.xml`, and max length.**
+- **Placeholders and tags, spaces and line breaks, double spaces, end punctuation, numbers, valid XML, glossary terms, unescaped quotes, backslashes and `%` in `strings.xml`, missing or unused plural forms in `strings.xml`, ICU plural / select messages, and max length.**
 - **Configurable:** turn each check on or off, and choose whether to also check hidden and approved units.
 
 ### Glossary
@@ -73,6 +98,7 @@ Android Localization is a single-page web app (`index.html`, no framework and no
 - **Providers:** Google (free, with MyMemory), Gemini, Groq and OpenRouter. Bring your own API keys for the AI providers; keys stay on the device.
 - **Context-aware AI:** choose what is sent with each text: key name, comments or XLIFF context, group purpose and `restype`, notes, and length limits and validation rules. Add your own notes for the AI (tone, app type, terms to keep).
 - **Several suggestions:** ask the AI for up to 6 alternatives and pick one.
+- **Plurals and ICU aware:** the AI is told which plural form it is translating, and ICU blocks are protected and adapted to the target language (see [ICU MessageFormat](#icu-messageformat)).
 - **Faster bulk translation:** merge several units into one request (2 to 30), with automatic retry of any unit that comes back incomplete.
 - **Rate limit and model list:** set requests per minute, load the available models from the server, and test the connection.
 
@@ -81,12 +107,12 @@ Android Localization is a single-page web app (`index.html`, no framework and no
 - **Choose a resource and language:** load the project's resources, select the target language, and use the corresponding Transifex language code (for example, `vi`, `pt_BR` or `zh_CN`). Language selection can stay linked to the editor's target language.
 - **Download source:** fetch the selected resource's source file and open it in the editor.
 - **Download translations:** import the selected language's translations into the currently open file through the import preview, where you can fill empty units or apply overwrites.
-- **Push translations:** upload translated content from the open `strings.xml` or XLIFF 1.2 file to the selected resource. Untranslated entries are skipped; Android string arrays and plurals are pushed only when every item in the group has a translation. Existing translations for that language may be overwritten.
+- **Push translations:** upload translated content from the open `strings.xml` or XLIFF 1.2 file to the selected resource. Untranslated entries are skipped; a `<plurals>` is pushed when every form its language needs is translated (forms the language does not use are not required), and a string array only when every item has a translation. Existing translations for that language may be overwritten.
 - **Sync log:** inspect API requests, job progress, response status and timing, or copy and clear the log. The API token is not included in log entries.
 
 ### Search, filters and sorting
-- **Search** keys, IDs, source, context, notes and translation text, each scope switchable, with optional regex and filters for string arrays and plurals.
-- **16 sort orders:** edited, machine-translated, QA issues, clipboard, unapproved, hidden, untranslated, empty, same as source, longest or shortest source or target, over max length and `formatted="false"`.
+- **Search** keys, IDs, source, context, notes and translation text (including the extra plural forms), each scope switchable, with optional regex.
+- **Up to 18 sort orders:** edited, machine-translated, QA issues, clipboard, arrays first and plurals first (`strings.xml`), unapproved, hidden, untranslated, empty, same as source, longest or shortest source or target, over max length and `formatted="false"`. A plurals counts as empty while a form its language needs has no text.
 - **Marks:** units affected by a bulk action are highlighted until you clear the marks.
 
 ### Bulk actions
@@ -98,7 +124,7 @@ Android Localization is a single-page web app (`index.html`, no framework and no
 - **Keep alternative translations** next to a unit and swap them in when needed.
 
 ### Languages
-- **Target language picker** with search, plus custom languages by code and optional name.
+- **Target language picker** with search, plus custom languages by code and optional name, each with its own plural forms.
 
 ### Session and appearance
 - **Session restore:** your edits, approvals, clipboards, filters, sort order and page are kept on the device and can be restored on the next launch.
@@ -137,7 +163,7 @@ Then open the printed address in a browser.
 
 1. **Open** a `strings.xml` or XLIFF 1.2 file, or download one from Transifex.
 2. **Pick the target language** (search the list, or add a custom code).
-3. **Translate** unit by unit, or select many units and use **Bulk actions** to machine translate them.
+3. **Translate** unit by unit (for a `<plurals>`, fill the box of each form your language needs), or select many units and use **Bulk actions** to machine translate them.
 4. **Review:** sort by *QA issues*, *untranslated* or *same as source*, and fix what the QA checks flag.
 5. **Import** existing translations from another file if you have them, and check the import preview before applying.
 6. **Approve** finished XLIFF units.
@@ -284,10 +310,14 @@ When you machine translate, the text of the units you translate (and any context
 - XLIFF 2.x is not supported (XLIFF 1.2 only).
 - In the web demo, some providers can block requests because of CORS. Use the Android app, which sends requests natively.
 - Pushing to Transifex may overwrite existing translations for the selected language.
-- Android string arrays and plurals are pushed to Transifex only when every item in the group is translated.
+- A `<plurals>` is pushed to Transifex only when every form its language needs is translated, and a string array only when every item is.
+- The plural card is for `strings.xml`; XLIFF plural forms stay separate units.
+- The ICU `choice` type is not supported, `selectordinal` is not checked per language, and a plural nested inside another plural is not adapted to the target language before machine translation.
 - Session data lives in the browser or app storage. Clearing site data or app data removes it, so save your work.
 
 ## Troubleshooting
+
+**A plurals shows fewer boxes than its source has forms.** The boxes follow the target language. Pick another language, or for a custom language switch on the forms it needs in the language dialog. A form the language does not use that holds text stays visible with a "not used" tag.
 
 **The file does not open.** It may not be valid XML. The app shows the XML errors and lets you save the report as `.txt`.
 
