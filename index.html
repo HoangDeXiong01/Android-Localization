@@ -631,6 +631,7 @@ const wsLead=t=>/^\s*/.exec(t)[0];
 const wsTrail=t=>{let e=t.length;while(e>0&&/\s/.test(t[e-1]))e--;return t.slice(e)};
 const wsEdge=t=>{const l=wsLead(t);if(l.includes('\n'))t=t.slice(l.length);const r=wsTrail(t);return r.includes('\n')?t.slice(0,t.length-r.length):t};   /* drops leading / trailing whitespace that holds a line break */
 // strings.xml: \' and \" are the escaped quotes
+function escPct(t){let o='';for(let i=0;i<t.length;i++){const c=t[i];if(c!=='%'){o+=c;continue}PCTY.lastIndex=i;const m=PCTY.exec(t);if(m){o+=m[0];i+=m[0].length-1}else o+='%%'}return o}   /* a lone % that an engine added ("50 %") */
 function escQ(t){let o='',bs=0;for(const c of t){if(c==='\\'){bs++;o+=c;continue}o+=(c==="'"||c==='"')&&!(bs%2)?'\\'+c:c;bs=0}return o}
 /* strings.xml QA: walks the text once, so a quote after an escaped backslash (\\\\') is still seen as unescaped.
    q: a ' or " without a backslash before it.  b: a backslash that does not start a valid escape (\n \t \\ \' \" \@ \? \uXXXX), or that ends the text */
@@ -1072,7 +1073,7 @@ function glMap(txt){
   });
 }
 function tcls(t){
-  t=txtOf(t);{let e=t.length;while(e>0&&/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\s]/.test(t[e-1]))e--;t=t.slice(0,e)}t=t.replace(/(?:\\[nt])+$/,'');t=t.slice(0,t.length-wsTrail(t).length);if(!t)return '';   /* the text only: tags and CDATA marks dropped, entities decoded ("Loading&#8230;" ends with an ellipsis, not with a ";"), a trailing \n escape is no punctuation */
+  t=txtOf(t).replace(/\\u([0-9a-fA-F]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16)));{let e=t.length;while(e>0&&/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\s]/.test(t[e-1]))e--;t=t.slice(0,e)}t=t.replace(/(?:\\[nt])+$/,'');t=t.slice(0,t.length-wsTrail(t).length);if(!t)return '';   /* the text only: tags and CDATA marks dropped, entities decoded ("Loading&#8230;" ends with an ellipsis, not with a ";"), a trailing \n escape is no punctuation */
   if(/(\.\.\.|\u2026)$/.test(t))return 'ell';
   const c=t.slice(-1);
   if('.\u3002\uff0e'.includes(c))return 'dot';
@@ -3529,8 +3530,24 @@ function xmlWrap(x){
   return '<r '+_nsDecl+'>'+x+'</r>';
 }
 /* quote marks (\' \" &apos; &quot;) are punctuation, not placeholders: their number legitimately differs between languages */
+/* An escape that is only a way of writing text: the engine is better off reading the text itself ("Are you sure?", "Café", "Q&A", "100%"), and QA does not need the escape kept.
+   escChar: the character of \uXXXX / &#N; when it is printable (not a control, space, zero-width, bidi mark or surrogate, and not a \ { } [ ] that would change the syntax) */
+const ESC_PRINT=cp=>!(cp<=0x1f||(cp>=0x7f&&cp<=0xa0)||cp===0xad||cp===0x1680||(cp>=0x2000&&cp<=0x200f)||(cp>=0x2028&&cp<=0x202f)||(cp>=0x205f&&cp<=0x206f)||cp===0x3000||cp===0xfeff||(cp>=0xd800&&cp<=0xdfff)||cp>0x10ffff||[0x5b,0x5c,0x5d,0x7b,0x7d].includes(cp));
+function escChar(x){let m=/^\\u([0-9a-fA-F]{4})$/.exec(x)||/^&#x([0-9a-fA-F]+);$/.exec(x),cp;if(m)cp=parseInt(m[1],16);else if((m=/^&#(\d+);$/.exec(x)))cp=+m[1];else return null;return ESC_PRINT(cp)?String.fromCodePoint(cp):null}
+const TEXT_ESC=x=>x==='\\?'||x==='\\@'||x==='&amp;'||escChar(x)!==null;
+const LAYOUT_TOK=/^(?:\\[nt]|\\u(?:00a0|202f|2009|2007)|[\u00a0\u202f\u2009\u2007])$/i;   /* a line break, a tab or a no-break space: it separates words, so the engine gets spaces around it */
+function plainFor(x,src,a,b,u){
+  const prev=src[a-1]||'',next=src[b]||'';
+  if(x==="\\'"||x==='&apos;')return /\p{L}/u.test(prev)&&/\p{L}/u.test(next)?"'":null;   /* Can\'t, John\'s, l\'été */
+  if(x==='\\"')return /\d/.test(prev)?'"':null;   /* 5\" screen */
+  if(x==='\\?'||x==='\\@')return /\S/.test(src.slice(0,a))?x[1]:null;   /* Are you sure\? support\@x.com; only a leading ? or @ must stay escaped */
+  if(x==='&amp;')return '&';   /* Terms &amp; Conditions, Q&amp;A */
+  if(x==='&quot;')return '"';
+  if(x==='%%')return mode==='strings'&&!(u&&u.fm)?'%':null;   /* 100%% charge: written %% again after the engine (lone %) */
+  return escChar(x);
+}
 const QUOTE_TOK=new Set(["\\'",'\\"','&apos;','&quot;']);
-const tokCount=(t,rx=TOK)=>{const m=new Map();(t.match(rx)||[]).forEach(x=>{if(QUOTE_TOK.has(x))return;const k=tokKey(x);m.set(k,(m.get(k)||0)+1)});return m};
+const tokCount=(t,rx=TOK)=>{const m=new Map();(t.match(rx)||[]).forEach(x=>{if(QUOTE_TOK.has(x)||TEXT_ESC(x))return;const k=tokKey(x);m.set(k,(m.get(k)||0)+1)});return m};
 function mtCx(){
   const lg=mode==='strings'?null:langs(),sl=lg?lg.sl:'auto',slr=lg&&lg.slr||'auto',tlr=(lg&&lg.tl?lg.tlr:$('tl').value).trim().replace(/_/g,'-'),tl=lc(tlr);
   if(!tl)throw new Error('Target language not found in file');
@@ -3539,7 +3556,11 @@ function mtCx(){
 }
 /* AI answer -> result: escapes quotes for strings.xml and flags placeholders / XML that differ from the source */
 function aiFin(src,txt,quotes,u){
-  const out=quotes(mtClean(txt,src));
+  let out=quotes(mtClean(txt,src));
+  if(mode==='strings'){
+    if(!/^\s*[@?]/.test(src))out=out.replace(/^(\s*)([@?])/,'$1\\$2');   /* a leading @ or ? would be a resource reference */
+    if(!(u&&u.fm))out=escPct(out);   /* a lone % crashes String.format */
+  }
   const a=tokCount(src,tkx(u)),b=tokCount(out,tkx(u));let miss=false;a.forEach((n,k)=>{if((b.get(k)||0)!==n)miss=true});
   const sg=icuSigDiff(src,out);if(sg)miss=true;   /* the plural / select structure of the answer is not the source's */
   if(icuDiff(src,out).miss.length)miss=true;   /* an ICU argument that is gone (translated name / keyword, missing }, l'{x}) */
@@ -3552,7 +3573,14 @@ function freePrep(src,toks,quotes,u){
      so a glossary term is never looked for inside a tag, a placeholder or another token (and never inside a [[n]] already made) */
   const pcs=[],xg=xgSpans(src).filter(x=>x.d===0);
   xg.forEach(x=>pcs.push([x.from,x.to,src.slice(x.from,x.to)]));
-  for(const m of src.matchAll(tkx(u))){const a=m.index,b=a+m[0].length;if(m[0]&&!xg.some(x=>a<x.to&&b>x.from))pcs.push([a,b,m[0]])}
+  for(const m of src.matchAll(tkx(u))){
+    const a=m.index,b=a+m[0].length;
+    if(!m[0]||xg.some(x=>a<x.to&&b>x.from))continue;
+    /* an escape that is only text (Can\'t, Are you sure\?, Caf\u00e9, Q&amp;A, 100%%) goes to the engine as the plain text, so that it reads "can't", not "can" + [[0]] + "t"
+       (which can come out as "can connect"). The answer is escaped again afterwards (quotes, &, lone %). A quote around a word (\'OK\') stays a token. */
+    const pl=plainFor(m[0],src,a,b,u);
+    if(pl!==null)pcs.push([a,b,pl,true]);else pcs.push([a,b,m[0]]);
+  }
   icuSpans(src).forEach(([a,b])=>icuPut(pcs,a,b,()=>[a,b,src.slice(a,b)]));   /* ICU syntax: the texts inside the branches stay translatable */
   icuQuoted(src).forEach(([a,b])=>icuPut(pcs,a,b,()=>[a,b,src.slice(a,b)]));   /* '{name}' stays quoted */
   glossMatches(src,u).forEach(([a,b,e])=>{
@@ -3561,18 +3589,41 @@ function freePrep(src,toks,quotes,u){
   });
   pcs.sort((x,y)=>x[0]-y[0]);
   let o='',l=0;
-  pcs.forEach(([a,b,v])=>{o+=src.slice(l,a);toks.push(v);o+='[['+(toks.length-1)+']]';l=b});
+  pcs.forEach(([a,b,v,lit])=>{
+    o+=src.slice(l,a);l=b;
+    if(lit){o+=v;return}   /* plain text for the engine, no token */
+    const lay=LAYOUT_TOK.test(v),sb=a>0&&/\s/.test(src[a-1]),sa=b<src.length&&/\s/.test(src[b]);
+    if(lay&&a>0&&!sb)o+=' ';   /* Hello\nWorld is sent as "Hello [[0]] World": the engine sees two words; freeFin takes the spaces out again */
+    toks.push(v);o+='[['+(toks.length-1)+']]';
+    if(lay&&b<src.length&&!sa)o+=' ';
+    if(lay)(toks.ws||(toks.ws=Object.create(null)))[toks.length-1]={b:sb,a:sa};   /* engines put spaces around [[n]] too */
+  });
   return o+src.slice(l);
 }
 /* free engine answer -> result; only the tokens a..b-1 belong to this unit */
-function freeFin(out,toks,a,b,quotes,src){
-  out=out.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function freeFin(out,toks,a,b,quotes,src,u){
+  /* spaces that the engine put around a \n or \t escape, where the source had none, go */
+  const ws=toks.ws;
+  if(ws){
+    out=out.replace(/\[\s*\[\s*(\d+)\s*\]\s*\]\s*/g,(m,i)=>ws[i]&&!ws[i].a?'[['+i+']]':m);
+    out=out.replace(/\s*\[\s*\[\s*(\d+)\s*\]\s*\]/g,(m,i)=>ws[i]&&!ws[i].b?'[['+i+']]':m);
+  }
+  /* the engine's own text is escaped piece by piece, between the [[n]] tokens: & < > everywhere except inside a CDATA section (there they are plain text),
+     and a lone % (strings.xml, formatted text) */
+  const seen=new Map();let cd=false,dup=false;
+  out=out.split(/(\[\s*\[\s*\d+\s*\]\s*\])/).map((p,k)=>{
+    if(k%2){const i=+/\d+/.exec(p)[0];if(i>=a&&i<b){if(seen.has(i))dup=true;seen.set(i,1);const v=toks[i];if(v==='<![CDATA[')cd=true;else if(v===']]>')cd=false}return p}
+    if(!cd)p=p.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    return mode==='strings'&&!(u&&u.fm)?p.replace(/%/g,'%%'):p;   /* the real format specs of the source are tokens, so any % in the engine's own text is a literal one */
+  }).join('');
   out=quotes(out);
+  if(mode==='strings')out=out.replace(/^(\s*)([@?])/,'$1\\$2');   /* an unescaped leading @ or ? is a resource reference to Android; the real references of the source are tokens */
   const used=new Set();
   out=out.replace(/\[\s*\[\s*(\d+)\s*\]\s*\]/g,(m,i)=>{i=+i;if(i<a||i>=b||toks[i]===undefined)return m;used.add(i);return toks[i]});
+  const left=/\[\[\d+\]\]/.test(out);   /* a token that was not sent: the engine made it up, or it belongs to another unit */
   const im=src!==undefined&&icuDiff(src,out).miss.length>0;   /* e.g. French l'{item}: the apostrophe quotes the argument in ICU */
   const sg=src!==undefined&&icuSigDiff(src,out);   /* the plural / select structure is not the one that was sent */
-  return {text:out,warn:used.size<b-a||im||sg,icu:sg,msg:sg?'The ICU structure of the translation (branches, # or braces) differs from the source. Please review it.':im&&used.size>=b-a?'An ICU argument is missing or broken (an apostrophe before { quotes it). Please review the translation.':'Some placeholders may be missing from the translation. Please review it.'};
+  return {text:out,warn:used.size<b-a||dup||left||im||sg,icu:sg,msg:sg?'The ICU structure of the translation (branches, # or braces) differs from the source. Please review it.':dup||left?'The engine repeated or added a placeholder. Please review the translation.':im&&used.size>=b-a?'An ICU argument is missing or broken (an apostrophe before { quotes it). Please review the translation.':'Some placeholders may be missing from the translation. Please review it.'};
 }
 async function machine(src,u){
   const cx=mtCx(),{sl,slr,tl,tlr,quotes}=cx;
@@ -3583,7 +3634,7 @@ async function machine(src,u){
   let first=null;const errs=[];
   for(const eng of [gtx,mym]){   /* the second engine answers when the first fails, or when its answer breaks the ICU structure */
     try{
-      const r=freeFin((await eng(p,sl,tl)).trim(),toks,0,toks.length,quotes,src);
+      const r=freeFin((await eng(p,sl,tl)).trim(),toks,0,toks.length,quotes,src,u);
       r.text=wsLead(src)+r.text+wsTrail(src);   /* same as the merged path: keep the source's leading / trailing whitespace */
       if(!r.icu)return r;
       first=first||r;
@@ -3681,7 +3732,7 @@ async function machineBatch(list){
   const parts=freeSplit(await gtx(q,sl,tl),list.length);
   return list.map((u,i)=>{
     const t=parts[i];if(t===null||!t.trim())return null;
-    const r=freeFin(t.trim(),toks,pr[i].a,pr[i].b,quotes,S[i]);
+    const r=freeFin(t.trim(),toks,pr[i].a,pr[i].b,quotes,S[i],u);
     r.text=wsLead(S[i])+r.text+wsTrail(S[i]);return r.icu?null:r;
   });
 }
